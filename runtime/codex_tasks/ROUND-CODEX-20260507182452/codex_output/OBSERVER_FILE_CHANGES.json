@@ -1,0 +1,37 @@
+{
+  "round_id": "ROUND-CODEX-20260507182452",
+  "changed_files": [
+    "sandbox_projects/showcase_page_v2/README.md",
+    "sandbox_projects/showcase_page_v2/index.html",
+    "sandbox_projects/showcase_page_v2/styles.css"
+  ],
+  "files_changed": [
+    "sandbox_projects/showcase_page_v2/README.md",
+    "sandbox_projects/showcase_page_v2/index.html",
+    "sandbox_projects/showcase_page_v2/styles.css"
+  ],
+  "created_files": [
+    "sandbox_projects/showcase_page_v2/README.md",
+    "sandbox_projects/showcase_page_v2/index.html",
+    "sandbox_projects/showcase_page_v2/styles.css"
+  ],
+  "modified_files": [],
+  "deleted_files": [],
+  "scanned_at": "2026-05-07T18:28:11",
+  "raw_changed_files": [
+    "sandbox_projects/showcase_page_v2/README.md",
+    "sandbox_projects/showcase_page_v2/index.html",
+    "sandbox_projects/showcase_page_v2/styles.css"
+  ],
+  "task_changed_files": [
+    "sandbox_projects/showcase_page_v2/README.md",
+    "sandbox_projects/showcase_page_v2/index.html",
+    "sandbox_projects/showcase_page_v2/styles.css"
+  ],
+  "workbench_runtime_files": [],
+  "external_workspace_changes": [],
+  "allowed_scope": [
+    "sandbox_projects/showcase_page_v2/",
+    "sandbox_projects/showcase_page_v2/index.html"
+  ]
+}

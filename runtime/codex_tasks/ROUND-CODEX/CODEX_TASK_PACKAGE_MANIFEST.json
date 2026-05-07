@@ -1,7 +1,7 @@
 {
   "round_id": "ROUND-CODEX",
   "status": "codex_task_package_generated",
-  "round_dir": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpxrke61sj\\packages\\ROUND-CODEX",
+  "round_dir": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpwd_pei3s\\packages\\ROUND-CODEX",
   "blueprint_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\workbench_projects\\workbench_self\\runtime\\project_state\\PROJECT_BLUEPRINT_STATUS.md",
   "output_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX",
   "files": [
@@ -11,5 +11,5 @@
     "CODEX_OUTPUT_CONTRACT.md",
     "CODEX_TASK_BRIEF.md"
   ],
-  "generated_at": "2026-05-07T10:04:32"
+  "generated_at": "2026-05-07T18:02:18"
 }

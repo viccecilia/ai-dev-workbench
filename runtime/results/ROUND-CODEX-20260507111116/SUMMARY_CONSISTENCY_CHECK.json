@@ -1,0 +1,31 @@
+{
+  "round_id": "ROUND-CODEX-20260507111116",
+  "status": "failed",
+  "passed": false,
+  "checks": {
+    "result_exists": true,
+    "patch_summary_exists": true,
+    "round_summary_exists": true,
+    "result_files_mentioned": false,
+    "patch_changes_mentioned_in_round_summary": true,
+    "status_consistent": true
+  },
+  "missing_result_files": [
+    "runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/RESULT.json",
+    "runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/PATCH_SUMMARY.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/TEST_OUTPUT.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/CONCLUSION.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/ROUND_SUMMARY.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/TASK_RESULTS/TASK-CODEX-20260507111116_RESULT.md"
+  ],
+  "missing_patch_paths": [],
+  "paths": {
+    "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507111116\\RESULT.json",
+    "patch_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507111116\\PATCH_SUMMARY.md",
+    "round_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507111116\\ROUND_SUMMARY.md",
+    "output": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507111116\\SUMMARY_CONSISTENCY_CHECK.json"
+  },
+  "reasons": [
+    "RESULT.json files_changed not mentioned in summaries: runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/RESULT.json, runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/PATCH_SUMMARY.md, runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/TEST_OUTPUT.md, runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/CONCLUSION.md, runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/ROUND_SUMMARY.md, runtime/codex_tasks/ROUND-CODEX-20260507111116/codex_output/TASK_RESULTS/TASK-CODEX-20260507111116_RESULT.md"
+  ]
+}

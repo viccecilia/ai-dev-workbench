@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Dev Workbench Execution Showcase v2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Page sections">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#status">Status</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <section class="hero-copy" aria-labelledby="page-title">
+      <p class="eyebrow">GOAL-UI-20260507182452</p>
+      <h1 id="page-title">AI Dev Workbench</h1>
+      <p class="lede">
+        Workbench execution showcase v2: a static operator-facing page that explains how a
+        task moves through Codex execution, observer capture, verification, scope scanning,
+        Gate review, and queue finalization.
+      </p>
+      <div class="hero-facts" aria-label="Round facts">
+        <span>Round: ROUND-CODEX-20260507182452</span>
+        <span>Scope: sandbox_projects/showcase_page_v2/</span>
+        <span>Files: index.html, styles.css, README.md</span>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="summary-band" aria-label="Workbench summary">
+      <div>
+        <p class="eyebrow">Control Room View</p>
+        <h2>One page for reading round progress without confusing started with finished.</h2>
+      </div>
+      <dl class="summary-grid">
+        <div>
+          <dt>Mode</dt>
+          <dd>Codex</dd>
+        </div>
+        <div>
+          <dt>Round Type</dt>
+          <dd>UI showcase</dd>
+        </div>
+        <div>
+          <dt>Gate Target</dt>
+          <dd>Accepted</dd>
+        </div>
+        <div>
+          <dt>Runtime Impact</dt>
+          <dd>Static files only</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="pipeline" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Execution Pipeline</p>
+        <h2>From user task to final queue state</h2>
+      </div>
+      <ol class="pipeline" aria-label="Workbench execution flow">
+        <li>
+          <span class="step-index">01</span>
+          <div>
+            <h3>Task Submitted</h3>
+            <p>The user goal is captured as a scoped request with explicit target files.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">02</span>
+          <div>
+            <h3>Round Generated</h3>
+            <p>Workbench creates the round id, task id, task brief, scope rules, and output contract.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">03</span>
+          <div>
+            <h3>Codex Execution</h3>
+            <p>Codex reads the task package as the source of truth and writes only the requested page files.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">04</span>
+          <div>
+            <h3>codex_output Generated</h3>
+            <p>The output package records changed files, commands run, verification result, risks, and recommendation.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">05</span>
+          <div>
+            <h3>Intake Archived</h3>
+            <p>Workbench intake can infer the task result and archive the round output into RESULT.json.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">06</span>
+          <div>
+            <h3>Observer Captures Files</h3>
+            <p>The observer should report exactly the three showcase files changed in the target folder.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">07</span>
+          <div>
+            <h3>Verification Runs</h3>
+            <p>A narrow check confirms that index.html exists and contains GOAL-UI-20260507182452.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">08</span>
+          <div>
+            <h3>Scope Scanner Reviews</h3>
+            <p>The scope scanner confirms no UI, script, runtime kernel, database, or unrelated business file changed.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">09</span>
+          <div>
+            <h3>Gate Decides</h3>
+            <p>Gate combines output, verification, and scope evidence into the final accepted or failed decision.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">10</span>
+          <div>
+            <h3>Queue Finalizes</h3>
+            <p>The queue leaves running state only after the round has a real terminal result.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="status" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Status Language</p>
+        <h2>Operator terms with distinct meanings</h2>
+      </div>
+      <div class="status-grid">
+        <article class="status-tile waiting">
+          <h3>Waiting</h3>
+          <p>The task is queued and is not yet being executed.</p>
+        </article>
+        <article class="status-tile running">
+          <h3>Running</h3>
+          <p>Codex or the runner is still producing or collecting artifacts.</p>
+        </article>
+        <article class="status-tile complete">
+          <h3>Complete</h3>
+          <p>The requested files exist, verification passed, and Gate can accept the round.</p>
+        </article>
+        <article class="status-tile failed">
+          <h3>Failed</h3>
+          <p>A verification, scope, output contract, or Gate check found a concrete issue.</p>
+        </article>
+        <article class="status-tile stale">
+          <h3>Stale</h3>
+          <p>The dashboard view needs refreshed runtime evidence before the state can be trusted.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Workbench Capabilities</p>
+        <h2>Evidence the dashboard should expose</h2>
+      </div>
+      <div class="capability-grid">
+        <article>
+          <h3>Dynamic Scope</h3>
+          <p>Allowed and forbidden paths travel with the round so reviews are tied to the actual task.</p>
+        </article>
+        <article>
+          <h3>File Capture</h3>
+          <p>Observer output makes changed files visible instead of relying on a vague completion message.</p>
+        </article>
+        <article>
+          <h3>Validation Contract</h3>
+          <p>Verification commands are written into the result package for repeatable local checks.</p>
+        </article>
+        <article>
+          <h3>Gate Acceptance</h3>
+          <p>The round is accepted only after output, verification, and scope evidence agree.</p>
+        </article>
+        <article>
+          <h3>Partial Dashboard Refresh</h3>
+          <p>The control room can update the active round area without implying the whole system is done.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section-block faq">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>Round validation notes</h2>
+      </div>
+      <details open>
+        <summary>Can this page be opened directly?</summary>
+        <p>Yes. It is plain HTML and CSS, so no backend, database, runner, or API server is required.</p>
+      </details>
+      <details>
+        <summary>Should this round reuse an old target?</summary>
+        <p>No. This v2 round writes a new folder under sandbox_projects/showcase_page_v2/.</p>
+      </details>
+      <details>
+        <summary>How should UI_ACTIVE_RUN bind this round?</summary>
+        <p>The active run should point at ROUND-CODEX-20260507182452 until Workbench intake, verification, Gate, and queue state move it forward.</p>
+      </details>
+      <details>
+        <summary>What should observer task_changed_files show?</summary>
+        <p>It should show index.html, styles.css, and README.md in the showcase_page_v2 folder.</p>
+      </details>
+      <details>
+        <summary>What should external_workspace_changes show?</summary>
+        <p>It should remain zero for this task because the requested work is contained inside the allowed showcase folder.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

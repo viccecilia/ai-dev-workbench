@@ -1,0 +1,9 @@
+{
+  "round_id": "ROUND-CODEX-20260507103452",
+  "status": "ready",
+  "task_id": "TASK-CODEX-20260507103452",
+  "execution_mode": "codex",
+  "generated_from_goal_id": "GOAL-UI-20260507103452",
+  "source": "ui_input",
+  "updated_at": "2026-05-07T10:34:52"
+}

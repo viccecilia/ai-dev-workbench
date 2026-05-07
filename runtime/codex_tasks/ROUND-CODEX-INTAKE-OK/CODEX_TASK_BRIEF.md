@@ -1,6 +1,6 @@
 # Codex Task Brief
 
-Generated At: `2026-05-07T10:04:11`
+Generated At: `2026-05-07T18:01:56`
 
 Round ID: `ROUND-CODEX-INTAKE-OK`
 
@@ -8,14 +8,14 @@ Round ID: `ROUND-CODEX-INTAKE-OK`
 
 # Project Blueprint Status
 
-Generated At: `2026-05-07T09:37:39`
+Generated At: `2026-05-07T17:05:58`
 
 ## Current Blueprint Phase
 
 - phase: `stabilization`
 - confidence: `high`
-- strategy: `expansion_safe`
-- strategy_round_type: `EXPANSION_SAFE_ROUND`
+- strategy: `refinement`
+- strategy_round_type: `FIX_ROUND`
 
 ## Progress Counters
 
@@ -86,6 +86,14 @@ See `CODEX_ACCEPTANCE.md`.
 ## Output Contract
 
 See `CODEX_OUTPUT_CONTRACT.md`.
+
+## Required Output Quality Rules
+
+- Read `CODEX_OUTPUT_CONTRACT.md` before writing any output artifact.
+- Use every required markdown heading exactly as written.
+- Do not replace `## Verification Result` with `## Verification Notes`.
+- Do not write a generic completion summary. Include changed file paths, verification command(s), verification result, risks/unfinished work, and next recommendation.
+- Make `ROUND_SUMMARY.md`, `PATCH_SUMMARY.md`, `RESULT.json.files_changed`, and `TASK_RESULTS/{TASK_ID}_RESULT.md` consistent with the same task file paths.
 
 ## Execution Rule
 

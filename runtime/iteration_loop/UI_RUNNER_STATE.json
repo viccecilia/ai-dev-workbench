@@ -1,7 +1,7 @@
 {
   "status": "exited",
   "live": false,
-  "pid": 2356,
+  "pid": 62304,
   "action": "run_auto_loop",
   "engine": "codex",
   "command": [
@@ -9,16 +9,29 @@
     "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\scripts\\round_queue_runner.py",
     "--auto-loop",
     "--max-rounds",
-    "5",
+    "1",
     "--mode",
     "execute",
     "--engine",
     "codex",
-    "--clear-control"
+    "--clear-control",
+    "--round-id",
+    "ROUND-CODEX-20260507182452"
   ],
   "stdout_log": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\iteration_loop\\UI_RUNNER_STDOUT.log",
   "stderr_log": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\iteration_loop\\UI_RUNNER_STDERR.log",
-  "started_at": "2026-05-07T09:31:34",
-  "finished_at": "2026-05-07T09:44:07",
+  "started_at": "2026-05-07T18:24:59",
+  "active_run_id": "UI-RUN-20260507182459",
+  "round_id": "ROUND-CODEX-20260507182452",
+  "cleared_residue": [
+    "runtime\\iteration_loop\\AUTO_ADVANCE_RESULT.json",
+    "runtime\\iteration_loop\\CURRENT_ROUND.json",
+    "runtime\\iteration_loop\\EXECUTION_REQUEST.json",
+    "runtime\\iteration_loop\\EXECUTION_ENGINE_RESULT.json",
+    "runtime\\iteration_loop\\NEXT_ALLOWED_ACTION.md",
+    "runtime\\iteration_loop\\UI_RUNNER_STDOUT.log",
+    "runtime\\iteration_loop\\UI_RUNNER_STDERR.log"
+  ],
+  "finished_at": "2026-05-07T19:34:35",
   "note": "runner process is no longer alive; queue may still contain stale running status"
 }

@@ -16,7 +16,9 @@ BLOCKED_STATUS = "blocked"
 RUNNING_STATUS = "running"
 ACCEPTED_STATUS = "accepted"
 COMPLETED_STATUS = "completed"
+FAILED_STATUS = "failed"
 DEPENDENCY_DONE_STATUSES = {ACCEPTED_STATUS, COMPLETED_STATUS}
+CURRENT_ROUND_DONE_STATUSES = {ACCEPTED_STATUS, COMPLETED_STATUS, FAILED_STATUS, BLOCKED_STATUS}
 
 
 def now() -> str:
@@ -186,7 +188,7 @@ def mark_round_status(
 
     if status == RUNNING_STATUS:
         queue["current_round"] = round_id
-    elif queue.get("current_round") == round_id and status in {ACCEPTED_STATUS, COMPLETED_STATUS}:
+    elif queue.get("current_round") == round_id and status in CURRENT_ROUND_DONE_STATUSES:
         queue["current_round"] = ""
 
     if status in {ACCEPTED_STATUS, COMPLETED_STATUS}:

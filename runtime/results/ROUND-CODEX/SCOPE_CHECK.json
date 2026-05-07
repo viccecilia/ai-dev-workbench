@@ -12,6 +12,10 @@
     "forbidden_scope_clean": true
   },
   "changed_files": [],
+  "task_changed_files": [],
+  "raw_changed_files": [],
+  "workbench_runtime_files": [],
+  "external_workspace_changes": [],
   "allowed_scope": [
     "runtime/test_creation/codex_test_marker.txt",
     "runtime/codex_tasks/ROUND-CODEX/codex_output/RESULT.json",
@@ -28,12 +32,12 @@
   "out_of_scope_changes": [],
   "forbidden_changes": [],
   "paths": {
-    "observer": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpaxp6uqeq\\observer\\LATEST_FILE_CHANGES.json",
-    "allowed_scope": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpaxp6uqeq\\codex_tasks\\ROUND-CODEX\\CODEX_ALLOWED_SCOPE.md",
-    "forbidden_scope": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpaxp6uqeq\\codex_tasks\\ROUND-CODEX\\CODEX_FORBIDDEN_SCOPE.md",
-    "output": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpaxp6uqeq\\verification\\SCOPE_CHECK.json"
+    "observer": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp9rs7_feu\\observer\\LATEST_FILE_CHANGES.json",
+    "allowed_scope": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp9rs7_feu\\codex_tasks\\ROUND-CODEX\\CODEX_ALLOWED_SCOPE.md",
+    "forbidden_scope": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp9rs7_feu\\codex_tasks\\ROUND-CODEX\\CODEX_FORBIDDEN_SCOPE.md",
+    "output": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp9rs7_feu\\verification\\SCOPE_CHECK.json"
   },
-  "scanned_at": "2026-05-07T10:04:32",
+  "scanned_at": "2026-05-07T12:12:20",
   "reasons": [
     "LATEST_FILE_CHANGES.json belongs to a different round: ROUND-OTHER.",
     "No changed files were found in observer output."

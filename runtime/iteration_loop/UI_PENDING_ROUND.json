@@ -1,0 +1,7 @@
+{
+  "round_id": "ROUND-CODEX-20260507182452",
+  "status": "started",
+  "created_at": "2026-05-07T18:24:52",
+  "task_text": "创建一个新的 Codex 测试 round。\n\n项目路径：\nsandbox_projects/showcase_page_v2/\n\n创建文件：\n- index.html\n- styles.css\n- README.md\n\n主题：\nWorkbench 执行闭环展示页面 v2\n\n页面内容必须包含：\n1. 首屏标题：AI Dev Workbench\n2. 简介：从任务输入到 Codex 执行、observer、verification、scope scanner、Gate、queue 收敛的完整流程\n3. 执行流程区域：\n   - 任务录入\n   - Round 生成\n   - Codex 执行\n   - codex_output 生成\n   - Intake 归档\n   - Observer 文件变化\n   - Verification 验证\n   - Scope Scanner 范围检查\n   - Gate 判定\n   - Queue 最终收敛\n4. 状态说明区域：\n   - 等待\n   - 运行中\n   - 完成\n   - 失败\n   - 跳过\n5. Workbench 能力区域，列出：\n   - 动态 scope\n   - 文件变化分类\n   - 输出契约检查\n   - Gate 收敛\n   - Dashboard 局部刷新\n6. FAQ 区域\n\n本轮重点验证：\n- 新 round 不复用旧结果\n- UI_ACTIVE_RUN 锁定本轮 round\n- Dashboard 只局部刷新状态\n- Codex 能真实创建新目录和 3 个文件\n- codex_output 能生成\n- intake 能在 RESULT.json 缺少 task_id 时自动从 TASK_RESULTS/TASK-..._RESULT.md 推断\n- 不再生成或保留多余的 ROUND-CODEX-..._RESULT.md\n- observer task_changed_files = 3\n- workbench_runtime_files 不误杀\n- external_workspace_changes = 0\n- scope scanner 通过\n- Gate 最终 accepted，或者给出明确的新失败原因\n- queue 最终 accepted / failed，不能 running\n\n禁止：\n- 不改 ui/\n- 不改 tests/\n- 不改 scripts/\n- 不改 runtime/kernel/\n- 不改数据库\n- 不接服务器\n- 不做并发\n- 不接外部 API\n- 不改 Workbench 自身代码",
+  "started_at": "2026-05-07T18:24:59"
+}

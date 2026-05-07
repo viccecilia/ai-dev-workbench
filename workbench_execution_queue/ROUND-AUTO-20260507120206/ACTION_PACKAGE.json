@@ -1,0 +1,14 @@
+{
+  "round_id": "ROUND-AUTO-20260507120206",
+  "task_id": "TASK-AUTO-20260507120206-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "strategy": "expansion_safe",
+  "actions": [
+    {
+      "action_id": "ACTION-AUTO-20260507120206-001",
+      "action_type": "write_file",
+      "target_path": "runtime/test_creation/round_repair_20260507120206_marker.txt",
+      "content": "GOAL-REPAIR-20260507120206 rebuilt missing output by Workbench recovery loop."
+    }
+  ]
+}

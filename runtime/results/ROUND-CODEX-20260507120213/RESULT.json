@@ -1,0 +1,21 @@
+{
+  "round_id": "ROUND-CODEX-20260507120213",
+  "status": "blocked",
+  "declared_completion": false,
+  "files_changed": [],
+  "commands_run": [],
+  "tests_run": [],
+  "known_risks": [
+    "ROUND_SUMMARY.md is missing from Codex output.",
+    "TASK_RESULTS/*_RESULT.md is missing from Codex output."
+  ],
+  "source_artifacts": {
+    "codex_output_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507120213\\codex_output"
+  },
+  "intake_status": "blocked",
+  "intake_missing_artifacts": [
+    "ROUND_SUMMARY.md",
+    "TASK_RESULTS/*_RESULT.md"
+  ],
+  "intaked_at": "2026-05-07T12:36:27"
+}

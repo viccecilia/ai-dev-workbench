@@ -1,12 +1,11 @@
 # Next Allowed Action
 
-Round: `ROUND-CODEX-20260507093132`
+Round: `ROUND-CODEX-20260507182452`
 
-Gate Status: `fail`
+Gate Status: `pass`
 
-Next Allowed Action: `stop_due_to_scope_drift`
+Next Allowed Action: `start_next_ready_round`
 
 ## Reasons
 
-- Verification failed.
-- Codex modified files outside allowed scope or touched forbidden scope
+- All gate checks passed.

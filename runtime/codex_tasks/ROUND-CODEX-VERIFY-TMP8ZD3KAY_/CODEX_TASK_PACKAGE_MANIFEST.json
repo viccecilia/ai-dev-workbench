@@ -1,0 +1,15 @@
+{
+  "round_id": "ROUND-CODEX-VERIFY-TMP8ZD3KAY_",
+  "status": "codex_task_package_generated",
+  "round_dir": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8zd3kay_\\packages\\ROUND-CODEX-VERIFY-TMP8ZD3KAY_",
+  "blueprint_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\workbench_projects\\workbench_self\\runtime\\project_state\\PROJECT_BLUEPRINT_STATUS.md",
+  "output_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-VERIFY-TMP8ZD3KAY_",
+  "files": [
+    "CODEX_ACCEPTANCE.md",
+    "CODEX_ALLOWED_SCOPE.md",
+    "CODEX_FORBIDDEN_SCOPE.md",
+    "CODEX_OUTPUT_CONTRACT.md",
+    "CODEX_TASK_BRIEF.md"
+  ],
+  "generated_at": "2026-05-07T10:40:19"
+}

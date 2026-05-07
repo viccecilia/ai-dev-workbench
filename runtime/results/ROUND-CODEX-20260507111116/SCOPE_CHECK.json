@@ -1,0 +1,51 @@
+{
+  "round_id": "ROUND-CODEX-20260507111116",
+  "status": "failed",
+  "passed": false,
+  "checks": {
+    "observer_exists": true,
+    "observer_round_matches": true,
+    "allowed_scope_exists": true,
+    "forbidden_scope_exists": true,
+    "changed_files_found": true,
+    "all_changes_within_allowed_scope": false,
+    "forbidden_scope_clean": false
+  },
+  "changed_files": [
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "sandbox_projects/china_charter_landing_v3/README.md",
+    "sandbox_projects/china_charter_landing_v3/index.html",
+    "sandbox_projects/china_charter_landing_v3/styles.css",
+    "tests/test_control_room_ui.py",
+    "ui/workbench_control_room.py"
+  ],
+  "allowed_scope": [
+    "sandbox_projects/china_charter_landing_v3/",
+    "sandbox_projects/china_charter_landing_v3/index.html"
+  ],
+  "forbidden_scope": [
+    "scripts/",
+    "ui/",
+    "runtime/kernel/",
+    "*.db"
+  ],
+  "out_of_scope_changes": [
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "tests/test_control_room_ui.py",
+    "ui/workbench_control_room.py"
+  ],
+  "forbidden_changes": [
+    "ui/workbench_control_room.py"
+  ],
+  "paths": {
+    "observer": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507111116\\codex_output\\OBSERVER_FILE_CHANGES.json",
+    "allowed_scope": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507111116\\CODEX_ALLOWED_SCOPE.md",
+    "forbidden_scope": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507111116\\CODEX_FORBIDDEN_SCOPE.md",
+    "output": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\verification\\SCOPE_CHECK.json"
+  },
+  "scanned_at": "2026-05-07T11:14:42",
+  "reasons": [
+    "Changed files outside allowed scope: runtime/iteration_loop/UI_RUNNER_STATE.json, tests/test_control_room_ui.py, ui/workbench_control_room.py",
+    "Changed files touched forbidden scope: ui/workbench_control_room.py"
+  ]
+}

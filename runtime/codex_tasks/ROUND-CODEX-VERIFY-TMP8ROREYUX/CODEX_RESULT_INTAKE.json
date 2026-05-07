@@ -1,0 +1,17 @@
+{
+  "round_id": "ROUND-CODEX-VERIFY-TMP8ROREYUX",
+  "status": "collected",
+  "source_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\codex_output",
+  "target_dir": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX",
+  "missing_artifacts": [],
+  "copied_artifacts": [
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\RESULT.json",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\PATCH_SUMMARY.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\TEST_OUTPUT.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\CONCLUSION.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\ROUND_SUMMARY.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\TASK_RESULTS\\TASK-CODEX-UNIT_RESULT.md"
+  ],
+  "result_path": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp8roreyux\\results\\ROUND-CODEX-VERIFY-TMP8ROREYUX\\RESULT.json",
+  "intaked_at": "2026-05-07T18:01:56"
+}

@@ -92,6 +92,8 @@ def build_blocked_result(round_id: str, source_dir: Path, target_dir: Path, miss
 def normalize_result(round_id: str, source_result: dict[str, Any], source_dir: Path) -> dict[str, Any]:
     result = dict(source_result)
     result["round_id"] = str(result.get("round_id") or round_id)
+    if not result.get("task_id"):
+        result["task_id"] = infer_task_id_from_task_results(source_dir) or round_id
     result.setdefault("status", "collected")
     result.setdefault("declared_completion", False)
     result.setdefault("files_changed", [])
@@ -106,6 +108,20 @@ def normalize_result(round_id: str, source_result: dict[str, Any], source_dir: P
     return result
 
 
+def infer_task_id_from_task_results(source_dir: Path) -> str:
+    task_results_dir = source_dir / "TASK_RESULTS"
+    if not task_results_dir.exists():
+        return ""
+    candidates = sorted(task_results_dir.glob("*_RESULT.md"))
+    for path in candidates:
+        stem = path.name.removesuffix("_RESULT.md")
+        if stem.startswith("TASK-"):
+            return stem
+    if candidates:
+        return candidates[0].name.removesuffix("_RESULT.md")
+    return ""
+
+
 def copy_optional_task_results(source_dir: Path, target_dir: Path) -> list[str]:
     source_task_results = source_dir / "TASK_RESULTS"
     if not source_task_results.exists():
@@ -117,6 +133,17 @@ def copy_optional_task_results(source_dir: Path, target_dir: Path) -> list[str]:
         shutil.copy2(source, target)
         copied.append(str(target))
     return copied
+
+
+def remove_stale_round_task_result(round_id: str, task_id: str, source_dir: Path, target_dir: Path) -> str:
+    if not task_id or task_id == round_id:
+        return ""
+    stale_source = source_dir / "TASK_RESULTS" / f"{round_id}_RESULT.md"
+    stale_target = target_dir / "TASK_RESULTS" / f"{round_id}_RESULT.md"
+    if stale_source.exists() or not stale_target.exists():
+        return ""
+    stale_target.unlink()
+    return str(stale_target)
 
 
 def build_task_result(round_id: str, result: dict[str, Any], target_dir: Path) -> str:
@@ -139,26 +166,26 @@ Declared Completion: `{result.get("declared_completion")}`
 
 Archive: `{target_dir}`
 
-## \u4fee\u6539\u4e86\u4ec0\u4e48
+## What Changed
 - Codex task `{task_id}` produced status `{result.get("status")}` with declared completion `{result.get("declared_completion")}`.
 
-## \u4fee\u6539\u6587\u4ef6
+## Modified Files
 
 {files_text}
 
-## \u9a8c\u8bc1\u547d\u4ee4
+## Verification Command
 
 {tests_text}
 
-## \u9a8c\u8bc1\u7ed3\u679c
+## Verification Result
 
 - Intake status: `{result.get("intake_status")}`
 
-## \u98ce\u9669/\u672a\u5b8c\u6210
+## Risks / Unfinished
 
 {risks_text}
 
-## \u4e0b\u4e00\u6b65\u5efa\u8bae
+## Next Recommendation
 
 - Continue only if Workbench verification and Gate pass.
 """
@@ -196,6 +223,9 @@ def intake_codex_result(
         write_json(target_dir / "RESULT.json", result)
         copied.extend(copy_optional_task_results(source_dir, target_dir))
         task_id = str(result.get("task_id") or round_id)
+        removed_stale = remove_stale_round_task_result(round_id, task_id, source_dir, target_dir)
+        if removed_stale:
+            copied.append(f"removed:{removed_stale}")
         task_result_path = target_dir / "TASK_RESULTS" / f"{task_id}_RESULT.md"
         if not task_result_path.exists():
             write_text(task_result_path, build_task_result(round_id, result, target_dir))

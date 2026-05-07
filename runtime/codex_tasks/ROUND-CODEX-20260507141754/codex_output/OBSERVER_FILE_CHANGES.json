@@ -1,0 +1,37 @@
+{
+  "round_id": "ROUND-CODEX-20260507141754",
+  "changed_files": [
+    "sandbox_projects/china_charter_landing_v5/README.md",
+    "sandbox_projects/china_charter_landing_v5/index.html",
+    "sandbox_projects/china_charter_landing_v5/styles.css"
+  ],
+  "files_changed": [
+    "sandbox_projects/china_charter_landing_v5/README.md",
+    "sandbox_projects/china_charter_landing_v5/index.html",
+    "sandbox_projects/china_charter_landing_v5/styles.css"
+  ],
+  "created_files": [
+    "sandbox_projects/china_charter_landing_v5/README.md",
+    "sandbox_projects/china_charter_landing_v5/index.html",
+    "sandbox_projects/china_charter_landing_v5/styles.css"
+  ],
+  "modified_files": [],
+  "deleted_files": [],
+  "scanned_at": "2026-05-07T14:57:42",
+  "raw_changed_files": [
+    "sandbox_projects/china_charter_landing_v5/README.md",
+    "sandbox_projects/china_charter_landing_v5/index.html",
+    "sandbox_projects/china_charter_landing_v5/styles.css"
+  ],
+  "task_changed_files": [
+    "sandbox_projects/china_charter_landing_v5/README.md",
+    "sandbox_projects/china_charter_landing_v5/index.html",
+    "sandbox_projects/china_charter_landing_v5/styles.css"
+  ],
+  "workbench_runtime_files": [],
+  "external_workspace_changes": [],
+  "allowed_scope": [
+    "sandbox_projects/china_charter_landing_v5/",
+    "sandbox_projects/china_charter_landing_v5/index.html"
+  ]
+}

@@ -522,6 +522,39 @@ class RoundQueueRunnerTests(unittest.TestCase):
             self.assertTrue((iteration / "NEXT_ALLOWED_ACTION.md").exists())
             self.assertTrue((iteration / "AUTO_ADVANCE_RESULT.md").exists())
             self.assertTrue((iteration / "EXECUTION_REQUEST.json").exists())
+
+    def test_target_round_id_starts_requested_ready_round(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old_package = write_package(root / "packages", "ROUND-AUTO-OLD")
+            target_package = write_package(root / "packages", "ROUND-CODEX-TARGET")
+            queue = root / "queue.json"
+            iteration = root / "iteration_loop"
+            write_json(
+                queue,
+                {
+                    "current_round": "ROUND-CODEX-RUNNING-OLD",
+                    "rounds": [
+                        {"id": "ROUND-CODEX-RUNNING-OLD", "status": "running", "path": str(old_package), "depends_on": []},
+                        {"id": "ROUND-AUTO-OLD", "status": "ready", "path": str(old_package), "depends_on": []},
+                        {"id": "ROUND-CODEX-TARGET", "status": "ready", "path": str(target_package), "depends_on": []},
+                    ],
+                },
+            )
+
+            result = run_once(
+                queue_path=queue,
+                iteration_dir=iteration,
+                results_root=root / "results",
+                target_round_id="ROUND-CODEX-TARGET",
+            )
+            queue_after = json.loads(queue.read_text(encoding="utf-8"))
+
+            self.assertEqual(result["status"], "started")
+            self.assertEqual(result["round_id"], "ROUND-CODEX-TARGET")
+            self.assertEqual(queue_after["current_round"], "ROUND-CODEX-TARGET")
+            self.assertEqual(queue_after["rounds"][1]["status"], "ready")
+            self.assertEqual(queue_after["rounds"][2]["status"], "running")
             self.assertEqual(result["execution_result"]["status"], "prepare_only")
 
     def test_execution_command_uses_task_id_from_task_list(self) -> None:

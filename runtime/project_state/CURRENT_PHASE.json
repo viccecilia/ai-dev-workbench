@@ -3,16 +3,16 @@
   "confidence": "high",
   "reason": "one or more rounds failed; next work should refine or repair behavior",
   "signals": {
-    "rounds_count": 107,
-    "accepted_count": 93,
-    "failed_count": 8,
+    "rounds_count": 155,
+    "accepted_count": 124,
+    "failed_count": 16,
     "blocked_count": 1,
-    "ready_count": 4,
+    "ready_count": 13,
     "running_count": 1,
-    "round_summaries_count": 95
+    "round_summaries_count": 134
   },
   "phase_defined": true,
-  "detected_at": "2026-05-07T09:37:39",
+  "detected_at": "2026-05-07T18:28:11",
   "source_paths": {
     "queue": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\workbench_execution_queue\\queue.json",
     "results": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results",

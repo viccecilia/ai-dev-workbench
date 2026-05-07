@@ -7,6 +7,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from scripts.codex_scope_scanner import parse_allowed_modify_scope, path_allowed
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CODEX_TASK_ROOT = ROOT / "runtime" / "codex_tasks"
@@ -53,6 +55,12 @@ def read_json(path: Path) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
+def read_text(path: Path) -> str:
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
 def should_skip(path: Path, root: Path, round_id: str = "") -> bool:
     try:
         relative = path.relative_to(root)
@@ -65,6 +73,39 @@ def should_skip(path: Path, root: Path, round_id: str = "") -> bool:
     if round_id and rel.startswith(f"runtime/codex_tasks/{round_id}/"):
         return True
     return False
+
+
+def is_workbench_runtime_file(path: str, round_id: str) -> bool:
+    normalized = path.replace("\\", "/")
+    runtime_prefixes = [
+        "runtime/iteration_loop/",
+        "runtime/observer/",
+        "runtime/verification/",
+        f"runtime/codex_tasks/{round_id}/",
+        f"runtime/results/{round_id}/",
+    ]
+    return any(normalized.startswith(prefix) for prefix in runtime_prefixes)
+
+
+def classify_changed_files(changed_files: list[str], round_id: str, allowed_scope: list[str]) -> dict[str, list[str]]:
+    raw = sorted(dict.fromkeys(str(path).replace("\\", "/") for path in changed_files if str(path).strip()))
+    workbench_runtime_files = [path for path in raw if is_workbench_runtime_file(path, round_id)]
+    task_changed_files = [
+        path
+        for path in raw
+        if path not in workbench_runtime_files and path_allowed(path, allowed_scope)
+    ]
+    external_workspace_changes = [
+        path
+        for path in raw
+        if path not in workbench_runtime_files and path not in task_changed_files
+    ]
+    return {
+        "raw_changed_files": raw,
+        "task_changed_files": task_changed_files,
+        "workbench_runtime_files": workbench_runtime_files,
+        "external_workspace_changes": external_workspace_changes,
+    }
 
 
 def file_hash(path: Path) -> str:
@@ -146,6 +187,10 @@ def write_after_changes(
     before = read_json(before_path)
     after = build_snapshot(root=root, round_id=round_id)
     changes = compare_snapshots(before, after, round_id=round_id)
+    allowed_scope = parse_allowed_modify_scope(read_text(codex_task_root / round_id / "CODEX_ALLOWED_SCOPE.md"))
+    classified = classify_changed_files(changes["changed_files"], round_id=round_id, allowed_scope=allowed_scope)
+    changes.update(classified)
+    changes["allowed_scope"] = allowed_scope
     output_path = codex_task_root / round_id / "codex_output" / "OBSERVER_FILE_CHANGES.json"
     write_json(output_path, changes)
     return {**changes, "path": str(output_path)}

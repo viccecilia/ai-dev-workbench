@@ -1,0 +1,16 @@
+{
+  "round_id": "ROUND-CODEX-VERIFY-TMP8ROREYUX",
+  "changed_files": [],
+  "files_changed": [],
+  "created_files": [],
+  "modified_files": [],
+  "deleted_files": [],
+  "scanned_at": "2026-05-07T18:01:56",
+  "raw_changed_files": [],
+  "task_changed_files": [],
+  "workbench_runtime_files": [],
+  "external_workspace_changes": [],
+  "allowed_scope": [
+    "runtime/test_creation/codex_test_marker.txt"
+  ]
+}

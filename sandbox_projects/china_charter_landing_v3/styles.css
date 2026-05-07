@@ -1,0 +1,374 @@
+:root {
+  color-scheme: light;
+  --ink: #18202a;
+  --muted: #5f6875;
+  --line: #d8e0e7;
+  --paper: #f7f8f5;
+  --panel: #ffffff;
+  --accent: #bc3f2f;
+  --accent-dark: #842f27;
+  --green: #2f6758;
+  --gold: #b9812d;
+  --blue: #2d5c88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 92vh;
+  padding: 24px clamp(18px, 4vw, 56px) 64px;
+  background:
+    linear-gradient(120deg, rgba(24, 32, 42, 0.74), rgba(24, 32, 42, 0.34)),
+    url("https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1800&q=80") center/cover;
+  color: #fff;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 0;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.94rem;
+}
+
+.nav-links a {
+  opacity: 0.88;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 40px;
+  align-items: end;
+  max-width: 1180px;
+  min-height: calc(92vh - 92px);
+  margin: 0 auto;
+}
+
+.hero-copy {
+  max-width: 760px;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 860px;
+  margin: 0 0 20px;
+  font-size: clamp(2.2rem, 6vw, 5.4rem);
+  line-height: 1.06;
+  letter-spacing: 0;
+}
+
+.hero-copy p:not(.eyebrow) {
+  max-width: 720px;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondary-button {
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  color: #fff;
+}
+
+.hero-panel {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.hero-panel span {
+  display: block;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+}
+
+.hero-panel strong {
+  display: block;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.hero-panel ul,
+.vehicle-notes {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-panel li,
+.vehicle-notes li {
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 76px clamp(18px, 4vw, 56px);
+}
+
+.section-kicker {
+  color: var(--accent-dark);
+}
+
+.section h2 {
+  max-width: 760px;
+  margin: 0 0 28px;
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  line-height: 1.18;
+}
+
+.feature-grid,
+.route-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-grid article,
+.route-card,
+.steps li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 22px;
+}
+
+.feature-grid h3,
+.route-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+}
+
+.feature-grid p,
+.route-card p,
+.steps p,
+.split-section p,
+.contact-band p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.route-section {
+  border-top: 1px solid var(--line);
+}
+
+.route-card span {
+  display: inline-flex;
+  margin-bottom: 14px;
+  color: var(--green);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.process-section {
+  max-width: none;
+  background: #eef3f1;
+}
+
+.process-section > * {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 16px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.split-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+  gap: 42px;
+  align-items: start;
+}
+
+.vehicle-notes {
+  margin: 0;
+  border-left: 4px solid var(--blue);
+  padding-left: 22px;
+}
+
+.vehicle-notes li {
+  border-top-color: var(--line);
+  color: var(--ink);
+}
+
+.contact-band {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  gap: 32px;
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+}
+
+.contact-band > div {
+  max-width: 760px;
+  justify-self: end;
+}
+
+.contact-band > .contact-box {
+  justify-self: start;
+}
+
+.contact-band .section-kicker,
+.contact-band p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contact-box {
+  padding: 24px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.contact-box strong,
+.contact-box span {
+  display: block;
+}
+
+.contact-box span {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .hero-grid,
+  .split-section,
+  .contact-band {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    align-items: start;
+    padding-top: 44px;
+  }
+
+  .feature-grid,
+  .route-list,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-band > div,
+  .contact-band > .contact-box {
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 10px 14px;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+  }
+
+  .hero-panel,
+  .feature-grid article,
+  .route-card,
+  .steps li,
+  .contact-box {
+    padding: 18px;
+  }
+}

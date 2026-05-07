@@ -55,9 +55,14 @@ class RoundQueueStateTests(unittest.TestCase):
             queue_path = Path(tmp) / "workbench_execution_queue" / "queue.json"
             write_queue(queue_path)
 
+            mark_round_status("ROUND-A", "running", path=queue_path)
+            data = load_queue(queue_path)
+            self.assertEqual(data["current_round"], "ROUND-A")
+
             mark_round_status("ROUND-A", "accepted", path=queue_path)
             data = load_queue(queue_path)
 
+            self.assertEqual(data["current_round"], "")
             self.assertEqual(get_round_by_id("ROUND-A", data=data)["status"], "accepted")
             self.assertEqual(get_round_by_id("ROUND-B", data=data)["status"], "ready")
 
@@ -66,6 +71,30 @@ class RoundQueueStateTests(unittest.TestCase):
 
             self.assertEqual(get_round_by_id("ROUND-B", data=data)["status"], "completed")
             self.assertEqual(get_round_by_id("ROUND-C", data=data)["status"], "ready")
+
+    def test_terminal_failure_clears_current_round(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            queue_path = Path(tmp) / "workbench_execution_queue" / "queue.json"
+            write_queue(queue_path)
+
+            mark_round_status("ROUND-A", "running", path=queue_path)
+            mark_round_status("ROUND-A", "failed", path=queue_path)
+            data = load_queue(queue_path)
+
+            self.assertEqual(data["current_round"], "")
+            self.assertEqual(get_round_by_id("ROUND-A", data=data)["status"], "failed")
+
+    def test_terminal_blocked_clears_current_round(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            queue_path = Path(tmp) / "workbench_execution_queue" / "queue.json"
+            write_queue(queue_path)
+
+            mark_round_status("ROUND-A", "running", path=queue_path)
+            mark_round_status("ROUND-A", "blocked", path=queue_path)
+            data = load_queue(queue_path)
+
+            self.assertEqual(data["current_round"], "")
+            self.assertEqual(get_round_by_id("ROUND-A", data=data)["status"], "blocked")
 
     def test_unlock_dependents_without_matching_dependency_keeps_blocked(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

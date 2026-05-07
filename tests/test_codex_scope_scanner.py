@@ -224,6 +224,81 @@ runtime/test_creation/
             self.assertTrue(result["passed"])
             self.assertEqual(result["changed_files"], ["scripts/execution_score.py"])
 
+    def test_task_changed_files_drive_scope_check_with_external_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = seed_scope_files(root)
+            write_text(
+                paths["codex_tasks"] / "ROUND-CODEX" / "CODEX_ALLOWED_SCOPE.md",
+                "- `sandbox_projects/demo/`",
+            )
+            write_json(
+                paths["observer"],
+                {
+                    "round_id": "ROUND-CODEX",
+                    "raw_changed_files": [
+                        "sandbox_projects/demo/index.html",
+                        "runtime/iteration_loop/UI_RUNNER_STATE.json",
+                        "ui/workbench_control_room.py",
+                    ],
+                    "task_changed_files": ["sandbox_projects/demo/index.html"],
+                    "workbench_runtime_files": ["runtime/iteration_loop/UI_RUNNER_STATE.json"],
+                    "external_workspace_changes": ["ui/workbench_control_room.py"],
+                    "changed_files": [
+                        "sandbox_projects/demo/index.html",
+                        "runtime/iteration_loop/UI_RUNNER_STATE.json",
+                        "ui/workbench_control_room.py",
+                    ],
+                },
+            )
+
+            result = scan_codex_scope(
+                round_id="ROUND-CODEX",
+                observer_path=paths["observer"],
+                codex_task_root=paths["codex_tasks"],
+                output_dir=paths["verification"],
+                results_root=paths["results"],
+            )
+
+            self.assertTrue(result["passed"])
+            self.assertEqual(result["changed_files"], ["sandbox_projects/demo/index.html"])
+            self.assertEqual(result["task_changed_files"], ["sandbox_projects/demo/index.html"])
+            self.assertEqual(result["workbench_runtime_files"], ["runtime/iteration_loop/UI_RUNNER_STATE.json"])
+            self.assertEqual(result["external_workspace_changes"], ["ui/workbench_control_room.py"])
+            self.assertEqual(result["out_of_scope_changes"], [])
+            self.assertEqual(result["forbidden_changes"], [])
+            self.assertIn("External workspace changes detected", result["warnings"][0])
+
+    def test_empty_task_changed_files_do_not_fallback_to_result_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = seed_scope_files(root)
+            write_json(
+                paths["observer"],
+                {
+                    "round_id": "ROUND-CODEX",
+                    "raw_changed_files": ["ui/workbench_control_room.py"],
+                    "task_changed_files": [],
+                    "external_workspace_changes": ["ui/workbench_control_room.py"],
+                },
+            )
+            write_json(
+                paths["results"] / "ROUND-CODEX" / "RESULT.json",
+                {"round_id": "ROUND-CODEX", "files_changed": ["runtime/test_creation/codex_test_marker.txt"]},
+            )
+
+            result = scan_codex_scope(
+                round_id="ROUND-CODEX",
+                observer_path=paths["observer"],
+                codex_task_root=paths["codex_tasks"],
+                output_dir=paths["verification"],
+                results_root=paths["results"],
+            )
+
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["changed_files"], [])
+            self.assertFalse(result["checks"]["changed_files_found"])
+
     def test_result_files_changed_is_fallback_when_observer_missing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

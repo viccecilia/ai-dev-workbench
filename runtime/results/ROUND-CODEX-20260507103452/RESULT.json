@@ -1,0 +1,43 @@
+{
+  "round_id": "ROUND-CODEX-20260507103452",
+  "declared_completion": true,
+  "files_changed": [
+    "runtime/test_creation/ui_task_20260507103452.txt",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/RESULT.json",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/PATCH_SUMMARY.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/TEST_OUTPUT.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/CONCLUSION.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/ROUND_SUMMARY.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/TASK_RESULTS/TASK-CODEX-20260507103452_RESULT.md"
+  ],
+  "commands_run": [
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\CODEX_TASK_BRIEF.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\CODEX_ALLOWED_SCOPE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\CODEX_FORBIDDEN_SCOPE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\CODEX_ACCEPTANCE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\CODEX_OUTPUT_CONTRACT.md",
+    "Test-Path -LiteralPath runtime\\test_creation",
+    "Get-ChildItem -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260507103452 -Force",
+    "git status --short",
+    "New-Item -ItemType Directory -Force -Path runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\codex_output\\TASK_RESULTS, runtime\\test_creation | Out-Null"
+  ],
+  "tests_run": [
+    "pending: Test-Path target file",
+    "pending: Select-String GOAL-UI-20260507103452 in target file",
+    "pending: Test-Path Codex output package files"
+  ],
+  "known_risks": [
+    "The original user goal text requests sandbox_projects/china_charter_landing_v2/, but CODEX_ALLOWED_SCOPE.md restricts this round to runtime/test_creation/. The out-of-scope landing page was not created.",
+    "git status could not run because git is not available on PATH in this shell."
+  ],
+  "status": "collected",
+  "source_artifacts": {
+    "RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\codex_output\\RESULT.json",
+    "PATCH_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\codex_output\\PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\codex_output\\TEST_OUTPUT.md",
+    "CONCLUSION.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\codex_output\\CONCLUSION.md",
+    "ROUND_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507103452\\codex_output\\ROUND_SUMMARY.md"
+  },
+  "intake_status": "collected",
+  "intaked_at": "2026-05-07T10:36:20"
+}

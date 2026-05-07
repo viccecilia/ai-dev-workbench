@@ -1,0 +1,31 @@
+{
+  "round_id": "ROUND-CODEX-20260507111116",
+  "changed_files": [
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "sandbox_projects/china_charter_landing_v3/README.md",
+    "sandbox_projects/china_charter_landing_v3/index.html",
+    "sandbox_projects/china_charter_landing_v3/styles.css",
+    "tests/test_control_room_ui.py",
+    "ui/workbench_control_room.py"
+  ],
+  "files_changed": [
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "sandbox_projects/china_charter_landing_v3/README.md",
+    "sandbox_projects/china_charter_landing_v3/index.html",
+    "sandbox_projects/china_charter_landing_v3/styles.css",
+    "tests/test_control_room_ui.py",
+    "ui/workbench_control_room.py"
+  ],
+  "created_files": [
+    "sandbox_projects/china_charter_landing_v3/README.md",
+    "sandbox_projects/china_charter_landing_v3/index.html",
+    "sandbox_projects/china_charter_landing_v3/styles.css"
+  ],
+  "modified_files": [
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "tests/test_control_room_ui.py",
+    "ui/workbench_control_room.py"
+  ],
+  "deleted_files": [],
+  "scanned_at": "2026-05-07T11:14:42"
+}

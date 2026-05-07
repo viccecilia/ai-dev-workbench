@@ -1,0 +1,43 @@
+{
+  "round_id": "ROUND-CODEX-20260507120205",
+  "declared_completion": true,
+  "files_changed": [
+    "sandbox_projects/china_charter_landing_v4/index.html",
+    "sandbox_projects/china_charter_landing_v4/styles.css",
+    "sandbox_projects/china_charter_landing_v4/README.md"
+  ],
+  "commands_run": [
+    "Get-ChildItem -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205' -Force | Select-Object Name,Length,LastWriteTime",
+    "Get-Content -Raw -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\CODEX_ALLOWED_SCOPE.md'",
+    "Get-Content -Raw -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\CODEX_FORBIDDEN_SCOPE.md'",
+    "Get-Content -Raw -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\CODEX_ACCEPTANCE.md'",
+    "Get-Content -Raw -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\CODEX_OUTPUT_CONTRACT.md'",
+    "Get-Content -Raw -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\CODEX_EXECUTION_REQUEST.json'",
+    "Get-ChildItem -Recurse -Path 'runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\observer' -Force | Select-Object FullName,Length",
+    "Get-ChildItem -Path 'sandbox_projects' -Force -ErrorAction SilentlyContinue | Select-Object Name,Mode,LastWriteTime",
+    "New-Item -ItemType Directory -Force -Path 'sandbox_projects\\china_charter_landing_v4','runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\codex_output\\TASK_RESULTS' | Out-Null",
+    "Get-ChildItem -Path 'sandbox_projects\\china_charter_landing_v4' -File | Select-Object Name,Length",
+    "Select-String -Path 'sandbox_projects\\china_charter_landing_v4\\index.html' -Pattern 'GOAL-UI-20260507120205' | Select-Object LineNumber,Line",
+    "$cutoff = Get-Date '2026-05-07T12:29:11'; Get-ChildItem -Path 'ui','tests','scripts' -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $cutoff } | Select-Object FullName,LastWriteTime",
+    "$html = Get-Content -Raw -Path 'sandbox_projects\\china_charter_landing_v4\\index.html'; @('index.html','styles.css','README.md') | ForEach-Object { if (-not (Test-Path \"sandbox_projects\\china_charter_landing_v4\\$_\")) { throw \"Missing $_\" } }; if ($html -notmatch 'GOAL-UI-20260507120205') { throw 'Missing goal marker' }; 'verification_passed'"
+  ],
+  "tests_run": [
+    "Verified requested files exist in sandbox_projects/china_charter_landing_v4.",
+    "Verified sandbox_projects/china_charter_landing_v4/index.html contains GOAL-UI-20260507120205.",
+    "Checked ui/, tests/, and scripts/ for files newer than the task package timestamp; no output was returned."
+  ],
+  "known_risks": [
+    "Workbench Gate has not been self-approved by Codex; it must be collected and decided by Workbench intake.",
+    "The hero image is loaded from a public image URL, so the photo may not display when the browser is offline."
+  ],
+  "status": "collected",
+  "source_artifacts": {
+    "RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\codex_output\\RESULT.json",
+    "PATCH_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\codex_output\\PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\codex_output\\TEST_OUTPUT.md",
+    "CONCLUSION.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\codex_output\\CONCLUSION.md",
+    "ROUND_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507120205\\codex_output\\ROUND_SUMMARY.md"
+  },
+  "intake_status": "collected",
+  "intaked_at": "2026-05-07T12:32:41"
+}

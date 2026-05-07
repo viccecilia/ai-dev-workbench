@@ -1,0 +1,33 @@
+{
+  "round_id": "ROUND-CODEX-20260507104512",
+  "declared_completion": true,
+  "files_changed": [
+    "sandbox_projects/china_charter_landing_v2/index.html",
+    "sandbox_projects/china_charter_landing_v2/styles.css",
+    "sandbox_projects/china_charter_landing_v2/README.md"
+  ],
+  "commands_run": [
+    "Get-Content -Path runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\CODEX_TASK_BRIEF.md",
+    "Get-Content -Path runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\CODEX_ALLOWED_SCOPE.md",
+    "Get-Content -Path runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\CODEX_FORBIDDEN_SCOPE.md",
+    "Get-Content -Path runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\CODEX_ACCEPTANCE.md",
+    "Get-Content -Path runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\CODEX_OUTPUT_CONTRACT.md",
+    "python -B -c \"from pathlib import Path; root=Path('sandbox_projects/china_charter_landing_v2'); required=['index.html','styles.css','README.md']; missing=[name for name in required if not (root/name).exists()]; assert not missing, missing; html=(root/'index.html').read_text(encoding='utf-8'); checks=['GOAL-UI-20260507104512','styles.css','日本包车','推荐路线','车型说明','微信咨询','FAQ']; absent=[c for c in checks if c not in html]; assert not absent, absent; print('china_charter_landing_v2_ok')\""
+  ],
+  "tests_run": [
+    "china_charter_landing_v2_ok"
+  ],
+  "known_risks": [
+    "The landing page references a public Unsplash image URL for visual presentation; the core content remains readable if the image cannot load."
+  ],
+  "status": "collected",
+  "source_artifacts": {
+    "RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\codex_output\\RESULT.json",
+    "PATCH_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\codex_output\\PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\codex_output\\TEST_OUTPUT.md",
+    "CONCLUSION.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\codex_output\\CONCLUSION.md",
+    "ROUND_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507104512\\codex_output\\ROUND_SUMMARY.md"
+  },
+  "intake_status": "collected",
+  "intaked_at": "2026-05-07T10:50:51"
+}

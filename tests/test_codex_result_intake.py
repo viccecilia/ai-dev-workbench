@@ -92,6 +92,68 @@ class CodexResultIntakeTests(unittest.TestCase):
             self.assertTrue(archived_result["declared_completion"])
             self.assertEqual(archived_result["intake_status"], "collected")
 
+    def test_missing_task_id_is_inferred_from_task_result_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = write_complete_codex_output(root, round_id="ROUND-CODEX-NO-TASK-ID")
+            source_result = json.loads((output / "RESULT.json").read_text(encoding="utf-8"))
+            source_result.pop("task_id")
+            write_json(output / "RESULT.json", source_result)
+
+            intake_codex_result(
+                "ROUND-CODEX-NO-TASK-ID",
+                codex_task_root=root / "codex_tasks",
+                results_root=root / "results",
+            )
+
+            archive = root / "results" / "ROUND-CODEX-NO-TASK-ID"
+            archived_result = json.loads((archive / "RESULT.json").read_text(encoding="utf-8"))
+            self.assertEqual(archived_result["task_id"], "TASK-CODEX")
+            self.assertFalse((archive / "TASK_RESULTS" / "ROUND-CODEX-NO-TASK-ID_RESULT.md").exists())
+
+    def test_reintake_removes_stale_round_id_fallback_when_task_id_is_inferred(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = write_complete_codex_output(root, round_id="ROUND-CODEX-REINTAKE")
+            source_result = json.loads((output / "RESULT.json").read_text(encoding="utf-8"))
+            source_result.pop("task_id")
+            write_json(output / "RESULT.json", source_result)
+            archive = root / "results" / "ROUND-CODEX-REINTAKE"
+            write_text(archive / "TASK_RESULTS" / "ROUND-CODEX-REINTAKE_RESULT.md", "# Old generated fallback")
+
+            intake_codex_result(
+                "ROUND-CODEX-REINTAKE",
+                codex_task_root=root / "codex_tasks",
+                results_root=root / "results",
+            )
+
+            self.assertFalse((archive / "TASK_RESULTS" / "ROUND-CODEX-REINTAKE_RESULT.md").exists())
+            self.assertTrue((archive / "TASK_RESULTS" / "TASK-CODEX_RESULT.md").exists())
+
+    def test_generated_task_result_uses_verifier_required_headings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = write_complete_codex_output(root)
+            for path in (output / "TASK_RESULTS").glob("*.md"):
+                path.unlink()
+
+            intake_codex_result(
+                "ROUND-CODEX",
+                codex_task_root=root / "codex_tasks",
+                results_root=root / "results",
+            )
+
+            content = (root / "results" / "ROUND-CODEX" / "TASK_RESULTS" / "ROUND-CODEX_RESULT.md").read_text(encoding="utf-8")
+            for heading in [
+                "## What Changed",
+                "## Modified Files",
+                "## Verification Command",
+                "## Verification Result",
+                "## Risks / Unfinished",
+                "## Next Recommendation",
+            ]:
+                self.assertIn(heading, content)
+
     def test_missing_round_summary_blocks_intake(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

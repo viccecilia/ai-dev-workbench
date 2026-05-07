@@ -1,0 +1,31 @@
+{
+  "round_id": "ROUND-CODEX-20260507103452",
+  "status": "failed",
+  "passed": false,
+  "checks": {
+    "result_exists": true,
+    "patch_summary_exists": true,
+    "round_summary_exists": true,
+    "result_files_mentioned": true,
+    "patch_changes_mentioned_in_round_summary": false,
+    "status_consistent": false
+  },
+  "missing_result_files": [],
+  "missing_patch_paths": [
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/CONCLUSION.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/PATCH_SUMMARY.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/RESULT.json",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/ROUND_SUMMARY.md",
+    "runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/TASK_RESULTS/TASK-CODEX-20260507103452_RESULT.md"
+  ],
+  "paths": {
+    "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507103452\\RESULT.json",
+    "patch_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507103452\\PATCH_SUMMARY.md",
+    "round_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507103452\\ROUND_SUMMARY.md",
+    "output": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507103452\\SUMMARY_CONSISTENCY_CHECK.json"
+  },
+  "reasons": [
+    "PATCH_SUMMARY.md paths not mentioned in ROUND_SUMMARY.md: runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/CONCLUSION.md, runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/PATCH_SUMMARY.md, runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/RESULT.json, runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/ROUND_SUMMARY.md, runtime/codex_tasks/ROUND-CODEX-20260507103452/codex_output/TASK_RESULTS/TASK-CODEX-20260507103452_RESULT.md",
+    "RESULT.json status or declared_completion conflicts with ROUND_SUMMARY.md."
+  ]
+}

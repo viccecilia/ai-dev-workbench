@@ -70,27 +70,27 @@ def seed_codex_round(root: Path, round_id: str = "ROUND-CODEX") -> dict[str, Pat
         results / round_id / "TASK_RESULTS" / "TASK-CODEX_RESULT.md",
         f"""# Task Result
 
-## 修改了什么
+## What Changed
 
 - Created the Codex marker file.
 
-## 修改文件
+## Modified Files
 
 - {marker_relative}
 
-## 验证命令
+## Verification Command
 
 - python -B -m unittest tests.test_codex_verification_generator -v
 
-## 验证结果
+## Verification Result
 
 - passed
 
-## 风险/未完成
+## Risks / Unfinished
 
 - No known risks.
 
-## 下一步建议
+## Next Recommendation
 
 - continue
 """,
@@ -241,23 +241,23 @@ class CodexVerificationGeneratorTests(unittest.TestCase):
                 paths["results"] / "ROUND-CODEX" / "TASK_RESULTS" / "TASK-CODEX_RESULT.md",
                 """# Task Result
 
-## 修改了什么
+## What Changed
 
 - Created marker.
 
-## 修改文件
+## Modified Files
 
 - runtime/test_creation/codex_test_marker.txt
 
-## 验证命令
+## Verification Command
 
 - python -B -m unittest tests.test_codex_verification_generator -v
 
-## 验证结果
+## Verification Result
 
 - passed
 
-## 风险/未完成
+## Risks / Unfinished
 
 - No known risks.
 """,
@@ -275,6 +275,8 @@ class CodexVerificationGeneratorTests(unittest.TestCase):
             self.assertFalse(result["passed"])
             self.assertFalse(result["checks"]["task_results_have_required_sections"])
             self.assertFalse(result["task_result_checks"]["passed"])
+            self.assertIn("TASK_RESULTS/*.md missing exact required headings", " ".join(result["reasons"]))
+            self.assertIn("Next Recommendation", result["task_result_checks"]["details"]["TASK-CODEX_RESULT.md"]["missing_sections"])
 
     def test_summary_missing_required_sections_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -293,6 +295,53 @@ class CodexVerificationGeneratorTests(unittest.TestCase):
 
             self.assertFalse(result["passed"])
             self.assertFalse(result["checks"]["summary_has_required_sections"])
+            self.assertIn("ROUND_SUMMARY.md missing exact required headings", " ".join(result["reasons"]))
+            self.assertIn("Incomplete Or Risks", result["summary_missing_sections"])
+
+    def test_summary_heading_mismatch_fails_with_exact_heading_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = seed_codex_round(root)
+            write_text(
+                paths["results"] / "ROUND-CODEX" / "ROUND_SUMMARY.md",
+                """# Round Summary
+
+## What Changed
+
+- runtime/test_creation/codex_test_marker.txt
+
+## Task Status
+
+- success
+
+## Verification Notes
+
+- command: python -B -m unittest tests.test_codex_verification_generator -v
+- test result: passed
+
+## Incomplete Or Risks
+
+- No known risks.
+
+## Next Recommendation
+
+- continue
+""",
+            )
+
+            result = generate_codex_verification(
+                round_id="ROUND-CODEX",
+                marker_path=paths["marker"],
+                results_root=paths["results"],
+                codex_task_root=paths["codex_tasks"],
+                verification_dir=paths["verification"],
+                observer_path=paths["observer"],
+            )
+
+            self.assertFalse(result["passed"])
+            self.assertFalse(result["checks"]["summary_has_required_sections"])
+            self.assertEqual(result["summary_missing_sections"], ["Verification Result"])
+            self.assertIn("ROUND_SUMMARY.md missing exact required headings: Verification Result", " ".join(result["reasons"]))
 
     def test_summary_missing_modified_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

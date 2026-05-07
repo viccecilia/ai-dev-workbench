@@ -87,6 +87,16 @@ class CodexTaskPackageBuilderTests(unittest.TestCase):
             self.assertIn("ROUND_SUMMARY.md", contract)
             self.assertIn("TASK_RESULTS/", contract)
             self.assertIn("{TASK_ID}_RESULT.md", contract)
+            self.assertIn("## Verification Result", contract)
+            self.assertIn("## Incomplete Or Risks", contract)
+            self.assertIn("## Modified Files", contract)
+            self.assertIn("## Verification Command", contract)
+            self.assertIn("## Risks / Unfinished", contract)
+            self.assertIn("Use the required markdown headings exactly as written", contract)
+            self.assertIn("Do not rename `## Verification Result` to `## Verification Notes`", contract)
+            self.assertIn("List every task file changed", contract)
+            self.assertIn("Include the exact validation command", contract)
+            self.assertIn("No known risks", contract)
             self.assertIn("Workbench Gate decides accepted / failed", contract)
 
     def test_manifest_records_source_and_outputs(self) -> None:
@@ -132,6 +142,24 @@ User task:
             brief = (output_root / "ROUND-CODEX-TEST" / "CODEX_TASK_BRIEF.md").read_text(encoding="utf-8")
             self.assertIn("runtime/test_creation/ui_codex_smoke_marker.txt", brief)
             self.assertNotIn("generated_from_control_room_task_input", brief)
+
+    def test_task_brief_repeats_required_summary_quality_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            round_dir = root / "queue" / "ROUND-CODEX-TEST"
+            output_root = root / "codex_tasks"
+            write_text(round_dir / "ROUND_GOAL.md", "Goal")
+            write_text(round_dir / "TASK_LIST.md", "Task")
+            write_text(round_dir / "ALLOWED_SCOPE.md", "sandbox_projects/demo/")
+            write_text(round_dir / "FORBIDDEN_SCOPE.md", "runtime/kernel/")
+            write_text(round_dir / "ACCEPTANCE_CRITERIA.md", "done")
+
+            build_codex_task_package("ROUND-CODEX-TEST", round_dir=round_dir, output_root=output_root)
+
+            brief = (output_root / "ROUND-CODEX-TEST" / "CODEX_TASK_BRIEF.md").read_text(encoding="utf-8")
+            self.assertIn("Use every required markdown heading exactly as written", brief)
+            self.assertIn("Do not replace `## Verification Result` with `## Verification Notes`", brief)
+            self.assertIn("Include changed file paths, verification command(s), verification result, risks/unfinished work, and next recommendation", brief)
 
 
 if __name__ == "__main__":

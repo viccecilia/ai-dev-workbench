@@ -17,16 +17,15 @@ DEFAULT_VERIFICATION_DIR = ROOT / "runtime" / "verification"
 DEFAULT_MARKER_PATH = ROOT / "runtime" / "test_creation" / "codex_test_marker.txt"
 EXPECTED_MARKER_CONTENT = "created by codex"
 REQUIRED_ARTIFACTS = ["RESULT.json", "PATCH_SUMMARY.md", "TEST_OUTPUT.md", "CONCLUSION.md"]
-REQUIRED_SUMMARY_SECTIONS = ["What Changed", "Task Status", "Verification Result", "Next Recommendation"]
-REQUIRED_TASK_RESULT_SECTION_GROUPS = [
-    {"name": "What Changed", "variants": ["What Changed", "修改了什么"]},
-    {"name": "Modified Files", "variants": ["Modified Files", "修改文件"]},
-    {"name": "Verification Command", "variants": ["Verification Command", "验证命令"]},
-    {"name": "Verification Result", "variants": ["Verification Result", "验证结果"]},
-    {"name": "Risks / Unfinished", "variants": ["Risks / Unfinished", "Risks", "Unfinished", "风险/未完成"]},
-    {"name": "Next Recommendation", "variants": ["Next Recommendation", "下一步建议"]},
+REQUIRED_SUMMARY_SECTIONS = ["What Changed", "Task Status", "Verification Result", "Incomplete Or Risks", "Next Recommendation"]
+REQUIRED_TASK_RESULT_SECTIONS = [
+    "What Changed",
+    "Modified Files",
+    "Verification Command",
+    "Verification Result",
+    "Risks / Unfinished",
+    "Next Recommendation",
 ]
-REQUIRED_TASK_RESULT_SECTIONS = [group["name"] for group in REQUIRED_TASK_RESULT_SECTION_GROUPS]
 
 
 def resolve_workspace_path(path: str | Path) -> Path:
@@ -87,19 +86,34 @@ def artifact_status(source_dir: Path) -> dict[str, bool]:
     return {name: (source_dir / name).exists() for name in REQUIRED_ARTIFACTS}
 
 
+def markdown_heading_names(markdown_text: str) -> list[str]:
+    headings: list[str] = []
+    for line in markdown_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            headings.append(stripped.lstrip("#").strip())
+    return headings
+
+
+def missing_exact_headings(markdown_text: str, required_sections: list[str]) -> list[str]:
+    existing = {heading.lower() for heading in markdown_heading_names(markdown_text)}
+    return [section for section in required_sections if section.lower() not in existing]
+
+
+def summary_missing_required_sections(summary_text: str) -> list[str]:
+    return missing_exact_headings(summary_text, REQUIRED_SUMMARY_SECTIONS)
+
+
 def summary_has_required_sections(summary_text: str) -> bool:
-    normalized = summary_text.lower()
-    return all(section.lower() in normalized for section in REQUIRED_SUMMARY_SECTIONS)
+    return not summary_missing_required_sections(summary_text)
 
 
 def markdown_has_sections(markdown_text: str, sections: list[str]) -> bool:
-    normalized = markdown_text.lower()
-    return all(section.lower() in normalized for section in sections)
+    return not missing_exact_headings(markdown_text, sections)
 
 
 def markdown_has_section_group(markdown_text: str, variants: list[str]) -> bool:
-    normalized = markdown_text.lower()
-    return any(variant.lower() in normalized for variant in variants)
+    return not missing_exact_headings(markdown_text, [variants[0]])
 
 
 def markdown_section_body(summary_text: str, section_name: str) -> str:
@@ -224,11 +238,7 @@ def task_result_quality(task_result_files: list[Path]) -> dict[str, Any]:
     details: dict[str, dict[str, Any]] = {}
     for path in task_result_files:
         text = read_text(path)
-        missing_sections = [
-            group["name"]
-            for group in REQUIRED_TASK_RESULT_SECTION_GROUPS
-            if not markdown_has_section_group(text, group["variants"])
-        ]
+        missing_sections = missing_exact_headings(text, REQUIRED_TASK_RESULT_SECTIONS)
         details[path.name] = {
             "passed": not missing_sections,
             "missing_sections": missing_sections,
@@ -236,7 +246,7 @@ def task_result_quality(task_result_files: list[Path]) -> dict[str, Any]:
         }
     return {
         "passed": bool(task_result_files) and all(item["passed"] for item in details.values()),
-        "required_sections": [group["name"] for group in REQUIRED_TASK_RESULT_SECTION_GROUPS],
+        "required_sections": REQUIRED_TASK_RESULT_SECTIONS,
         "details": details,
     }
 
@@ -336,6 +346,7 @@ def generate_codex_verification(
         expected_marker_content = read_text(marker).strip()
     marker_text = read_text(marker).strip()
     quality_checks = summary_quality_checks(summary_text, effective_result_package)
+    missing_summary_sections = summary_missing_required_sections(summary_text)
     raw_consistency_check = check_summary_consistency(round_id=round_id, results_root=results_root)
     if observed_files:
         consistency_check = summary_observer_consistency(
@@ -366,7 +377,7 @@ def generate_codex_verification(
         "summary_exists": summary_path.exists(),
         "task_results_exist": bool(task_result_files),
         "task_results_have_required_sections": bool(task_result_checks.get("passed")),
-        "summary_has_required_sections": summary_has_required_sections(summary_text),
+        "summary_has_required_sections": not missing_summary_sections,
         **summary_evidence_checks,
         "summary_quality_passed": summary_quality_passed,
     }
@@ -409,9 +420,9 @@ def generate_codex_verification(
             for name, detail in (task_result_checks.get("details") or {}).items()
             if not detail.get("passed")
         ]
-        reasons.append("TASK_RESULTS are missing required audit sections: " + "; ".join(failed_files))
+        reasons.append("TASK_RESULTS/*.md missing exact required headings: " + "; ".join(failed_files))
     if checks["summary_exists"] and not checks["summary_has_required_sections"]:
-        reasons.append("ROUND_SUMMARY.md is missing required audit sections.")
+        reasons.append("ROUND_SUMMARY.md missing exact required headings: " + ", ".join(missing_summary_sections))
     if checks["summary_exists"] and not checks["summary_quality_passed"]:
         failed_quality = [name for name, passed_quality in summary_evidence_checks.items() if not passed_quality]
         reasons.append("ROUND_SUMMARY.md failed quality checks: " + ", ".join(failed_quality))
@@ -430,6 +441,8 @@ def generate_codex_verification(
         "checks": checks,
         "artifact_checks": artifact_checks,
         "task_result_checks": task_result_checks,
+        "summary_required_sections": REQUIRED_SUMMARY_SECTIONS,
+        "summary_missing_sections": missing_summary_sections,
         "summary_quality_checks": quality_checks,
         "summary_consistency_check": consistency_check,
         "scope_check": scope_check,

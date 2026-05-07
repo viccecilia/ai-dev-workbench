@@ -1176,6 +1176,7 @@ def run_once(
     gate_after_execute: bool = True,
     dry_run: bool = False,
     auto_goal: bool = False,
+    target_round_id: str = "",
 ) -> dict[str, Any]:
     queue_path = _resolve_path(queue_path)
     iteration_dir = _resolve_path(iteration_dir)
@@ -1204,8 +1205,43 @@ def run_once(
     )
     queue = load_queue(queue_path)
     ready_rounds = get_ready_rounds(data=queue)
+    target_round_id = str(target_round_id or "").strip()
 
-    if not ready_rounds:
+    if target_round_id:
+        target_item = next((item for item in queue.get("rounds", []) if _round_id(item) == target_round_id), None)
+        if not target_item:
+            result = {
+                "status": "idle",
+                "mode": mode,
+                "dry_run": dry_run,
+                "reason": "target_round_not_found",
+                "round_id": target_round_id,
+                "queue_path": str(queue_path),
+                "reconciled_running_rounds": reconciled_running_rounds,
+            }
+            write_auto_advance_result(iteration_dir, result)
+            return result
+        target_status = str(target_item.get("status", "")).lower()
+        if target_status == "ready":
+            round_item = target_item
+            round_id = _round_id(round_item)
+        elif mode == "execute" and target_status == "running":
+            round_item = target_item
+            round_id = _round_id(round_item)
+        else:
+            result = {
+                "status": "idle",
+                "mode": mode,
+                "dry_run": dry_run,
+                "reason": "target_round_not_ready",
+                "round_id": target_round_id,
+                "target_status": target_status,
+                "queue_path": str(queue_path),
+                "reconciled_running_rounds": reconciled_running_rounds,
+            }
+            write_auto_advance_result(iteration_dir, result)
+            return result
+    elif not ready_rounds:
         current_round_id = str(queue.get("current_round") or "")
         running_round = next(
             (
@@ -1234,12 +1270,12 @@ def run_once(
         round_item = ready_rounds[0]
         round_id = _round_id(round_item)
 
-    if ready_rounds and not dependencies_satisfied(round_item, data=queue):
+    if (ready_rounds or target_round_id) and not dependencies_satisfied(round_item, data=queue):
         result = {
             "status": "blocked",
             "mode": mode,
             "dry_run": dry_run,
-            "reason": "dependencies_not_satisfied",
+            "reason": "target_dependencies_not_satisfied" if target_round_id else "dependencies_not_satisfied",
             "round_id": round_id,
             "queue_path": str(queue_path),
         }
@@ -1456,6 +1492,7 @@ def run_auto_advance(
     engine: str | None = None,
     dry_run: bool = False,
     auto_goal: bool = False,
+    target_round_id: str = "",
 ) -> dict[str, Any]:
     queue_path = _resolve_path(queue_path)
     iteration_dir = _resolve_path(iteration_dir)
@@ -1483,6 +1520,7 @@ def run_auto_advance(
             gate_after_execute=False,
             dry_run=dry_run,
             auto_goal=False,
+            target_round_id=target_round_id if rounds_run == 0 else "",
         )
         history.append({"phase": "start", **start_result})
 
@@ -1583,6 +1621,7 @@ def run_auto_loop(
     mode: str = "execute",
     engine: str | None = None,
     dry_run: bool = False,
+    target_round_id: str = "",
 ) -> dict[str, Any]:
     if max_rounds <= 0:
         max_rounds = DEFAULT_AUTO_LOOP_MAX_ROUNDS
@@ -1599,6 +1638,7 @@ def run_auto_loop(
         engine=engine,
         dry_run=dry_run,
         auto_goal=True,
+        target_round_id=target_round_id,
     )
 
 
@@ -1736,6 +1776,7 @@ def main() -> None:
             mode=mode,
             engine=args.engine,
             dry_run=args.dry_run,
+            target_round_id=args.round_id,
         )
     elif args.max_rounds > 0:
         result = run_auto_advance(
@@ -1751,6 +1792,7 @@ def main() -> None:
             engine=args.engine,
             dry_run=args.dry_run,
             auto_goal=args.auto_goal,
+            target_round_id=args.round_id,
         )
     else:
         result = run_once(
@@ -1764,6 +1806,7 @@ def main() -> None:
             engine=args.engine,
             dry_run=args.dry_run,
             auto_goal=args.auto_goal,
+            target_round_id=args.round_id,
         )
 
     print("AUTO_ADVANCE_RESULT")

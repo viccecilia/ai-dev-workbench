@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import html
 import os
 import re
 import shutil
@@ -27,6 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "runtime"
 ITERATION_LOOP = RUNTIME / "iteration_loop"
 UI_RUNNER_STATE = ITERATION_LOOP / "UI_RUNNER_STATE.json"
+UI_ACTIVE_RUN = ITERATION_LOOP / "UI_ACTIVE_RUN.json"
+UI_PENDING_ROUND = ITERATION_LOOP / "UI_PENDING_ROUND.json"
 VERIFICATION = RUNTIME / "verification"
 OBSERVER = RUNTIME / "observer"
 RESULTS = RUNTIME / "results"
@@ -45,6 +48,14 @@ API_SMOKE_TEST = ROOT / "scripts" / "api_smoke_test.py"
 
 def ui_runner_state_path() -> Path:
     return ITERATION_LOOP / "UI_RUNNER_STATE.json"
+
+
+def ui_active_run_path() -> Path:
+    return ITERATION_LOOP / "UI_ACTIVE_RUN.json"
+
+
+def ui_pending_round_path() -> Path:
+    return ITERATION_LOOP / "UI_PENDING_ROUND.json"
 
 ENGINE_LABELS = {
     "openai_api": "ChatGPT / OpenAI API",
@@ -357,6 +368,88 @@ def inject_css() -> None:
           color:#475569;
           font-size:12px;
           margin-top:6px;
+          overflow-wrap:anywhere;
+        }
+        .flow-stepper {
+          display:grid;
+          grid-template-columns: repeat(10, minmax(76px, 1fr));
+          gap: 6px;
+          align-items: stretch;
+          margin: 10px 0 12px;
+          overflow-x: auto;
+          padding-bottom: 2px;
+        }
+        .flow-step {
+          border: 1px solid #dbe3ef;
+          border-radius: 8px;
+          background: #f8fafc;
+          min-height: 72px;
+          padding: 8px 8px 7px;
+          position: relative;
+        }
+        .flow-step::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          right: -7px;
+          width: 7px;
+          height: 2px;
+          background: #cbd5e1;
+        }
+        .flow-step:last-child::after { display:none; }
+        .flow-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 999px;
+          margin-bottom: 6px;
+          background: #94a3b8;
+        }
+        .flow-name {
+          color: #0f172a;
+          font-size: 12px;
+          font-weight: 750;
+          line-height: 1.25;
+          overflow-wrap: anywhere;
+        }
+        .flow-status {
+          color: #475569;
+          font-size: 11px;
+          margin-top: 5px;
+          overflow-wrap: anywhere;
+        }
+        .flow-step.done { border-color:#bbf7d0; background:#f0fdf4; }
+        .flow-step.done .flow-dot { background:#16a34a; }
+        .flow-step.running { border-color:#bfdbfe; background:#eff6ff; }
+        .flow-step.running .flow-dot { background:#2563eb; }
+        .flow-step.failed { border-color:#fecaca; background:#fef2f2; }
+        .flow-step.failed .flow-dot { background:#dc2626; }
+        .flow-step.waiting { border-color:#e2e8f0; background:#f8fafc; }
+        .flow-step.waiting .flow-dot { background:#94a3b8; }
+        .flow-step.skipped { border-color:#e5e7eb; background:#f9fafb; }
+        .flow-step.skipped .flow-dot { background:#9ca3af; }
+        .flow-step.warning { border-color:#fde68a; background:#fffbeb; }
+        .flow-step.warning .flow-dot { background:#d97706; }
+        .lifecycle-banner {
+          border: 1px solid #dbe3ef;
+          border-radius: 8px;
+          padding: 12px 14px;
+          margin: 10px 0 12px;
+          background: #f8fafc;
+        }
+        .lifecycle-banner.started { border-color:#bfdbfe; background:#eff6ff; }
+        .lifecycle-banner.running { border-color:#bfdbfe; background:#eff6ff; }
+        .lifecycle-banner.accepted { border-color:#bbf7d0; background:#f0fdf4; }
+        .lifecycle-banner.failed { border-color:#fecaca; background:#fef2f2; }
+        .lifecycle-banner.blocked { border-color:#fde68a; background:#fffbeb; }
+        .lifecycle-title {
+          color:#0f172a;
+          font-size:16px;
+          font-weight:800;
+          margin-bottom:4px;
+        }
+        .lifecycle-detail {
+          color:#475569;
+          font-size:13px;
           overflow-wrap:anywhere;
         }
         .top-anchor-nav {
@@ -844,13 +937,15 @@ def run_api_smoke_test(engine: str, timeout: int = 45) -> dict[str, Any]:
     }
 
 
-def runner_command(action: str, engine: str | None = None) -> list[str]:
+def runner_command(action: str, engine: str | None = None, round_id: str = "") -> list[str]:
     base = [sys.executable, str(ROUND_QUEUE_RUNNER)]
     selected_engine = engine or active_engine()
+    target_args = ["--round-id", round_id] if round_id else []
     if action == "run_next":
-        return base + ["--once", "--mode", "execute", "--engine", selected_engine, "--clear-control"]
+        return base + ["--once", "--mode", "execute", "--engine", selected_engine, "--clear-control"] + target_args
     if action == "run_auto_loop":
-        return base + ["--auto-loop", "--max-rounds", "5", "--mode", "execute", "--engine", selected_engine, "--clear-control"]
+        max_rounds = "1" if round_id else "5"
+        return base + ["--auto-loop", "--max-rounds", max_rounds, "--mode", "execute", "--engine", selected_engine, "--clear-control"] + target_args
     if action == "pause":
         return base + ["--control", "pause"]
     if action == "stop":
@@ -920,7 +1015,7 @@ def refresh_ui_runner_state(path: Path | None = None) -> dict[str, Any]:
     return state
 
 
-def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
+def _legacy_trigger_runner_unused(action: str, timeout: int = 180) -> dict[str, Any]:
     selected_engine = active_engine()
     command = runner_command(action, engine=selected_engine)
     if action == "run_auto_loop":
@@ -980,7 +1075,10 @@ def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
 
 def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
     selected_engine = active_engine()
-    command = runner_command(action, engine=selected_engine)
+    target_round_id = next_ready_round_id()
+    command = runner_command(action, engine=selected_engine, round_id=target_round_id)
+    active_run: dict[str, Any] = {}
+    cleared: list[str] = []
     if action == "run_auto_loop":
         existing = refresh_ui_runner_state()
         if existing.get("status") == "running" and existing.get("live"):
@@ -993,7 +1091,17 @@ def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
                 "succeeded": False,
                 "blocked": True,
                 "pid": existing.get("pid"),
+                "active_run": active_run,
+                "cleared_residue": cleared,
             }
+        cleared = clear_ui_run_residue(target_round_id)
+        active_run = start_ui_active_run(action, selected_engine, target_round_id)
+        if target_round_id:
+            pending = load_ui_pending_round()
+            if str(pending.get("round_id") or "") == target_round_id:
+                pending["status"] = "started"
+                pending["started_at"] = active_run.get("started_at", "")
+                write_json_safe(ui_pending_round_path(), pending)
         stdout_path = ITERATION_LOOP / "UI_RUNNER_STDOUT.log"
         stderr_path = ITERATION_LOOP / "UI_RUNNER_STDERR.log"
         ITERATION_LOOP.mkdir(parents=True, exist_ok=True)
@@ -1018,6 +1126,9 @@ def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
                 "stdout_log": str(stdout_path),
                 "stderr_log": str(stderr_path),
                 "started_at": datetime.now().isoformat(timespec="seconds"),
+                "active_run_id": active_run.get("run_id", ""),
+                "round_id": target_round_id,
+                "cleared_residue": cleared,
             },
         )
         return {
@@ -1031,7 +1142,18 @@ def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
             "pid": process.pid,
             "stdout_log": str(stdout_path),
             "stderr_log": str(stderr_path),
+            "active_run": active_run,
+            "cleared_residue": cleared,
         }
+    if action == "run_next":
+        cleared = clear_ui_run_residue(target_round_id)
+        active_run = start_ui_active_run(action, selected_engine, target_round_id)
+        if target_round_id:
+            pending = load_ui_pending_round()
+            if str(pending.get("round_id") or "") == target_round_id:
+                pending["status"] = "started"
+                pending["started_at"] = active_run.get("started_at", "")
+                write_json_safe(ui_pending_round_path(), pending)
     try:
         completed = subprocess.run(
             command,
@@ -1051,15 +1173,20 @@ def trigger_runner(action: str, timeout: int = 180) -> dict[str, Any]:
             "stderr": f"runner 超过 {timeout} 秒仍未返回；未判定为业务失败。请查看 runtime/iteration_loop/ 或点击刷新。",
             "succeeded": False,
             "timed_out": True,
+            "active_run": active_run,
+            "cleared_residue": cleared,
         }
-    return {
+    result = {
         "action": action,
         "command": command,
         "returncode": completed.returncode,
         "stdout": completed.stdout,
         "stderr": completed.stderr,
         "succeeded": completed.returncode == 0,
+        "active_run": active_run,
+        "cleared_residue": cleared,
     }
+    return result
 
 
 def render_engine_selector_panel() -> None:
@@ -1167,6 +1294,15 @@ def candidate_paths_from_task_text(task_text: str) -> list[str]:
             candidate = match.group(0).strip("`'\"，。；,;:)")
             if candidate not in candidates:
                 candidates.append(candidate)
+    sandbox_dir_match = re.search(r"sandbox_projects/[A-Za-z0-9_./-]+/", normalized)
+    if sandbox_dir_match:
+        sandbox_dir = sandbox_dir_match.group(0).strip("`'\"，。；,;:)")
+        if not re.search(r"\.[A-Za-z0-9_-]+/?$", sandbox_dir):
+            file_names = re.findall(r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_-]+\.(?:html|css|md|js|json|txt))(?![A-Za-z0-9_./-])", normalized, flags=re.IGNORECASE)
+            for name in file_names:
+                candidate = f"{sandbox_dir}{name}"
+                if candidate not in candidates:
+                    candidates.append(candidate)
     return candidates
 
 
@@ -1250,11 +1386,14 @@ def generate_round_from_task_input(task_text: str) -> dict[str, Any]:
         "command": [sys.executable, str(ROUND_AUTO_GENERATOR)],
     }
     report = read_json_safe(GOAL_STATE / "ROUND_AUTO_GENERATION_RESULT.json", default={})
+    round_id = str(report.get("round_id") or "")
+    pending_round = write_ui_pending_round(round_id, task_text) if parse_result["succeeded"] and generate_result["succeeded"] else {}
     return {
         "succeeded": bool(parse_result["succeeded"] and generate_result["succeeded"]),
         "next_goal_path": rel(next_goal_path),
-        "round_id": report.get("round_id", ""),
+        "round_id": round_id,
         "task_id": report.get("task_id", ""),
+        "pending_round": pending_round,
         "steps": [
             {"name": "write NEXT_GOAL.md", "succeeded": True, "stdout": rel(next_goal_path), "stderr": ""},
             {"name": "goal_parser", **parse_result},
@@ -1400,24 +1539,142 @@ def find_round(round_id: str, items: list[dict[str, Any]]) -> dict[str, Any]:
     return next((item for item in items if round_id_of(item) == round_id), {})
 
 
+def latest_round_id(items: list[dict[str, Any]], prefix: str = "") -> str:
+    for item in reversed(items):
+        round_id = round_id_of(item)
+        if round_id and (not prefix or round_id.startswith(prefix)):
+            return round_id
+    return ""
+
+
+def next_ready_round_id(items: list[dict[str, Any]] | None = None) -> str:
+    items = items if items is not None else queue_items()
+    pending_round = str(load_ui_pending_round().get("round_id") or "").strip()
+    if pending_round:
+        pending_item = find_round(pending_round, items)
+        if status_key(pending_item.get("status")) in {"ready", "running"}:
+            return pending_round
+    current = str(load_queue().get("current_round") or "").strip()
+    if current:
+        return current
+    for item in items:
+        if status_key(item.get("status")) == "ready":
+            round_id = round_id_of(item)
+            if round_id:
+                return round_id
+    return ""
+
+
+def start_ui_active_run(action: str, engine: str, round_id: str = "") -> dict[str, Any]:
+    run_id = datetime.now().strftime("UI-RUN-%Y%m%d%H%M%S")
+    state = {
+        "run_id": run_id,
+        "round_id": round_id,
+        "action": action,
+        "engine": engine,
+        "status": "starting",
+        "started_at": datetime.now().isoformat(timespec="seconds"),
+        "finished_at": "",
+    }
+    write_json_safe(ui_active_run_path(), state)
+    return state
+
+
+def clear_ui_run_residue(round_id: str = "") -> list[str]:
+    cleared: list[str] = []
+    for path in [
+        ITERATION_LOOP / "AUTO_ADVANCE_RESULT.json",
+        ITERATION_LOOP / "CURRENT_ROUND.json",
+        ITERATION_LOOP / "EXECUTION_REQUEST.json",
+        ITERATION_LOOP / "EXECUTION_ENGINE_RESULT.json",
+        ITERATION_LOOP / "NEXT_ALLOWED_ACTION.md",
+        ITERATION_LOOP / "UI_RUNNER_STDOUT.log",
+        ITERATION_LOOP / "UI_RUNNER_STDERR.log",
+    ]:
+        try:
+            if path.exists():
+                path.unlink()
+                cleared.append(rel(path))
+        except OSError:
+            continue
+    return cleared
+
+
+def load_ui_active_run() -> dict[str, Any]:
+    return read_json_safe(ui_active_run_path(), default={})
+
+
+def load_ui_pending_round() -> dict[str, Any]:
+    return read_json_safe(ui_pending_round_path(), default={})
+
+
+def write_ui_pending_round(round_id: str, task_text: str = "") -> dict[str, Any]:
+    round_id = str(round_id or "").strip()
+    if not round_id:
+        return {}
+    state = {
+        "round_id": round_id,
+        "status": "pending_start",
+        "created_at": datetime.now().isoformat(timespec="seconds"),
+    }
+    if task_text:
+        state["task_text"] = task_text
+    write_json_safe(ui_pending_round_path(), state)
+    return state
+
+
+def update_ui_active_run_from_state(active_run: dict[str, Any], round_item: dict[str, Any]) -> dict[str, Any]:
+    if not active_run:
+        return {}
+    queue_status = status_key(round_item.get("status"))
+    updated = dict(active_run)
+    if queue_status == "running":
+        updated["status"] = "running"
+    elif queue_status in {"accepted", "completed", "failed", "blocked"}:
+        updated["status"] = queue_status
+        if not updated.get("finished_at"):
+            updated["finished_at"] = datetime.now().isoformat(timespec="seconds")
+    if updated != active_run:
+        write_json_safe(ui_active_run_path(), updated)
+    return updated
+
+
 def observed_round_id(items: list[dict[str, Any]]) -> str:
-    auto = read_json_safe(ITERATION_LOOP / "AUTO_ADVANCE_RESULT.json", default={})
-    gate = read_json_safe(VERIFICATION / "GATE_DECISION.json", default={})
-    current = read_json_safe(ITERATION_LOOP / "CURRENT_ROUND.json", default={})
+    active_run = load_ui_active_run()
+    active_round = str(active_run.get("round_id") or "").strip()
+    active_status = status_key(active_run.get("status"))
+    pending_round = str(load_ui_pending_round().get("round_id") or "").strip()
+    active_queue_status = status_key(find_round(active_round, items).get("status")) if active_round else ""
+    active_is_final = active_status in {"accepted", "completed", "failed", "blocked"} or active_queue_status in {
+        "accepted",
+        "completed",
+        "failed",
+        "blocked",
+    }
+    if pending_round and (not active_round or active_is_final):
+        return pending_round
+    if active_round:
+        return active_round
     queue = load_queue()
-    candidates = [
-        current.get("round_id"),
-        current.get("id"),
-        auto.get("round_id"),
-        queue.get("current_round"),
-        gate.get("round_id"),
-    ]
-    for candidate in candidates:
-        if candidate:
-            return str(candidate)
-    if items:
-        return round_id_of(items[0])
-    return "unknown"
+    current_round = str(queue.get("current_round") or "").strip()
+    if current_round:
+        return current_round
+    latest_codex = latest_round_id(items, prefix="ROUND-CODEX")
+    if latest_codex:
+        return latest_codex
+    latest_any = latest_round_id(items)
+    return latest_any or "unknown"
+
+
+def execution_result_for_round(round_id: str, round_item: dict[str, Any]) -> dict[str, Any]:
+    execution_mode = status_key(round_item.get("execution_mode"))
+    codex_result_path = RUNTIME / "codex_tasks" / round_id / "CODEX_EXECUTION_RESULT.json"
+    codex_result = read_json_safe(codex_result_path, default={})
+    if codex_result:
+        return codex_result
+    if execution_mode == "codex" or round_id.startswith("ROUND-CODEX"):
+        return {}
+    return read_json_safe(ITERATION_LOOP / "EXECUTION_ENGINE_RESULT.json", default={})
 
 
 def read_round_scoped_json(round_id: str, filename: str, global_path: Path) -> dict[str, Any]:
@@ -1612,10 +1869,416 @@ def current_operation_status(state: dict[str, Any]) -> dict[str, str]:
     return {"label": status_label(queue_status), "key": queue_status, "detail": str(state.get("next_allowed_action") or "-")}
 
 
+def dashboard_step(
+    name: str,
+    status: str,
+    evidence: str,
+    detail: str,
+    owner: str = "Workbench",
+) -> dict[str, str]:
+    return {
+        "环节": name,
+        "状态": status,
+        "负责人": owner,
+        "证据": evidence,
+        "说明": detail,
+    }
+
+
+def _step_status_label(key: str) -> str:
+    labels = {
+        "done": "完成",
+        "running": "运行中",
+        "waiting": "等待",
+        "failed": "失败",
+        "blocked": "阻塞",
+        "warning": "需收敛",
+        "skipped": "跳过",
+    }
+    return labels.get(key, key)
+
+
+def _dashboard_status(
+    completed: bool,
+    active: bool = False,
+    failed: bool = False,
+    blocked: bool = False,
+    warning: bool = False,
+    skipped: bool = False,
+) -> str:
+    if failed:
+        return _step_status_label("failed")
+    if blocked:
+        return _step_status_label("blocked")
+    if warning:
+        return _step_status_label("warning")
+    if skipped:
+        return _step_status_label("skipped")
+    if completed:
+        return _step_status_label("done")
+    if active:
+        return _step_status_label("running")
+    return _step_status_label("waiting")
+
+
+def compact_detail(*values: Any, fallback: str = "-") -> str:
+    parts: list[str] = []
+    for value in values:
+        if isinstance(value, list):
+            parts.extend(str(item).strip() for item in value if str(item).strip())
+        elif isinstance(value, dict):
+            nested = value.get("reasons") or value.get("errors") or value.get("reason") or value.get("status")
+            if nested:
+                parts.append(str(nested).strip())
+        elif value is not None and str(value).strip():
+            parts.append(str(value).strip())
+    detail = "; ".join(parts) if parts else fallback
+    return detail[:600] + "..." if len(detail) > 600 else detail
+
+
+def round_scoped_json_path(round_id: str, filename: str, fallback_dir: Path | None = None) -> Path:
+    result_path = RESULTS / round_id / filename
+    if result_path.exists():
+        return result_path
+    if fallback_dir is not None:
+        fallback = fallback_dir / filename
+        if fallback.exists():
+            return fallback
+    return result_path
+
+
+def execution_dashboard_rows(state: dict[str, Any]) -> list[dict[str, str]]:
+    round_id = str(state.get("round_id") or "unknown")
+    active_run = state.get("active_run") if isinstance(state.get("active_run"), dict) else {}
+    queue_status = status_key(state.get("queue_status"))
+    gate_status = status_key(state.get("gate_status"))
+    execution_mode = status_key(state.get("execution_mode"))
+    runner_state = state.get("runner_state") if isinstance(state.get("runner_state"), dict) else {}
+    runner_live = bool(runner_state.get("live"))
+    execution_result = state.get("execution_result") if isinstance(state.get("execution_result"), dict) else {}
+    result = state.get("result") if isinstance(state.get("result"), dict) else {}
+    verification = state.get("verification") if isinstance(state.get("verification"), dict) else {}
+    gate = state.get("gate") if isinstance(state.get("gate"), dict) else {}
+    round_item = state.get("round_item") if isinstance(state.get("round_item"), dict) else {}
+
+    round_dir = round_package_path(round_id, round_item)
+    codex_task_dir = RUNTIME / "codex_tasks" / round_id
+    codex_output = codex_output_artifacts_state(round_id)
+    intake_status = status_key(result.get("intake_status") or result.get("status"))
+    verification_status = status_key(verification.get("status") or state.get("verification_status"))
+    execution_status = status_key(execution_result.get("status"))
+    execution_returncode = execution_result.get("returncode")
+    gate_reasons = gate.get("reasons") if isinstance(gate.get("reasons"), list) else []
+    observer_path = codex_task_dir / "codex_output" / "OBSERVER_FILE_CHANGES.json"
+    if not observer_path.exists():
+        observer_path = OBSERVER / "LATEST_FILE_CHANGES.json"
+    observer = read_json_safe(observer_path, default={})
+    observer_files = observer.get("changed_files") if isinstance(observer.get("changed_files"), list) else []
+    observer_task_files = observer.get("task_changed_files") if isinstance(observer.get("task_changed_files"), list) else []
+    observer_runtime_files = observer.get("workbench_runtime_files") if isinstance(observer.get("workbench_runtime_files"), list) else []
+    observer_external_files = observer.get("external_workspace_changes") if isinstance(observer.get("external_workspace_changes"), list) else []
+    observer_exists = observer_path.exists()
+    scope_path = round_scoped_json_path(round_id, "SCOPE_CHECK.json")
+    scope = read_json_safe(scope_path, default={})
+    scope_status = status_key(scope.get("status"))
+    scope_passed = bool(scope.get("passed")) or scope_status == "passed"
+    scope_changed = scope.get("changed_files") if isinstance(scope.get("changed_files"), list) else []
+    scope_runtime = scope.get("workbench_runtime_files") if isinstance(scope.get("workbench_runtime_files"), list) else []
+    scope_external = scope.get("external_workspace_changes") if isinstance(scope.get("external_workspace_changes"), list) else []
+
+    is_codex_round = execution_mode == "codex" or round_id.startswith("ROUND-CODEX")
+    queue_final = queue_status in {"accepted", "completed", "failed", "blocked"}
+    gate_finished = gate_status in {"pass", "fail", "failed"}
+    verification_finished = bool(state.get("verification_passed")) or verification_status in {"passed", "failed", "fail"}
+    result_exists = bool(state.get("result_exists"))
+    execution_started = execution_status not in {"", "unknown"} or runner_live or queue_status == "running" or result_exists
+    codex_core_complete = bool(codex_output.get("complete") or set(codex_output.get("present", [])) >= {"RESULT.json", "PATCH_SUMMARY.md", "TEST_OUTPUT.md", "CONCLUSION.md"})
+    codex_output_skipped = not is_codex_round and (queue_final or gate_finished or execution_started)
+    observer_skipped = queue_final and gate_finished and not observer_exists
+    verification_skipped = queue_final and gate_finished and verification_status == "unknown"
+    scope_skipped = queue_final and gate_finished and not scope_path.exists()
+
+    rows = [
+        dashboard_step(
+            "1. 当前任务开始",
+            _dashboard_status(bool(active_run.get("started_at"))),
+            rel(ui_active_run_path()),
+            compact_detail(
+                f"run_id={active_run.get('run_id', '-')}",
+                f"round_id={round_id}",
+                f"started_at={active_run.get('started_at', '-')}",
+            ),
+        ),
+        dashboard_step(
+            "2. Codex 执行",
+            _dashboard_status(
+                execution_status in {"codex_execution_completed", "completed"} or execution_returncode == 0 or codex_core_complete,
+                active=runner_live and execution_mode == "codex" and not codex_core_complete,
+                failed=execution_status in {"codex_execution_failed", "failed", "execution_failed"},
+                blocked=execution_status == "blocked",
+            ),
+            rel(codex_task_dir / "CODEX_EXECUTION_RESULT.json"),
+            compact_detail(execution_result.get("reason"), f"execution_status={execution_status or '-'}", f"returncode={execution_returncode}"),
+            owner="Codex CLI",
+        ),
+        dashboard_step(
+            "3. codex_output 出现",
+            _dashboard_status(
+                codex_output["complete"],
+                active=is_codex_round and runner_live and codex_output["exists"] and not codex_output["complete"],
+                skipped=codex_output_skipped,
+            ),
+            str(codex_output["output_dir"]),
+            (
+                "not_applicable=local_action"
+                if codex_output_skipped
+                else f"present={len(codex_output['present'])}; missing={', '.join(codex_output['missing']) or '-'}; task_results={codex_output['task_results_count']}"
+            ),
+            owner="Codex",
+        ),
+        dashboard_step(
+            "4. runner 不再卡死",
+            _dashboard_status(
+                execution_started and not runner_live and (codex_core_complete or queue_final or gate_finished),
+                active=runner_live or (queue_status == "running" and not queue_final),
+                failed=execution_status in {"codex_execution_failed", "failed", "execution_failed"},
+                warning=queue_status == "running" and not runner_live and not gate_finished,
+            ),
+            rel(ITERATION_LOOP / "UI_RUNNER_STATE.json"),
+            f"pid={runner_state.get('pid', '-')}; live={runner_live}; queue_status={queue_status}; final={queue_final}",
+        ),
+        dashboard_step(
+            "5. Intake 归档结果",
+            _dashboard_status(result_exists and intake_status in {"collected", "blocked"}, active=codex_output["complete"] and not result_exists, blocked=intake_status == "blocked"),
+            rel(RESULTS / round_id / "RESULT.json"),
+            compact_detail(result.get("reason"), result.get("errors"), f"intake_status={intake_status or '-'}"),
+        ),
+        dashboard_step(
+            "6. Observer 记录文件变化",
+            _dashboard_status(
+                observer_exists,
+                active=result_exists and not observer_exists and not gate_finished and not queue_final,
+                skipped=observer_skipped,
+            ),
+            rel(observer_path),
+            (
+                f"observer_status=not_applicable_or_settled; settled_by_gate={gate_status}"
+                if observer_skipped
+                else
+                f"raw={len(observer.get('raw_changed_files', observer_files))}; "
+                f"task={len(observer_task_files)}; runtime={len(observer_runtime_files)}; "
+                f"external={len(observer_external_files)}; "
+                f"source={'round-scoped' if 'codex_tasks' in rel(observer_path).replace(chr(92), '/') else 'latest'}"
+            ),
+        ),
+        dashboard_step(
+            "7. Verification 独立验证",
+            _dashboard_status(
+                bool(state.get("verification_passed")),
+                active=result_exists and not verification_finished and not gate_finished and not queue_final,
+                failed=verification_status in {"failed", "fail"},
+                skipped=verification_skipped,
+            ),
+            str(state.get("verification_path") or rel(VERIFICATION / "VERIFICATION_RESULT.json")),
+            (
+                f"verification_status=unknown; settled_by_gate={gate_status}; queue_status={queue_status}"
+                if verification_skipped
+                else compact_detail(verification.get("reasons"), verification.get("errors"), f"verification_status={verification_status or '-'}")
+            ),
+        ),
+        dashboard_step(
+            "8. Scope scanner 范围检查",
+            _dashboard_status(
+                scope_passed,
+                active=result_exists and not scope_path.exists() and not gate_finished and not queue_final,
+                failed=scope_status in {"failed", "fail"} or scope.get("scope_clean") is False,
+                skipped=scope_skipped,
+            ),
+            rel(scope_path),
+            (
+                f"scope_status=unknown; settled_by_gate={gate_status}; task=0; runtime=0; external=0"
+                if scope_skipped
+                else compact_detail(
+                    scope.get("reasons"),
+                    scope.get("warnings"),
+                    scope.get("errors"),
+                    f"scope_status={scope_status or '-'}",
+                    f"task={len(scope_changed)}; runtime={len(scope_runtime)}; external={len(scope_external)}",
+                )
+            ),
+        ),
+        dashboard_step(
+            "9. Gate 判定",
+            _dashboard_status(gate_status == "pass", active=verification_finished and not gate_finished, failed=gate_status in {"fail", "failed"}),
+            str(state.get("gate_path") or rel(VERIFICATION / "GATE_DECISION.json")),
+            compact_detail(gate_reasons, f"gate_status={gate_status or '-'}", f"next={state.get('next_allowed_action') or '-'}"),
+        ),
+        dashboard_step(
+            "10. Queue 最终收敛",
+            _dashboard_status(queue_status in {"accepted", "completed"}, active=gate_status == "pass" and not queue_final, failed=queue_status == "failed", blocked=queue_status == "blocked", warning=queue_status == "running" and gate_finished),
+            rel(EXECUTION_QUEUE),
+            f"queue_status={queue_status}; current_round={load_queue().get('current_round', '-')}",
+        ),
+    ]
+    return rows
+
+
+def execution_dashboard_summary(rows: list[dict[str, str]]) -> dict[str, Any]:
+    total = len(rows)
+    done = sum(1 for row in rows if row.get("状态") == "完成")
+    skipped = sum(1 for row in rows if row.get("状态") == "跳过")
+    resolved = done + skipped
+    failed = [row for row in rows if row.get("状态") in {"失败", "阻塞", "需收敛"}]
+    running = [row for row in rows if row.get("状态") == "运行中"]
+    waiting = [row for row in rows if row.get("状态") == "等待"]
+    if failed:
+        overall = "失败/需处理"
+    elif resolved == total:
+        overall = "OK"
+    elif running:
+        overall = "运行中"
+    else:
+        overall = "等待"
+    current = (failed or running or waiting or rows[-1:])[0]
+    return {
+        "total": total,
+        "done": done,
+        "skipped": skipped,
+        "resolved": resolved,
+        "percent": int(round((resolved / total) * 100)) if total else 0,
+        "overall": overall,
+        "current_step": current.get("环节", "-"),
+        "current_status": current.get("状态", "-"),
+        "current_detail": current.get("说明", "-"),
+    }
+
+
+def dashboard_status_class(status: str) -> str:
+    if status == "完成":
+        return "done"
+    if status == "运行中":
+        return "running"
+    if status in {"失败", "阻塞"}:
+        return "failed"
+    if status == "需收敛":
+        return "warning"
+    if status == "跳过":
+        return "skipped"
+    return "waiting"
+
+
+def render_execution_stepper_html(rows: list[dict[str, str]]) -> str:
+    steps: list[str] = []
+    for row in rows:
+        name = str(row.get("环节") or "-")
+        status = str(row.get("状态") or "-")
+        css_class = dashboard_status_class(status)
+        short_name = html.escape(re.sub(r"^\d+\.\s*", "", name))
+        safe_status = html.escape(status)
+        steps.append(
+            f'<div class="flow-step {css_class}"><div class="flow-dot"></div><div class="flow-name">{short_name}</div><div class="flow-status">{safe_status}</div></div>'
+        )
+    return '<div class="flow-stepper">' + "".join(steps) + "</div>"
+
+
+def execution_lifecycle_status(state: dict[str, Any], summary: dict[str, Any]) -> dict[str, str]:
+    active_run = state.get("active_run") if isinstance(state.get("active_run"), dict) else {}
+    runner_state = state.get("runner_state") if isinstance(state.get("runner_state"), dict) else {}
+    queue_status = status_key(state.get("queue_status"))
+    gate_status = status_key(state.get("gate_status"))
+    runner_live = bool(runner_state.get("live"))
+    started = bool(active_run.get("started_at"))
+    queue_final = queue_status in {"accepted", "completed", "failed", "blocked"}
+    gate_final = gate_status in {"pass", "fail", "failed"}
+    finished_at = str(active_run.get("finished_at") or "").strip()
+
+    if queue_status == "ready" and not runner_live:
+        return {
+            "phase": "ready",
+            "css": "started",
+            "title": "未开始：等待点击开始运行",
+            "detail": f"runner_live=False; queue=ready; gate={gate_status}; 当前 round 已生成但还没有进入 runner。",
+        }
+    if not started:
+        return {
+            "phase": "not_started",
+            "css": "started",
+            "title": "尚未确认开始",
+            "detail": "还没有本次 UI_ACTIVE_RUN started_at，点击开始执行后才进入本次任务观察。",
+        }
+    if runner_live:
+        return {
+            "phase": "running",
+            "css": "running",
+            "title": "进行中",
+            "detail": f"runner pid={runner_state.get('pid', '-')}; 当前卡点={summary.get('current_step', '-')}; 状态={summary.get('current_status', '-')}",
+        }
+    if queue_final:
+        if queue_status in {"accepted", "completed"}:
+            css = "accepted"
+            title = "已结束：Accepted"
+        elif queue_status == "failed":
+            css = "failed"
+            title = "已结束：Failed"
+        else:
+            css = "blocked"
+            title = "已结束：Blocked"
+        return {
+            "phase": "ended",
+            "css": css,
+            "title": title,
+            "detail": (
+                f"round={state.get('round_id', '-')}; queue={queue_status}; gate={gate_status}; "
+                f"runner_live=False; finished={finished_at or '-'}; 收敛={summary.get('resolved', 0)}/{summary.get('total', 0)}"
+            ),
+        }
+    if gate_final:
+        return {
+            "phase": "settling",
+            "css": "running",
+            "title": "Gate 已出结果，等待 Queue 收敛",
+            "detail": f"gate={gate_status}; queue={queue_status}; runner_live=False; 当前卡点={summary.get('current_step', '-')}",
+        }
+    return {
+        "phase": "settling",
+        "css": "running",
+        "title": "已开始，等待后续反馈",
+        "detail": f"runner_live=False; queue={queue_status}; gate={gate_status}; 当前卡点={summary.get('current_step', '-')}",
+    }
+
+
+def render_lifecycle_banner_html(status: dict[str, str]) -> str:
+    css_class = html.escape(str(status.get("css") or "running"))
+    title = html.escape(str(status.get("title") or "-"))
+    detail = html.escape(str(status.get("detail") or "-"))
+    return f'<div class="lifecycle-banner {css_class}"><div class="lifecycle-title">{title}</div><div class="lifecycle-detail">{detail}</div></div>'
+
+
+def dashboard_should_auto_refresh(state: dict[str, Any]) -> bool:
+    active_run = state.get("active_run") if isinstance(state.get("active_run"), dict) else {}
+    runner_state = state.get("runner_state") if isinstance(state.get("runner_state"), dict) else {}
+    queue_status = status_key(state.get("queue_status"))
+    gate_status = status_key(state.get("gate_status"))
+    active_started = bool(active_run.get("started_at"))
+    active_finished = bool(active_run.get("finished_at"))
+    if queue_status in {"accepted", "completed", "failed", "blocked"}:
+        return False
+    if gate_status in {"pass", "fail", "failed"}:
+        return True
+    if bool(runner_state.get("live")):
+        return True
+    if queue_status == "running":
+        return True
+    if queue_status == "ready" and not active_started:
+        return False
+    return bool(active_started and not active_finished)
+
+
 def load_current_state() -> dict[str, Any]:
     items = queue_items()
     round_id = observed_round_id(items)
     round_item = find_round(round_id, items)
+    active_run = update_ui_active_run_from_state(load_ui_active_run(), round_item)
     runner_state = refresh_ui_runner_state()
     result_path = RESULTS / round_id / "RESULT.json"
     result = read_json_safe(result_path, default={})
@@ -1623,7 +2286,7 @@ def load_current_state() -> dict[str, Any]:
     gate = read_round_scoped_json(round_id, "GATE_DECISION.json", VERIFICATION / "GATE_DECISION.json")
     auto = read_json_safe(ITERATION_LOOP / "AUTO_ADVANCE_RESULT.json", default={})
     request = read_json_safe(ITERATION_LOOP / "EXECUTION_REQUEST.json", default={})
-    execution_result = read_json_safe(ITERATION_LOOP / "EXECUTION_ENGINE_RESULT.json", default={})
+    execution_result = execution_result_for_round(round_id, round_item)
 
     marker_path = marker_path_for(round_item, result)
     return {
@@ -1631,7 +2294,7 @@ def load_current_state() -> dict[str, Any]:
         "round_item": round_item,
         "queue_status": round_item.get("status", "unknown"),
         "runner_mode": auto.get("mode", request.get("mode", "unknown")),
-        "execution_mode": request.get("execution_mode") or execution_result.get("execution_mode") or round_item.get("execution_mode") or "unknown",
+        "execution_mode": round_item.get("execution_mode") or request.get("execution_mode") or execution_result.get("execution_mode") or "unknown",
         "dry_run": auto.get("dry_run", request.get("dry_run", "-")),
         "marker_path": marker_path,
         "marker_exists": (ROOT / marker_path).exists(),
@@ -1654,6 +2317,7 @@ def load_current_state() -> dict[str, Any]:
         "auto": auto,
         "request": request,
         "execution_result": execution_result,
+        "active_run": active_run,
     }
 
 
@@ -1873,6 +2537,8 @@ def render_task_input_panel(state: dict[str, Any]) -> None:
                 st.warning(f"runner 已在运行中，pid={result.get('pid')}。收到 Gate 反馈前会保持运行中。")
             elif result.get("succeeded") and result.get("background"):
                 st.info("runner 已启动。这里只表示启动成功，不表示任务完成；收到 Codex 输出、observer、verification 和 Gate 结果前，状态会保持运行中。")
+                if result.get("cleared_residue"):
+                    st.caption("已清空上一轮 UI 运行残留：" + ", ".join(result.get("cleared_residue", [])))
             elif result.get("succeeded"):
                 st.success("runner 已返回。最终结果以当前 Round 的 Gate / queue 状态为准。")
             else:
@@ -1889,11 +2555,17 @@ def render_task_input_panel(state: dict[str, Any]) -> None:
         st.caption(f"反馈阶段：{operation_status['detail']}")
 
 
+@st.fragment(run_every=3)
 def render_progress_center(state: dict[str, Any]) -> None:
+    if dashboard_should_auto_refresh(state):
+        state = load_current_state()
     task_progress = task_progress_state(state)
     round_progress = round_group_progress_state(state)
     blueprint_position = blueprint_position_state(state)
     operation_status = current_operation_status(state)
+    dashboard_rows = execution_dashboard_rows(state)
+    dashboard_summary = execution_dashboard_summary(dashboard_rows)
+    lifecycle_status = execution_lifecycle_status(state, dashboard_summary)
 
     st.markdown('<span id="progress-center" class="anchor-target"></span><div class="section-title">Dashboard 进度中心</div>', unsafe_allow_html=True)
     with st.expander("Dashboard", expanded=True):
@@ -1948,6 +2620,33 @@ def render_progress_center(state: dict[str, Any]) -> None:
                 """,
                 unsafe_allow_html=True,
             )
+        st.divider()
+        c5, c6, c7 = st.columns([1.0, 1.0, 2.0])
+        c5.metric("流程收敛度", f"{dashboard_summary['resolved']} / {dashboard_summary['total']}")
+        c6.metric("总体判定", dashboard_summary["overall"])
+        c7.metric("当前卡点", f"{dashboard_summary['current_step']} · {dashboard_summary['current_status']}")
+        active_run = state.get("active_run") if isinstance(state.get("active_run"), dict) else {}
+        if active_run:
+            st.caption(
+                f"本次任务：{active_run.get('run_id', '-')} | started={active_run.get('started_at', '-')} | "
+                f"finished={active_run.get('finished_at') or '-'}。点击开始执行会清空上一轮 UI 运行残留，只观察本次 round。"
+            )
+        st.html(render_lifecycle_banner_html(lifecycle_status))
+        st.html(render_execution_stepper_html(dashboard_rows))
+        st.progress(dashboard_summary["percent"])
+        st.dataframe(
+            dashboard_rows,
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "环节": st.column_config.TextColumn("环节", width="medium"),
+                "状态": st.column_config.TextColumn("状态", width="small"),
+                "负责人": st.column_config.TextColumn("负责人", width="small"),
+                "证据": st.column_config.TextColumn("证据", width="medium"),
+                "说明": st.column_config.TextColumn("说明", width="large"),
+            },
+        )
+        st.caption(f"当前说明：{dashboard_summary['current_detail']}")
 
 
 def render_issue_process_panel(state: dict[str, Any]) -> None:

@@ -1,0 +1,12 @@
+{
+  "decision": "retry_with_fix",
+  "failure_type": "unknown_failure",
+  "reason": "verification failed but no known failure classifier matched",
+  "round_id": "ROUND-CODEX-20260507170223",
+  "verification_status": "failed",
+  "generated_at": "2026-05-07T17:05:58",
+  "source_paths": {
+    "verification": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\verification\\VERIFICATION_RESULT.json",
+    "round_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260507170223\\ROUND_SUMMARY.md"
+  }
+}

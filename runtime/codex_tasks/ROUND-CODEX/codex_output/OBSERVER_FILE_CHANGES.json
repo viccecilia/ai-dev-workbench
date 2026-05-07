@@ -5,5 +5,12 @@
   "created_files": [],
   "modified_files": [],
   "deleted_files": [],
-  "scanned_at": "2026-05-07T10:04:23"
+  "scanned_at": "2026-05-07T18:02:08",
+  "raw_changed_files": [],
+  "task_changed_files": [],
+  "workbench_runtime_files": [],
+  "external_workspace_changes": [],
+  "allowed_scope": [
+    "ui/*"
+  ]
 }

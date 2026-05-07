@@ -1,0 +1,28 @@
+{
+  "round_id": "ROUND-CODEX-20260507153235",
+  "declared_completion": true,
+  "files_changed": [
+    "sandbox_projects/china_charter_landing_v6/index.html",
+    "sandbox_projects/china_charter_landing_v6/styles.css",
+    "sandbox_projects/china_charter_landing_v6/README.md"
+  ],
+  "commands_run": [
+    "$files = @('sandbox_projects\\china_charter_landing_v6\\index.html','sandbox_projects\\china_charter_landing_v6\\styles.css','sandbox_projects\\china_charter_landing_v6\\README.md'); foreach ($f in $files) { if (Test-Path -LiteralPath $f) { \"OK exists $f\" } else { \"MISSING $f\"; exit 1 } }; if (Select-String -LiteralPath sandbox_projects\\china_charter_landing_v6\\index.html -Pattern 'GOAL-UI-20260507153235' -Quiet) { 'OK goal marker present' } else { 'MISSING goal marker'; exit 1 }",
+    "Select-String -LiteralPath sandbox_projects\\china_charter_landing_v6\\index.html -Pattern '三个服务卡片|三条推荐路线|两种车型说明|微信和咨询入口|FAQ 区域|10 步确认'",
+    "Get-ChildItem -LiteralPath sandbox_projects\\china_charter_landing_v6 | Select-Object Name,Length"
+  ],
+  "tests_run": [
+    "$files = @('sandbox_projects\\china_charter_landing_v6\\index.html','sandbox_projects\\china_charter_landing_v6\\styles.css','sandbox_projects\\china_charter_landing_v6\\README.md'); foreach ($f in $files) { if (Test-Path -LiteralPath $f) { \"OK exists $f\" } else { \"MISSING $f\"; exit 1 } }; if (Select-String -LiteralPath sandbox_projects\\china_charter_landing_v6\\index.html -Pattern 'GOAL-UI-20260507153235' -Quiet) { 'OK goal marker present' } else { 'MISSING goal marker'; exit 1 }"
+  ],
+  "known_risks": [],
+  "status": "collected",
+  "source_artifacts": {
+    "RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507153235\\codex_output\\RESULT.json",
+    "PATCH_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507153235\\codex_output\\PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507153235\\codex_output\\TEST_OUTPUT.md",
+    "CONCLUSION.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507153235\\codex_output\\CONCLUSION.md",
+    "ROUND_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507153235\\codex_output\\ROUND_SUMMARY.md"
+  },
+  "intake_status": "collected",
+  "intaked_at": "2026-05-07T15:38:18"
+}

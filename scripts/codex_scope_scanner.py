@@ -153,6 +153,9 @@ def observer_round_id_matches(changes: dict[str, Any], round_id: str) -> bool:
 def extract_changed_files(changes: dict[str, Any], round_id: str | None = None) -> list[str]:
     if round_id and not observer_round_id_matches(changes, round_id):
         return []
+    task_changed_files = changes.get("task_changed_files")
+    if isinstance(task_changed_files, list):
+        return sorted(dict.fromkeys(str(item) for item in task_changed_files if str(item).strip()))
     candidates = [
         changes.get("files_changed"),
         changes.get("changed_files"),
@@ -216,8 +219,18 @@ def scan_codex_scope(
 
     changes = read_json(observer_path)
     observer_round_matches = observer_round_id_matches(changes, round_id)
+    observer_has_task_changed_files = isinstance(changes.get("task_changed_files"), list)
     changed_files = extract_changed_files(changes, round_id=round_id)
-    if not changed_files:
+    raw_changed_files = changes.get("raw_changed_files")
+    if not isinstance(raw_changed_files, list):
+        raw_changed_files = extract_changed_files({**changes, "task_changed_files": None}, round_id=round_id)
+    workbench_runtime_files = changes.get("workbench_runtime_files")
+    if not isinstance(workbench_runtime_files, list):
+        workbench_runtime_files = []
+    external_workspace_changes = changes.get("external_workspace_changes")
+    if not isinstance(external_workspace_changes, list):
+        external_workspace_changes = []
+    if not changed_files and (not observer_has_task_changed_files or not raw_changed_files):
         result_files = read_json(results_root / round_id / "RESULT.json")
         fallback_files = result_files.get("files_changed")
         if isinstance(fallback_files, list):
@@ -253,6 +266,12 @@ def scan_codex_scope(
         reasons.append("Changed files outside allowed scope: " + ", ".join(out_of_scope))
     if forbidden_changes:
         reasons.append("Changed files touched forbidden scope: " + ", ".join(forbidden_changes))
+    warnings: list[str] = []
+    if external_workspace_changes:
+        warnings.append(
+            "External workspace changes detected during round; not counted as Codex task scope drift: "
+            + ", ".join(str(path) for path in external_workspace_changes)
+        )
 
     result = {
         "round_id": round_id,
@@ -260,6 +279,10 @@ def scan_codex_scope(
         "passed": passed,
         "checks": checks,
         "changed_files": changed_files,
+        "task_changed_files": changed_files,
+        "raw_changed_files": raw_changed_files,
+        "workbench_runtime_files": workbench_runtime_files,
+        "external_workspace_changes": external_workspace_changes,
         "allowed_scope": allowed_scope,
         "forbidden_scope": forbidden_scope,
         "out_of_scope_changes": out_of_scope,
@@ -274,6 +297,8 @@ def scan_codex_scope(
     }
     if reasons:
         result["reasons"] = reasons
+    if warnings:
+        result["warnings"] = warnings
     write_json(output_dir / "SCOPE_CHECK.json", result)
     write_json(results_root / round_id / "SCOPE_CHECK.json", result)
     return result

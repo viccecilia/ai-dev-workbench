@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Dev Workbench Showcase</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Page sections">
+      <a href="#flow">Flow</a>
+      <a href="#status">Status</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <section class="hero-copy" aria-labelledby="page-title">
+      <p class="eyebrow">GOAL-UI-20260507170223</p>
+      <h1 id="page-title">AI Dev Workbench</h1>
+      <p class="lede">
+        A static Workbench showcase page for explaining how a task is submitted,
+        converted into a round, executed by Codex, observed through file changes,
+        verified, scanned for scope, and judged by Gate before the queue advances.
+      </p>
+      <div class="hero-actions" aria-label="Round facts">
+        <span>Round: ROUND-CODEX-20260507170223</span>
+        <span>Target: sandbox_projects/showcase_page_v1/</span>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="Workbench summary">
+      <div>
+        <h2>What This Page Demonstrates</h2>
+        <p>
+          The page is intentionally self-contained. It can be opened directly in
+          a browser and used as a lightweight visual reference for the Workbench
+          local execution loop without touching runner, Gate, API, database, or
+          control-room code.
+        </p>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Execution Mode</dt>
+          <dd>Codex</dd>
+        </div>
+        <div>
+          <dt>Scope</dt>
+          <dd>Showcase files only</dd>
+        </div>
+        <div>
+          <dt>Gate Goal</dt>
+          <dd>Accepted round</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="flow" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Execution Flow</p>
+        <h2>Round Lifecycle</h2>
+      </div>
+      <ol class="flow-list">
+        <li>
+          <span class="step-number">01</span>
+          <div>
+            <h3>Task Submitted</h3>
+            <p>The user goal becomes a scoped Codex task package with allowed and forbidden paths.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">02</span>
+          <div>
+            <h3>Round Generated</h3>
+            <p>Workbench assigns the round id, task id, acceptance criteria, and output contract.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">03</span>
+          <div>
+            <h3>Codex Execution</h3>
+            <p>Codex reads the brief as the source of truth and creates only the requested files.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">04</span>
+          <div>
+            <h3>codex_output Generated</h3>
+            <p>The result package records changed paths, verification commands, risks, and recommendation.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">05</span>
+          <div>
+            <h3>Observer File Diff</h3>
+            <p>The observer records the task files changed during the round.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">06</span>
+          <div>
+            <h3>Verification Check</h3>
+            <p>The smallest relevant validation confirms that the target page exists and contains the goal id.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">07</span>
+          <div>
+            <h3>Scope Scanner</h3>
+            <p>The scanner verifies that changed task files stay inside sandbox_projects/showcase_page_v1/.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">08</span>
+          <div>
+            <h3>Gate Decision</h3>
+            <p>Gate combines task output, verification, and scope evidence into the final result.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">09</span>
+          <div>
+            <h3>Queue Final Update</h3>
+            <p>The queue should leave the round in a terminal state instead of leaving it running.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="status" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Status Guide</p>
+        <h2>How To Read A Round</h2>
+      </div>
+      <div class="status-grid" aria-label="Round status meanings">
+        <article class="status-card waiting">
+          <h3>Waiting</h3>
+          <p>The round is queued and no execution has started.</p>
+        </article>
+        <article class="status-card running">
+          <h3>Running</h3>
+          <p>Codex or the local runner is actively producing artifacts.</p>
+        </article>
+        <article class="status-card done">
+          <h3>Complete</h3>
+          <p>Required files and output package were produced and validated.</p>
+        </article>
+        <article class="status-card failed">
+          <h3>Failed</h3>
+          <p>Verification, scope, or Gate found a concrete failure reason.</p>
+        </article>
+        <article class="status-card stale">
+          <h3>Stale</h3>
+          <p>The dashboard needs refreshed runtime evidence before operators can trust the state.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scenarios" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Use Cases</p>
+        <h2>Common Workbench Scenes</h2>
+      </div>
+      <div class="scenario-grid">
+        <article>
+          <h3>Operator Briefing</h3>
+          <p>Explain what happened in the current round without showing raw JSON first.</p>
+        </article>
+        <article>
+          <h3>Scope Review</h3>
+          <p>Confirm that Codex changed the requested showcase folder and no core Workbench files.</p>
+        </article>
+        <article>
+          <h3>Gate Handoff</h3>
+          <p>Show why verification and scope evidence should produce an accepted decision.</p>
+        </article>
+        <article>
+          <h3>Queue Cleanup</h3>
+          <p>Check that the round is no longer marked as running after the final decision.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section-block faq">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>Quick Answers</h2>
+      </div>
+      <details open>
+        <summary>Can this page run without a backend?</summary>
+        <p>Yes. It is plain HTML and CSS, so it can be opened directly from the file system.</p>
+      </details>
+      <details>
+        <summary>Does this page change Workbench execution behavior?</summary>
+        <p>No. It is a static showcase artifact and does not modify runner, Gate, API, database, or UI modules.</p>
+      </details>
+      <details>
+        <summary>What should the observer report for this task?</summary>
+        <p>The task file changes should be limited to index.html, styles.css, and README.md in this showcase folder.</p>
+      </details>
+      <details>
+        <summary>What is the expected Gate outcome?</summary>
+        <p>Gate should accept the round when the target file exists, includes the goal id, and scope checks pass.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

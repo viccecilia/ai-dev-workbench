@@ -1,0 +1,49 @@
+{
+  "round_id": "ROUND-CODEX-20260507153235",
+  "changed_files": [
+    "runtime/iteration_loop/UI_ACTIVE_RUN.json",
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "sandbox_projects/china_charter_landing_v6/README.md",
+    "sandbox_projects/china_charter_landing_v6/index.html",
+    "sandbox_projects/china_charter_landing_v6/styles.css"
+  ],
+  "files_changed": [
+    "runtime/iteration_loop/UI_ACTIVE_RUN.json",
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "sandbox_projects/china_charter_landing_v6/README.md",
+    "sandbox_projects/china_charter_landing_v6/index.html",
+    "sandbox_projects/china_charter_landing_v6/styles.css"
+  ],
+  "created_files": [
+    "sandbox_projects/china_charter_landing_v6/README.md",
+    "sandbox_projects/china_charter_landing_v6/index.html",
+    "sandbox_projects/china_charter_landing_v6/styles.css"
+  ],
+  "modified_files": [
+    "runtime/iteration_loop/UI_ACTIVE_RUN.json",
+    "runtime/iteration_loop/UI_RUNNER_STATE.json"
+  ],
+  "deleted_files": [],
+  "scanned_at": "2026-05-07T15:38:18",
+  "raw_changed_files": [
+    "runtime/iteration_loop/UI_ACTIVE_RUN.json",
+    "runtime/iteration_loop/UI_RUNNER_STATE.json",
+    "sandbox_projects/china_charter_landing_v6/README.md",
+    "sandbox_projects/china_charter_landing_v6/index.html",
+    "sandbox_projects/china_charter_landing_v6/styles.css"
+  ],
+  "task_changed_files": [
+    "sandbox_projects/china_charter_landing_v6/README.md",
+    "sandbox_projects/china_charter_landing_v6/index.html",
+    "sandbox_projects/china_charter_landing_v6/styles.css"
+  ],
+  "workbench_runtime_files": [
+    "runtime/iteration_loop/UI_ACTIVE_RUN.json",
+    "runtime/iteration_loop/UI_RUNNER_STATE.json"
+  ],
+  "external_workspace_changes": [],
+  "allowed_scope": [
+    "sandbox_projects/china_charter_landing_v6/",
+    "sandbox_projects/china_charter_landing_v6/index.html"
+  ]
+}
