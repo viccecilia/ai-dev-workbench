@@ -1,0 +1,22 @@
+TASK-DVR-005 Driver Calendar UI
+Generated: 2026-04-27T18:51:56.2168275+09:00
+
+Scope:
+- Scanned only portal_driver/, driver_app/ if present, and ui/.
+- driver_app/ was not found.
+- Modified only portal_driver/calendar_page.py.
+- Did not touch backend logic, dispatch logic, or database logic.
+
+Implementation summary:
+- Replaced list/table-heavy calendar presentation with a mobile calendar UI.
+- Added 24h / Week / Month toggle stored in Streamlit session state.
+- Added anchor date picker and Previous / Today / Next navigation.
+- Added order type color detection and legend for Pickup, Drop-off, Charter, Transfer, and Issue.
+- Added today badge in summary hero and month grid cells.
+- Added task detail dialog using st.dialog when available, with fallback inline detail rendering.
+- Kept list_driver_schedule_rows as the existing data source; no query or persistence logic was changed.
+
+Validation:
+- AST syntax parse passed.
+- Import validation passed with PYTHONDONTWRITEBYTECODE=1.
+- py_compile blocked by existing pycache permission issue, not by source syntax.

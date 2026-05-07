@@ -1,0 +1,9 @@
+{
+  "project_id": "workbench_self",
+  "project_name": "Workbench Self Development",
+  "project_type": "workbench_system",
+  "status": "active",
+  "created_by": "workbench",
+  "runtime_root": "runtime",
+  "queue_root": "workbench_execution_queue"
+}

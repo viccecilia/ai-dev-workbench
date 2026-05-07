@@ -1,0 +1,7 @@
+{
+  "agent_name": "Aider",
+  "skill_name": "patching",
+  "skill_type": "generic",
+  "prompt_template": "Generic reusable skill.",
+  "workflow_pattern": "analyze -> execute"
+}

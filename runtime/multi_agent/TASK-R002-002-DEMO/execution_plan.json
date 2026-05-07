@@ -1,0 +1,42 @@
+{
+  "round": "R002",
+  "task_id": "TASK-R002-002-DEMO",
+  "agent": "planner_agent",
+  "role": "Break task into safe, verifiable engineering steps.",
+  "created_at": "2026-04-27T11:41:29",
+  "task_text": "Create a minimal smoke test for skill selector service",
+  "plan_status": "created",
+  "risk_flags": [],
+  "execution_steps": [
+    {
+      "step_id": "PLAN-001",
+      "title": "Read task context",
+      "owner": "executor_agent",
+      "expected_output": "Identify target files, existing behavior, and intended behavior."
+    },
+    {
+      "step_id": "PLAN-002",
+      "title": "Apply minimal implementation",
+      "owner": "executor_agent",
+      "expected_output": "Small patch with clear scope and no unrelated rewrites."
+    },
+    {
+      "step_id": "PLAN-003",
+      "title": "Run verification",
+      "owner": "executor_agent",
+      "expected_output": "Command output, error log, or reason verification was not runnable."
+    },
+    {
+      "step_id": "PLAN-004",
+      "title": "Produce reviewable result",
+      "owner": "reviewer_agent",
+      "expected_output": "Review report with pass/fail/retry recommendation."
+    }
+  ],
+  "acceptance_criteria": [
+    "Implementation scope is minimal and traceable to the task.",
+    "Result includes modified files or explicit no-op reason.",
+    "Verification command/result is recorded.",
+    "Reviewer can decide pass/fail/retry without guessing."
+  ]
+}

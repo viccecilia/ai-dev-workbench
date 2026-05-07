@@ -1,0 +1,7 @@
+{
+  "agent_name": "GPT-Pilot",
+  "skill_name": "architecture",
+  "skill_type": "generic",
+  "prompt_template": "Generic reusable skill.",
+  "workflow_pattern": "analyze -> execute"
+}

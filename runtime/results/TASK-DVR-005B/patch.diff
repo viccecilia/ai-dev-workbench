@@ -1,0 +1,330 @@
+diff --git a/portal_driver/sidebar.py b/portal_driver/sidebar.py
+--- a/portal_driver/sidebar.py
++++ b/portal_driver/sidebar.py
+@@ -1 +1,30 @@
++from __future__ import annotations
++
++from html import escape
++
++
++def render_driver_sidebar(page_meta, selected_key: str, username: str) -> str | None:
++    _ = (page_meta, selected_key, username)
++    return None
++
++
++def build_driver_bottom_nav_html(selected_key: str) -> str:
++    items = [
++        ("current", "HOME", "首页"),
++        ("calendar", "CAL", "日历"),
++        ("upcoming", "TASK", "任务"),
++        ("map", "MAP", "地图"),
++        ("profile", "ME", "我的"),
++    ]
++    html_parts = ['<nav class="driver-bottom-nav" aria-label="Driver bottom navigation">']
++    for key, icon, label in items:
++        active = " active" if key == selected_key else ""
++        current = ' aria-current="page"' if key == selected_key else ""
++        html_parts.append(
++            f'<a class="driver-bottom-link{active}" href="?driver_nav={escape(key, quote=True)}" target="_self"{current}>'
++            f'<span class="driver-bottom-icon">{escape(icon)}</span>'
++            f'<span class="driver-bottom-label">{escape(label)}</span>'
++            "</a>"
++        )
++    html_parts.append("</nav>")
++    return "".join(html_parts)
+diff --git a/portal_driver/styles.py b/portal_driver/styles.py
+--- a/portal_driver/styles.py
++++ b/portal_driver/styles.py
+@@ -1 +1,292 @@
++from __future__ import annotations
++
++import streamlit as st
++from ui.role_theme import build_css_vars
++
++
++def inject_driver_theme() -> None:
++    skin = str(st.session_state.get("driver_skin", "default"))
++    css_vars = build_css_vars("driver", skin=skin, prefix="driver")
++    st.markdown(
++        """
++        <style>
++        :root{
++          __CSS_VARS__
++          --dada-page:var(--driver-page);
++          --dada-page-2:var(--driver-page-2);
++          --dada-card:var(--driver-panel);
++          --dada-soft:var(--driver-panel-2);
++          --dada-border:var(--driver-border);
++          --dada-text:var(--driver-text);
++          --dada-sub:var(--driver-sub);
++          --dada-muted:var(--driver-muted);
++          --driver:var(--driver-primary);
++          --driver-hover:var(--driver-primary-2);
++          --driver-soft:var(--driver-primary-soft);
++        }
++        .stApp{
++          background:
++            radial-gradient(circle at 14% 16%, var(--driver-radial-a) 0%, rgba(93,167,255,0) 26%),
++            radial-gradient(circle at 82% 10%, var(--driver-radial-b) 0%, rgba(103,195,255,0) 30%),
++            linear-gradient(180deg,var(--dada-page) 0%, var(--dada-page-2) 100%) !important;
++          color:var(--dada-text);
++        }
++        header[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer{ display:none !important; }
++                .stApp .main .block-container{
++          width:min(100%, 420px) !important;
++          max-width:420px !important;
++          height:calc(100dvh - 28px) !important;
++          min-height:640px;
++          margin:14px auto !important;
++          padding:0 !important;
++          background:rgba(255,255,255,.76);
++          border:1px solid rgba(138,166,214,.24);
++          border-radius:34px;
++          box-shadow:0 24px 58px rgba(37,88,173,.18);
++          overflow:hidden;
++          position:relative;
++          backdrop-filter:blur(16px);
++        }
++        .stApp .main .block-container > div[data-testid="stVerticalBlock"]{
++          height:100%;
++          min-height:0;
++          display:flex;
++          flex-direction:column;
++          gap:0;
++        }
++        .stApp .main .block-container > div[data-testid="stVerticalBlock"] > div{
++          flex:0 0 auto;
++        }
++                .driver-shell{
++          width:100%;
++          min-height:0;
++          margin:0;
++          background:transparent;
++          border:0;
++          border-radius:0;
++          box-shadow:none;
++          overflow:visible;
++          position:relative;
++          backdrop-filter:none;
++        }
++        .driver-shell-marker{
++          display:none;
++        }
++                .driver-mobile-statusbar{
++          flex:0 0 34px;
++          height:34px;
++          padding:9px 20px 0;
++          display:flex;
++          align-items:flex-start;
++          justify-content:space-between;
++          font-size:12px;
++          font-weight:800;
++          color:var(--dada-text);
++          background:rgba(255,255,255,.92);
++        }
++                .driver-mobile-topbar{
++          flex:0 0 auto;
++          display:flex;
++          justify-content:space-between;
++          align-items:center;
++          gap:12px;
++          padding:12px 16px 14px;
++          background:rgba(255,255,255,.94);
++          border-bottom:1px solid rgba(138,166,214,.18);
++        }
++        .driver-mobile-brand{
++          display:flex;
++          align-items:center;
++          gap:10px;
++          min-width:0;
++        }
++        .driver-mobile-avatar{
++          width:42px;
++          height:42px;
++          border-radius:15px;
++          display:grid;
++          place-items:center;
++          background:linear-gradient(180deg,#4D8DFF 0%, #2E6FFF 100%);
++          color:#fff;
++          font-weight:900;
++          font-size:18px;
++          box-shadow:0 10px 24px rgba(46,111,255,.22);
++          flex:0 0 auto;
++        }
++        .driver-mobile-title{
++          font-size:16px;
++          font-weight:900;
++          color:#0F172A;
++          line-height:1.2;
++        }
++        .driver-mobile-subtitle{
++          margin-top:3px;
++          font-size:12px;
++          color:#64748B;
++        }
++        .driver-mobile-user{
++          margin-top:2px;
++          font-size:11px;
++          color:#94A3B8;
++        }
++        .driver-mobile-action{
++          width:38px;
++          height:38px;
++          border-radius:14px;
++          display:grid;
++          place-items:center;
++          background:#F8FAFC;
++          border:1px solid #E2E8F0;
++          color:#0F172A;
++          font-size:16px;
++          font-weight:900;
++          text-decoration:none;
++          flex:0 0 auto;
++        }
++                .driver-mobile-body{
++          flex:1 1 auto;
++          min-height:0;
++          padding:16px 16px 18px;
++          overflow-y:auto;
++          overflow-x:hidden;
++          overscroll-behavior:contain;
++          -webkit-overflow-scrolling:touch;
++        }
++                .driver-screen-shell{
++          display:flex;
++          flex-direction:column;
++          gap:14px;
++        }
++        .driver-mobile-content-start{
++          display:none;
++        }
++        div[data-testid="stVerticalBlock"] > div:has(.driver-mobile-content-start){
++          flex:1 1 auto !important;
++          min-height:0 !important;
++          overflow-y:auto !important;
++          overflow-x:hidden !important;
++          padding:16px 16px 18px !important;
++          overscroll-behavior:contain;
++          -webkit-overflow-scrolling:touch;
++        }
++        div[data-testid="stVerticalBlock"] > div:has(.driver-mobile-content-start) > div,
++        div[data-testid="stVerticalBlock"] > div:has(.driver-mobile-content-start) div[data-testid="stVerticalBlock"]{
++          min-height:0;
++        }
++        div[data-testid="stVerticalBlock"] > div:has(.driver-bottom-nav){
++          flex:0 0 auto !important;
++          margin:0 !important;
++          padding:0 !important;
++          width:100%;
++          z-index:5;
++        }
++        .stApp .main .block-container .stButton > button,
++        .stApp .main .block-container .stLinkButton > a{
++          min-height:var(--driver-btn-h) !important;
++          padding:0 16px !important;
++          border-radius:var(--driver-btn-radius) !important;
++          background:linear-gradient(180deg,var(--driver) 0%, var(--driver-hover) 100%) !important;
++          border:0 !important;
++          color:#fff !important;
++          font-size:var(--driver-btn-text-size) !important;
++          font-weight:800 !important;
++          text-decoration:none !important;
++          box-shadow:var(--driver-btn-shadow);
++        }
++                .stApp .main .block-container .stButton > button[kind="secondary"]{
++          background:rgba(255,255,255,.72) !important;
++          color:var(--dada-text) !important;
++          border:1px solid rgba(136,164,210,.24) !important;
++          box-shadow:none !important;
++        }
++        .driver-panel{
++          border-radius:var(--driver-radius-panel);
++          border:1px solid var(--dada-border);
++          background:var(--driver-panel-gradient);
++          box-shadow:var(--driver-shadow);
++          padding:16px 16px 12px 16px;
++        }
++                .stApp .main .block-container .stTextInput input,
++        .stApp .main .block-container .stNumberInput input,
++        .stApp .main .block-container .stTextArea textarea,
++        .stApp .main .block-container div[data-baseweb="select"] > div,
++        .stApp .main .block-container [data-testid="stDateInput"] input{
++          min-height:42px !important;
++          border-radius:14px !important;
++          border:1px solid rgba(136,164,210,.16) !important;
++          background:rgba(255,255,255,.72) !important;
++          color:var(--dada-text) !important;
++          box-shadow:none !important;
++        }
++                .stApp .main .block-container .stDataFrame,
++        .stApp .main .block-container [data-testid="stDataFrame"]{
++          border-radius:18px;
++          overflow:hidden;
++          border:1px solid rgba(136,164,210,.20);
++        }
++                .driver-bottom-nav{
++          flex:0 0 auto;
++          position:relative;
++          bottom:auto;
++          display:grid;
++          grid-template-columns:repeat(5, minmax(0,1fr));
++          gap:8px;
++          padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
++          background:rgba(255,255,255,.98);
++          border-top:1px solid rgba(138,166,214,.18);
++          box-shadow:0 -10px 24px rgba(15,23,42,.08);
++          backdrop-filter:blur(14px);
++        }
++        .driver-bottom-link{
++          min-height:56px;
++          border-radius:16px;
++          text-decoration:none;
++          color:#94A3B8;
++          display:flex;
++          flex-direction:column;
++          align-items:center;
++          justify-content:center;
++          gap:4px;
++          font-size:12px;
++          font-weight:900;
++          letter-spacing:.01em;
++          transition:.18s ease;
++        }
++        .driver-bottom-link.active{
++          background:#EFF6FF;
++          color:#2563EB;
++          box-shadow:inset 0 0 0 1px rgba(147,197,253,.52);
++        }
++        .driver-bottom-icon{
++          display:block;
++          font-size:18px;
++          line-height:1;
++          font-weight:900;
++        }
++        .driver-bottom-label{
++          display:block;
++          line-height:1;
++        }
++                @media (max-width:520px){
++          .stApp .main .block-container{
++            width:100% !important;
++            max-width:none !important;
++            height:100dvh !important;
++            min-height:100dvh;
++            margin:0 !important;
++            border-radius:0;
++            border:none;
++            box-shadow:none;
++          }
++          .driver-shell{
++            width:100%;
++            min-height:0;
++            border-radius:0;
++            border:none;
++            box-shadow:none;
++          }
++        }
++        </style>
++        """.replace("__CSS_VARS__", css_vars),
++        unsafe_allow_html=True,
++    )

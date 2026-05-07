@@ -1,0 +1,2859 @@
+{
+  "round_id": "ROUND-CODEX-VERIFY-TMP0WEDB277",
+  "gate_status": "pass",
+  "next_allowed_action": "start_next_ready_round",
+  "checks": {
+    "result_exists": true,
+    "round_id_matches": true,
+    "declared_completion": true,
+    "verification_exists": true,
+    "verification_round_matches": true,
+    "verification_passed": true,
+    "scope_clean_present": true,
+    "scope_clean": true,
+    "summary_quality_present": true,
+    "summary_quality_passed": true,
+    "forbidden_changes_clean": true
+  },
+  "reasons": [],
+  "paths": {
+    "result": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0wedb277\\results\\ROUND-CODEX-VERIFY-TMP0WEDB277\\RESULT.json",
+    "verification": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0wedb277\\results\\ROUND-CODEX-VERIFY-TMP0WEDB277\\VERIFICATION_RESULT.json",
+    "file_changes": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0wedb277\\observer\\LATEST_FILE_CHANGES.json"
+  },
+  "forbidden_changes": [],
+  "api_judgment": {
+    "status": "loaded",
+    "available": true,
+    "blocked": false,
+    "decision": "continue",
+    "recommended_next_action": "Continue to the next API judgment integration task.",
+    "risk_level": "low",
+    "confidence": 0.85
+  },
+  "api_decision_applied": true,
+  "api_decision_reason": "API decision mapped to next_allowed_action after Gate pass.",
+  "api_decision_log": {
+    "status": "logged",
+    "latest": {
+      "round_id": "ROUND-CODEX-VERIFY-TMP0WEDB277",
+      "decision": "continue",
+      "confidence": 0.85,
+      "risk_level": "low",
+      "applied_action": "start_next_ready_round",
+      "api_decision_applied": true,
+      "timestamp": "2026-05-07T10:03:18"
+    },
+    "entries": [
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPCQFL4XUV",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:18"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPWV63VQG1",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:46"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-05T15:15:46"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-05T15:15:46"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPLSZEBUPL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:40"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:13:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:13:41"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPW8QX02QK",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:13"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:14"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:14"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:14"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T10:14:14"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T10:14:14"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPFSXKWRVV",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:46"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:46"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:37:46"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:37:46"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP_3JWCDT4",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:04"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:05"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T12:38:05"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T12:38:05"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPG5BPSAJU",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:18"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP4AVXP2A4",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:53"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:54"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:54"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T15:10:54"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T15:10:54"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP13Q0M0OG",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:27"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:30"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:30"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:30"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:12:30"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:12:30"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP30U7UMFL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:14"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:14"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:14"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:14"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:14"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:14"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:13:15"
+      },
+      {
+        "round_id": "ROUND-CODEX-20260506175710",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:14:31"
+      },
+      {
+        "round_id": "ROUND-CODEX-20260506175710",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:14:55"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP6KP5FMEW",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:28"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T18:15:29"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPD_LHIMYH",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:16"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:34:17"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:34:18"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPSAA9A_OQ",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:24"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:25"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPVC_3JYBL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:49"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:50"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T21:35:51"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T21:35:51"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPTPOG9TSX",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:11"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:12"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPO6IEAWB5",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:11:45"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:11:45"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP113F6MZA",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:41"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:14:42"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPZ41IK1BH",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:22"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:36"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:36"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:36"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:36"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:49:36"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:36"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:49:37"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP_9WLXBZH",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:50:57"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPVYHKRNUA",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:51:37"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP0GQNVY1K",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:53:17"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-DEBUG_CODEX_VERIFY_L8RLQSVW",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:53:46"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPB_N5VIG4",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:18"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMPKX3M9FQX",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:29"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-LOCAL-DRY",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_scope_drift",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "stop_due_to_failure",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-LOCAL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-A",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:43"
+      },
+      {
+        "round_id": "ROUND-LOCAL-ACTION-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-STATUS",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-TASK-LIST",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-06T22:54:44"
+      },
+      {
+        "round_id": "ROUND-LOCAL-FAIL",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "request_human_decision",
+        "api_decision_applied": false,
+        "timestamp": "2026-05-06T22:54:44"
+      },
+      {
+        "round_id": "ROUND-CODEX-VERIFY-TMP0WEDB277",
+        "decision": "continue",
+        "confidence": 0.85,
+        "risk_level": "low",
+        "applied_action": "start_next_ready_round",
+        "api_decision_applied": true,
+        "timestamp": "2026-05-07T10:03:18"
+      }
+    ],
+    "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\api_context\\API_DECISION_LOG.json"
+  }
+}

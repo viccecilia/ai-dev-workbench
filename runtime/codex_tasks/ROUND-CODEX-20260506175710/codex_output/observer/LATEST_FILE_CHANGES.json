@@ -1,0 +1,8 @@
+{
+  "round_id": "ROUND-CODEX-20260506175710",
+  "files_changed": [
+    "runtime/test_creation/ui_codex_smoke_marker.txt"
+  ],
+  "forbidden_changes": [],
+  "forbidden_scope_touched": false
+}

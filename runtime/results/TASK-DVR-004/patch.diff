@@ -1,0 +1,57 @@
+--- a/portal_driver/main.py
++++ b/portal_driver/main.py
+@@
+- import desktop/sidebar driver shell helpers
++ import mobile shell helpers and map page
+@@
+- _PAGE_META used mixed legacy labels and no primary map tab
++ _PAGE_META cleaned into mobile shell navigation set with current/calendar/upcoming/map/profile plus existing utility routes
+@@
+- render_driver_portal used two-column layout with left sidebar and right desktop topbar/panel
++ render_driver_portal now renders:
++   - mobile shell wrapper
++   - mobile status bar
++   - compact topbar
++   - mobile body container
++   - bottom navigation
++ while keeping existing page renderer calls intact
+
+--- a/portal_driver/styles.py
++++ b/portal_driver/styles.py
+@@
+- desktop-oriented shell CSS
++ mobile app shell CSS
++ added:
++   - .driver-mobile-statusbar
++   - .driver-mobile-topbar
++   - .driver-mobile-brand
++   - .driver-mobile-avatar
++   - .driver-mobile-body
++   - .driver-bottom-nav
++   - .driver-bottom-link
++ updated:
++   - block container width and padding
++   - driver shell frame sizing
++   - responsive full-screen handset mode
+
+--- a/portal_driver/sidebar.py
++++ b/portal_driver/sidebar.py
+@@
+- rendered grouped left sidebar buttons
++ sidebar renderer neutralized for this round
++ added build_driver_bottom_nav_html(selected_key)
++ bottom nav now outputs same-page tab links for:
++   current / calendar / upcoming / map / profile
+
+--- a/portal_driver/components.py
++++ b/portal_driver/components.py
+@@
++ added build_driver_mobile_statusbar()
++ added build_driver_mobile_topbar(...)
++ existing status badge / order card / section head kept intact
+
+Summary:
+- UI shell only refactor
+- no backend logic updates
+- no database changes
+- no route changes

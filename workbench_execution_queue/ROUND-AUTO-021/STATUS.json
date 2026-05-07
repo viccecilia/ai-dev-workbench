@@ -1,0 +1,10 @@
+{
+  "round_id": "ROUND-AUTO-021",
+  "status": "ready",
+  "task_id": "TASK-AUTO-021-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "strategy": "polish",
+  "action_package_path": "workbench_execution_queue\\ROUND-AUTO-021\\ACTION_PACKAGE.json",
+  "generated_from_goal_id": "GOAL-POLISH-021",
+  "updated_at": "2026-05-04T18:19:29"
+}

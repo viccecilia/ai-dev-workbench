@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "execution_mode": "local_action",
+  "description": "Declarative local actions that may be executed only after Workbench policy validation.",
+  "allowed_action_types": [
+    "write_file",
+    "append_file",
+    "copy_file",
+    "update_json_value"
+  ],
+  "forbidden_action_types": [
+    "shell_command",
+    "arbitrary_python",
+    "delete_file"
+  ],
+  "package_required_fields": [
+    "round_id",
+    "task_id",
+    "execution_mode",
+    "actions"
+  ],
+  "action_common_required_fields": [
+    "action_id",
+    "action_type"
+  ],
+  "actions": {
+    "write_file": {
+      "required_fields": [
+        "action_id",
+        "action_type",
+        "target_path",
+        "content"
+      ],
+      "description": "Create or overwrite a text file inside an allowed scope."
+    },
+    "append_file": {
+      "required_fields": [
+        "action_id",
+        "action_type",
+        "target_path",
+        "content"
+      ],
+      "description": "Append text to a file inside an allowed scope."
+    },
+    "copy_file": {
+      "required_fields": [
+        "action_id",
+        "action_type",
+        "source_path",
+        "target_path"
+      ],
+      "description": "Copy a file from an allowed source path to an allowed target path."
+    },
+    "update_json_value": {
+      "required_fields": [
+        "action_id",
+        "action_type",
+        "target_path",
+        "json_path",
+        "value"
+      ],
+      "description": "Update one JSON value inside an allowed target file."
+    }
+  },
+  "example": {
+    "round_id": "ROUND-TEST-006",
+    "task_id": "TASK-TEST-006-WRITE-FILE",
+    "execution_mode": "local_action",
+    "actions": [
+      {
+        "action_id": "ACTION-001",
+        "action_type": "write_file",
+        "target_path": "runtime/test_creation/round_test_006_marker.txt",
+        "content": "ROUND-SYS-006 local action registry validation passed."
+      }
+    ]
+  },
+  "policy_notes": [
+    "This schema defines declaration shape only; executor code must still enforce allowed scope before writing.",
+    "No shell, arbitrary Python, process spawning, or delete action is part of the local action registry.",
+    "Action packages must be treated as untrusted input until validated by Workbench policy."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "r002_5",
+  "round": "R002",
+  "task": "TASK-R002-003-DEMO",
+  "status": "artifact_contract_ready",
+  "result_json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-R002-003-DEMO\\result.json",
+  "patch_diff": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-R002-003-DEMO\\patch.diff",
+  "logs": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-R002-003-DEMO\\logs.txt",
+  "verification": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-R002-003-DEMO\\verification.json",
+  "source_result": null,
+  "review_ready": false,
+  "recommendation": "execute_codex_then_review"
+}

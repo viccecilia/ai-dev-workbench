@@ -1,0 +1,16 @@
+{
+  "round_code": "R000",
+  "title": "Workbench V4 母机自升级 R0",
+  "task_count": 8,
+  "tasks": [
+    "TASK-WB-R0-001_unify_verification_entry",
+    "TASK-WB-R0-002_clean_runtime_artifacts",
+    "TASK-WB-R0-003_round_state_auto_progress",
+    "TASK-WB-R0-004_task_queue_dependency_priority",
+    "TASK-WB-R0-005_codex_result_contract",
+    "TASK-WB-R0-006_dashboard_state_machine_home_v1",
+    "TASK-WB-R0-007_verification_explanation_upgrade",
+    "TASK-WB-R0-008_r0_acceptance_and_archive"
+  ],
+  "import_suggestion": "先导入 R000/tasks 下全部 md，再按 README 顺序执行"
+}

@@ -1,0 +1,8 @@
+{
+  "round_id": "ROUND-TEST-006",
+  "status": "ready",
+  "task_id": "TASK-TEST-006-WRITE-FILE",
+  "execution_mode": "local_action",
+  "action_package_path": "workbench_execution_queue/ROUND-TEST-006/ACTION_PACKAGE.json",
+  "updated_at": "2026-05-04T14:30:00"
+}

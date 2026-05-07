@@ -1,0 +1,38 @@
+{
+    "task":  "TASK-DVR-005",
+    "checks":  [
+                   {
+                       "name":  "Scope respected",
+                       "status":  "passed",
+                       "details":  "Scanned portal_driver/, driver_app/ if present, and ui/ only. driver_app/ was not found."
+                   },
+                   {
+                       "name":  "Backend untouched",
+                       "status":  "passed",
+                       "details":  "No backend, dispatch, database, API, parser, lifecycle, upload, location, or finance files were modified."
+                   },
+                   {
+                       "name":  "Calendar syntax",
+                       "status":  "passed",
+                       "command":  "python ast parse portal_driver/calendar_page.py",
+                       "details":  "syntax ok no bom"
+                   },
+                   {
+                       "name":  "Calendar import",
+                       "status":  "passed",
+                       "command":  "PYTHONDONTWRITEBYTECODE=1 python -c import portal_driver.calendar_page",
+                       "details":  "import ok; VIEW_OPTIONS=(24h, Week, Month)"
+                   },
+                   {
+                       "name":  "py_compile",
+                       "status":  "blocked",
+                       "details":  "py_compile attempted to replace an existing pycache file and hit WinError 5 access denied. AST and import validation passed."
+                   },
+                   {
+                       "name":  "UI requirements",
+                       "status":  "passed",
+                       "details":  "Implemented month/week/24h toggle, color-coded order types, today badge, task detail dialog, and mobile-shell-compatible layout."
+                   }
+               ],
+    "generated_at":  "2026-04-27T18:51:56.2168275+09:00"
+}

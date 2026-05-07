@@ -1,0 +1,53 @@
+# Skill: AutoGPT / memory
+
+## Tree Path
+
+generic/generic
+
+## Level
+
+leaf
+
+## Parent Skill
+
+generic
+
+## Inject Scope
+
+codex_context
+
+## Task Tags
+
+generic,generic
+
+## Priority
+
+50
+
+## Source Agent
+
+AutoGPT
+
+## Skill Type
+
+generic
+
+## Summary
+
+Imported from AutoGPT
+
+## Prompt Template
+
+Generic reusable skill.
+
+## Workflow Pattern
+
+analyze -> execute
+
+## Risk Level
+
+low
+
+## Reusable Score
+
+8

@@ -1,0 +1,28 @@
+{
+    "task":  "TASK-DVR-005A",
+    "title":  "Driver Mobile Shell Container Fix",
+    "status":  "completed",
+    "changed_files":  [
+                          "portal_driver/main.py",
+                          "portal_driver/styles.py"
+                      ],
+    "untouched_areas":  [
+                            "backend logic",
+                            "database logic",
+                            "API routes",
+                            "order lifecycle",
+                            "dispatch logic",
+                            "login logic",
+                            "auth token logic",
+                            "upload backend",
+                            "location backend"
+                        ],
+    "summary":  [
+                    "Removed raw HTML shell wrappers split across Streamlit markdown calls.",
+                    "Made the active Streamlit block-container the mobile shell container.",
+                    "Kept header and bottom navigation in normal Streamlit flow inside the shell.",
+                    "Made the page content container the internal scroll region.",
+                    "Kept TASK-DVR-005 calendar renderer visible inside the shell."
+                ],
+    "generated_at":  "2026-04-27T19:37:04.7049369+09:00"
+}

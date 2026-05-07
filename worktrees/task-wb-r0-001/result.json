@@ -1,0 +1,21 @@
+{
+  "task_code": "TASK-WB-R0-001",
+  "round_code": "R000",
+  "status": "codex_done",
+  "summary": "测试 Codex result 回传入口是否可扫描。",
+  "files_changed": [
+    "scripts/codex_result_service.py"
+  ],
+  "tests_run": [
+    "python -m py_compile scripts/codex_result_service.py"
+  ],
+  "test_result": "passed",
+  "lessons_candidate": [
+    {
+      "type": "pattern",
+      "title": "result.json 是 Codex 与 Workbench 的交接物",
+      "detail": "每个任务完成后都应输出结构化 result.json。"
+    }
+  ],
+  "error_text": ""
+}

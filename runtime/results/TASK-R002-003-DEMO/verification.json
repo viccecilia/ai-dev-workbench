@@ -1,0 +1,11 @@
+{
+  "schema_version": "r002_5",
+  "task": "TASK-R002-003-DEMO",
+  "checked_at": "2026-04-27T12:16:49",
+  "artifact_contract_exists": true,
+  "result_json_exists": true,
+  "execution_status": "pending_codex_execution",
+  "review_ready": false,
+  "codex_execution_needed": true,
+  "recommendation": "execute_codex_then_review"
+}

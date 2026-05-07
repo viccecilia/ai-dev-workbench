@@ -1,0 +1,231 @@
+{
+  "round_code": "R001",
+  "generated_at": "2026-04-27T10:59:40",
+  "summary": "R001-5 adds a capability review layer so Workbench can understand what abilities were gained, classify them into trunk/branch/leaf, and recommend the next round.",
+  "capabilities": [
+    {
+      "name": "architecture",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: architecture",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "context",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: context",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "debugging",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: debugging",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "execution",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: execution",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "memory",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: memory",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "planning",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: planning",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "review",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: review",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "verification",
+      "level": "trunk",
+      "source": "skill_registry",
+      "description": "Core capability domain: verification",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Keep as capability trunk; expand only through reviewed branch/leaf skills."
+    },
+    {
+      "name": "execution/safe_patch",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: execution/safe_patch",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "execution/minimal_patch",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: execution/minimal_patch",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "review/code_review",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: review/code_review",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "memory/lesson_memory",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: memory/lesson_memory",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "context/context_pack",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: context/context_pack",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "context/retrieval",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: context/retrieval",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "architecture/system_design",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: architecture/system_design",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "debugging/traceback_repair",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: debugging/traceback_repair",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "planning/task_decomposition",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: planning/task_decomposition",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "verification/test_feedback_loop",
+      "level": "leaf",
+      "source": "skill_registry",
+      "description": "Operational skill: verification/test_feedback_loop",
+      "evidence": [
+        "memory/skills/index/skill_registry.json"
+      ],
+      "next_action": "Use as selectable/injectable execution capability; review after real task usage."
+    },
+    {
+      "name": "runtime/skill_selection_and_context_injection",
+      "level": "branch",
+      "source": "runtime",
+      "description": "Runtime can select relevant skills for a task and inject them into Codex context.",
+      "evidence": [
+        "runtime\\selected_skills\\selected_skills.json"
+      ],
+      "next_action": "Measure whether selected skills improved execution quality and record deviations."
+    },
+    {
+      "name": "verification/result_feedback_loop",
+      "level": "branch",
+      "source": "verification",
+      "description": "Execution results can be collected from result.json and used as review evidence.",
+      "evidence": [
+        "worktrees\\task-wb-r0-001\\result.json",
+        "worktrees\\task-wb-r0-002\\result.json",
+        "worktrees\\task-wb-r0-003\\result.json",
+        "worktrees\\task-wb-r0-004\\result.json",
+        "worktrees\\task-wb-r0-005\\result.json",
+        "worktrees\\task-wb-r0-006\\result.json",
+        "worktrees\\task-wb-r0-007\\result.json",
+        "worktrees\\task-wb-r0-008\\result.json"
+      ],
+      "next_action": "Use result.json as input to capability review and next-round planning."
+    }
+  ],
+  "next_round": {
+    "recommended_round": "R001-6",
+    "theme": "Capability Review Integration",
+    "goal": "Connect capability review outputs into autonomous_loop_service and round archive.",
+    "recommended_tasks": [
+      "Run capability_review_service automatically after verification.",
+      "Attach SYSTEM_CAPABILITY_MAP.md to round archive.",
+      "Attach NEXT_ROUND_RECOMMENDATION.md to ChatGPT handoff.",
+      "Record capability deltas in JSON for long-term trend tracking."
+    ],
+    "do_not_repeat": [
+      "external agent import",
+      "batch import",
+      "skill tree build",
+      "runtime skill injection"
+    ]
+  }
+}

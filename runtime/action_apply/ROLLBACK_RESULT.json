@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "restored": [
+    "scripts/test_local_action_runner_write.py"
+  ],
+  "failed": [],
+  "source_report": "runtime/action_apply/CORE_CHANGE_REPORT.json"
+}

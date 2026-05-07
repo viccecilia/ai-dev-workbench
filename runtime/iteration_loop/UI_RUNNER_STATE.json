@@ -1,0 +1,24 @@
+{
+  "status": "exited",
+  "live": false,
+  "pid": 2356,
+  "action": "run_auto_loop",
+  "engine": "codex",
+  "command": [
+    "C:\\Users\\pangv\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\scripts\\round_queue_runner.py",
+    "--auto-loop",
+    "--max-rounds",
+    "5",
+    "--mode",
+    "execute",
+    "--engine",
+    "codex",
+    "--clear-control"
+  ],
+  "stdout_log": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\iteration_loop\\UI_RUNNER_STDOUT.log",
+  "stderr_log": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\iteration_loop\\UI_RUNNER_STDERR.log",
+  "started_at": "2026-05-07T09:31:34",
+  "finished_at": "2026-05-07T09:44:07",
+  "note": "runner process is no longer alive; queue may still contain stale running status"
+}

@@ -1,0 +1,63 @@
+{
+    "task":  "TASK-DVR-005B",
+    "checks":  [
+                   {
+                       "name":  "UI-only scope",
+                       "status":  "passed",
+                       "details":  "Modified only portal_driver/sidebar.py and portal_driver/styles.py."
+                   },
+                   {
+                       "name":  "Bottom nav labels",
+                       "status":  "passed",
+                       "details":  "UTF-8 file-content and generated-HTML assertions confirmed 首页 / 日历 / 任务 / 地图 / 我的."
+                   },
+                   {
+                       "name":  "Calendar nav route",
+                       "status":  "passed",
+                       "details":  "日历 href is ?driver_nav=calendar; active calendar nav emits aria-current=\"page\"."
+                   },
+                   {
+                       "name":  "Calendar renderer reachable",
+                       "status":  "passed",
+                       "details":  "portal_driver.main _PAGE_META maps calendar to render_driver_calendar_page."
+                   },
+                   {
+                       "name":  "Calendar toggle",
+                       "status":  "passed",
+                       "details":  "portal_driver.calendar_page VIEW_OPTIONS is (24h, Week, Month)."
+                   },
+                   {
+                       "name":  "Bottom nav shell placement",
+                       "status":  "passed",
+                       "details":  "CSS has div:has(.driver-bottom-nav) wrapper guard and 5-column nav grid."
+                   },
+                   {
+                       "name":  "Scrollable content compatibility",
+                       "status":  "passed",
+                       "details":  "Existing driver-mobile-content-start flex:1 scroll region remains in styles.py."
+                   },
+                   {
+                       "name":  "No backend changes",
+                       "status":  "passed",
+                       "details":  "No database, backend, API, auth/login, dispatch, upload backend, or location backend files were modified."
+                   },
+                   {
+                       "name":  "Syntax validation",
+                       "status":  "passed",
+                       "command":  "python ast parse sidebar.py styles.py main.py calendar_page.py",
+                       "details":  "syntax ok"
+                   },
+                   {
+                       "name":  "Import/route validation",
+                       "status":  "passed",
+                       "command":  "PYTHONDONTWRITEBYTECODE=1 import portal_driver.main/sidebar/calendar_page",
+                       "details":  "import ok"
+                   },
+                   {
+                       "name":  "Browser visual validation",
+                       "status":  "not_run",
+                       "details":  "No active browser/session URL was provided in this turn; validation was static/import-level."
+                   }
+               ],
+    "generated_at":  "2026-04-27T19:45:01.7659658+09:00"
+}

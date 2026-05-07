@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "description": "Project phase awareness schema for Workbench execution strategy control.",
+  "phase_order": [
+    "blueprint",
+    "structure",
+    "execution",
+    "refinement",
+    "stabilization",
+    "product"
+  ],
+  "phases": {
+    "blueprint": {
+      "label": "Blueprint",
+      "purpose": "Establish direction, constraints, vocabulary, and system boundaries before implementation.",
+      "signals": [
+        "roadmap or architecture docs are still being defined",
+        "round packages are conceptual or exploratory",
+        "allowed scopes and acceptance criteria are not yet stable"
+      ],
+      "allowed_round_types": [
+        "schema_definition",
+        "contract_documentation",
+        "roadmap_planning",
+        "risk_mapping"
+      ],
+      "forbidden_actions": [
+        "unsafe_execution",
+        "business_code_modification",
+        "database_write",
+        "network_request",
+        "unbounded_auto_loop"
+      ]
+    },
+    "structure": {
+      "label": "Structure",
+      "purpose": "Create stable directories, schemas, queue formats, result contracts, and execution boundaries.",
+      "signals": [
+        "core folders and runtime contracts are being introduced",
+        "tests focus on format validation and safe file placement",
+        "execution paths exist but may still be narrow"
+      ],
+      "allowed_round_types": [
+        "schema_definition",
+        "contract_documentation",
+        "safe_local_action",
+        "archive_standardization"
+      ],
+      "forbidden_actions": [
+        "business_code_modification",
+        "database_write",
+        "network_request",
+        "delete_file",
+        "unbounded_auto_loop"
+      ]
+    },
+    "execution": {
+      "label": "Execution",
+      "purpose": "Run bounded tasks through Workbench-controlled executors, collectors, verification, and gate decisions.",
+      "signals": [
+        "runner can select ready rounds",
+        "local_action or approved execution modes produce real artifacts",
+        "Gate determines accepted, failed, or blocked state"
+      ],
+      "allowed_round_types": [
+        "local_action",
+        "controlled_loop",
+        "result_collection",
+        "verification"
+      ],
+      "forbidden_actions": [
+        "shell_command_action",
+        "arbitrary_python_action",
+        "database_write",
+        "network_request",
+        "business_code_modification_without_scope"
+      ]
+    },
+    "refinement": {
+      "label": "Refinement",
+      "purpose": "Improve existing behavior, summaries, verification quality, UI observability, and round ergonomics.",
+      "signals": [
+        "execution loop already works",
+        "round summaries and evidence exist",
+        "next work is improving precision rather than adding core capability"
+      ],
+      "allowed_round_types": [
+        "verification_generalization",
+        "summary_generation",
+        "ui_readonly_adaptation",
+        "policy_tightening"
+      ],
+      "forbidden_actions": [
+        "large_unrelated_refactor",
+        "database_write",
+        "network_request",
+        "unsafe_execution",
+        "unbounded_auto_loop"
+      ]
+    },
+    "stabilization": {
+      "label": "Stabilization",
+      "purpose": "Reduce drift, increase regression coverage, harden stop conditions, and verify real-world reliability.",
+      "signals": [
+        "core loop is feature complete",
+        "failures are mostly edge cases or policy holes",
+        "tests and audit trails are more important than new features"
+      ],
+      "allowed_round_types": [
+        "regression_test",
+        "failure_mode_validation",
+        "policy_hardening",
+        "archive_audit"
+      ],
+      "forbidden_actions": [
+        "new_unbounded_capability",
+        "business_code_modification_without_scope",
+        "database_write",
+        "network_request",
+        "dangerous_action_type"
+      ]
+    },
+    "product": {
+      "label": "Product",
+      "purpose": "Package the system as a usable control platform with clear UI, documentation, and operational workflows.",
+      "signals": [
+        "core execution and verification loops are stable",
+        "users can operate the system from documented controls",
+        "result archives support review and handoff"
+      ],
+      "allowed_round_types": [
+        "ui_readonly_adaptation",
+        "documentation",
+        "operator_workflow",
+        "release_checklist"
+      ],
+      "forbidden_actions": [
+        "unsafe_execution",
+        "unreviewed_api_change",
+        "database_write",
+        "network_request",
+        "unbounded_auto_loop"
+      ]
+    }
+  }
+}

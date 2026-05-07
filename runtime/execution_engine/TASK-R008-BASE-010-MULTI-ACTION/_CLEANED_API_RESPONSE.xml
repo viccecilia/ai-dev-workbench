@@ -1,0 +1,4 @@
+<write_to_file>
+<path>runtime/artifacts/a.txt</path>
+<content>A</content>
+</write_to_file>

@@ -1,0 +1,21 @@
+TASK-DVR-005B Driver Bottom Navigation + Calendar Validation
+Generated: 2026-04-27T19:45:01.7659658+09:00
+
+Implementation:
+- Updated portal_driver/sidebar.py bottom nav labels to: 首页 / 日历 / 任务 / 地图 / 我的.
+- Kept route keys unchanged: current, calendar, upcoming, map, profile.
+- Calendar nav still points to ?driver_nav=calendar.
+- Active nav item now includes aria-current="page" for stronger state semantics.
+- Added a Streamlit shell CSS wrapper guard for .driver-bottom-nav so the nav remains a bottom flex item outside the scrollable content region.
+- Strengthened nav visibility with an opaque background, top shadow, and heavier labels.
+
+Validation commands run:
+- AST parse for sidebar.py, styles.py, main.py, calendar_page.py: passed.
+- Bottom nav generated-HTML assertion for labels, calendar href, active class, aria-current: passed.
+- sidebar.py UTF-8 file-content assertion for all five labels: passed.
+- Import/route assertion for calendar renderer and VIEW_OPTIONS: passed.
+- CSS assertion for bottom nav wrapper, 5-column grid, nav shadow, and scroll region marker: passed.
+
+Notes:
+- Some terminals may display Chinese labels as mojibake depending on code page, but direct UTF-8/Python assertions confirmed the saved file contains the required labels.
+- No backend, database, API, login/auth, dispatch, upload backend, or location backend files were modified.

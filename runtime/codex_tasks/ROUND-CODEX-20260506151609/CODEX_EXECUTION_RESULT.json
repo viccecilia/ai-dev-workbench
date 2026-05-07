@@ -1,0 +1,8 @@
+{
+  "status": "blocked",
+  "reason": "codex CLI not found",
+  "returncode": null,
+  "stdout": "",
+  "stderr": "",
+  "executed_at": "2026-05-06T15:17:17"
+}

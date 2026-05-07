@@ -1,0 +1,71 @@
+{
+  "schema_version": "r003_1a",
+  "active_engine": "codex",
+  "cost_mode": "best_quality",
+  "autonomy": "apply_verify",
+  "engines": {
+    "manual_chatgpt_plus": {
+      "enabled": true,
+      "type": "manual",
+      "supports_apply_patch": false
+    },
+    "codex": {
+      "enabled": true,
+      "type": "manual_or_cli",
+      "supports_apply_patch": true
+    },
+    "openai_api": {
+      "enabled": true,
+      "type": "api",
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-5.5"
+    },
+    "deepseek_api": {
+      "enabled": true,
+      "type": "openai_compatible_api",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-chat"
+    },
+    "local_executor": {
+      "enabled": false,
+      "type": "local",
+      "supports_apply_patch": true
+    }
+  },
+  "engine_selection_rules": {
+    "cheapest": [
+      "manual_chatgpt_plus",
+      "deepseek_api",
+      "local_executor",
+      "codex",
+      "openai_api"
+    ],
+    "balanced": [
+      "manual_chatgpt_plus",
+      "codex",
+      "deepseek_api",
+      "openai_api",
+      "local_executor"
+    ],
+    "best_quality": [
+      "codex",
+      "openai_api",
+      "manual_chatgpt_plus",
+      "deepseek_api",
+      "local_executor"
+    ]
+  },
+  "safety_rules": {
+    "default_autonomy": "prompt_only",
+    "never_auto_apply_without_review": true,
+    "require_result_artifacts": true,
+    "required_result_files": [
+      "result.json",
+      "verification.json",
+      "logs.txt",
+      "patch.diff"
+    ]
+  }
+}

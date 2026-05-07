@@ -1,0 +1,14 @@
+{
+  "round_id": "ROUND-AUTO-024",
+  "task_id": "TASK-AUTO-024-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "strategy": "polish",
+  "actions": [
+    {
+      "action_id": "ACTION-AUTO-024-001",
+      "action_type": "append_file",
+      "target_path": "runtime/test_creation/round_polish_014_marker.txt",
+      "content": "\nGOAL-POLISH-024 polish note by Workbench strategy-aware action generator."
+    }
+  ]
+}

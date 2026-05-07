@@ -1,0 +1,28 @@
+{
+  "id": "54539bac-46e0-4f7b-89f2-bbb1a57c0185",
+  "object": "chat.completion",
+  "created": 1777610286,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<write_to_file>\n  <path>runtime/patches/TASK-R008-BASE-020-FIX-TASK-ID-PARSER.md</path>\n  <content><![CDATA[\n# TASK-R008-BASE-020 FIX TASK ID PARSER\n\n## 问题\n\nWorkbench 控制台自动识别 task 时，把：\n\nTASK-R008-BASE-019-AUTOFILL-ROUND-TASK-OVERWRITE\n\n错误识别为：\n\nASK-R008-BASE-019\n\n## 正确规则\n\n必须完整识别：\n\nTASK-R008-BASE-019-AUTOFILL-ROUND-TASK-OVERWRITE\n\n不能识别成：\n\nASK-R008-BASE-019\nTASK-R008-BASE-019\nR008-BASE-019\n\n## 推荐函数\n\ndef parse_round_task(text: str):\n    import re\n\n    current_task_section = text.split(\"# CURRENT TASK\")[-1] if \"# CURRENT TASK\" in text else text\n\n    task_match = re.search(\n        r\"\\b(TASK-R\\d{3}(?:-[A-Z0-9]+)+)\\b\",\n        current_task_section\n    )\n\n    task = task_match.group(1) if task_match else \"\"\n\n    round_match = re.search(r\"\\bR\\d{3}\\b\", task or current_task_section)\n    round_id = round_match.group(0) if round_match else \"\"\n\n    return {\n        \"round\": round_id,\n        \"task\": task,\n    }\n\n## 验收\n\n输入：\n\n# CURRENT TASK\n\nTASK-R008-BASE-020-FIX-TASK-ID-PARSER\n\n输出：\n\nround = R008\ntask = TASK-R008-BASE-020-FIX-TASK-ID-PARSER\n]]></content>\n</write_to_file>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 944,
+    "completion_tokens": 387,
+    "total_tokens": 1331,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 48
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

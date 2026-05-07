@@ -1,0 +1,28 @@
+{
+  "id": "cfdf5627-7735-426d-9664-55df0d159b61",
+  "object": "chat.completion",
+  "created": 1777603317,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<write_to_file>\n  <path>scripts/testC.py</path>\n  <content><![CDATA[\nprint(\"testC stability check\")\n]]></content>\n</write_to_file>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 572,
+    "completion_tokens": 40,
+    "total_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 60
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

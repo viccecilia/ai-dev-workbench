@@ -1,0 +1,18 @@
+{
+  "archive_id": "R000_20260426_192124",
+  "round_code": "R000",
+  "created_at": "2026-04-26 19:21:24",
+  "status": "passed",
+  "total": 8,
+  "passed": 8,
+  "partial": 0,
+  "failed": 0,
+  "files": [
+    "ROUND_SUMMARY.md",
+    "ROUND_VERIFICATION_REPORT.md",
+    "ROUND_LESSONS_TREE.md",
+    "SOURCE_CHANGED_ONLY.md",
+    "SOURCE_CHANGED_ONLY.zip"
+  ],
+  "can_rollback": true
+}

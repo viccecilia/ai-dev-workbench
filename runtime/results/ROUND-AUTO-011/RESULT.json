@@ -1,0 +1,22 @@
+{
+  "round_id": "ROUND-AUTO-011",
+  "task_id": "TASK-AUTO-011-LOCAL-ACTION",
+  "status": "collected",
+  "declared_completion": true,
+  "files_changed": [
+    "runtime\\test_creation\\round_auto_011_marker.txt"
+  ],
+  "commands_run": [],
+  "tests_run": [
+    "mentioned_in_api_response"
+  ],
+  "known_risks": [],
+  "source_artifacts": {
+    "API_RESPONSE.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-AUTO-011-LOCAL-ACTION\\API_RESPONSE.md",
+    "raw_api_response.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-AUTO-011-LOCAL-ACTION\\raw_api_response.json",
+    "execution_engine_result.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-AUTO-011-LOCAL-ACTION\\execution_engine_result.json",
+    "ACTION_APPLY_RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-AUTO-011-LOCAL-ACTION\\ACTION_APPLY_RESULT.json"
+  },
+  "collected_at": "2026-05-04T16:52:52",
+  "task_result_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-AUTO-011\\TASK_RESULTS\\TASK-AUTO-011-LOCAL-ACTION.md"
+}

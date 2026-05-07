@@ -1,0 +1,21 @@
+{
+  "phase": "refinement",
+  "confidence": "high",
+  "reason": "one or more rounds failed; next work should refine or repair behavior",
+  "signals": {
+    "rounds_count": 107,
+    "accepted_count": 93,
+    "failed_count": 8,
+    "blocked_count": 1,
+    "ready_count": 4,
+    "running_count": 1,
+    "round_summaries_count": 95
+  },
+  "phase_defined": true,
+  "detected_at": "2026-05-07T09:37:39",
+  "source_paths": {
+    "queue": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\workbench_execution_queue\\queue.json",
+    "results": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results",
+    "schema": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\project_state\\project_phase_schema.json"
+  }
+}

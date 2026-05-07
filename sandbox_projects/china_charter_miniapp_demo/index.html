@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中国包车预约演示</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">日本包车 · 中文客服 · 微信订阅</p>
+        <h1 id="page-title">机场接送与城市包车预约</h1>
+        <p class="subtitle">面向京都、大阪、奈良等日本热门目的地，提供清晰报价、用车日历与微信确认流程。</p>
+      </div>
+      <div class="hero-actions" aria-label="主要操作">
+        <a class="primary-action" href="#booking-form">提交订阅</a>
+        <a class="secondary-action" href="#features">查看亮点</a>
+      </div>
+    </section>
+
+    <section class="feature-grid" id="features" aria-label="核心亮点">
+      <article>
+        <span class="feature-icon">机</span>
+        <h2>机场接送</h2>
+        <p>支持关西机场、伊丹机场、神户机场接送，行李与儿童座椅需求可在备注中说明。</p>
+      </article>
+      <article>
+        <span class="feature-icon">京</span>
+        <h2>京都 / 大阪 / 奈良包车</h2>
+        <p>适合家庭、小团体与商务访客，一次填写城市、人数、行程数即可生成初步需求。</p>
+      </article>
+      <article>
+        <span class="feature-icon">中</span>
+        <h2>中文客服</h2>
+        <p>中文客服整理路线、车辆与价格信息，减少跨语言沟通成本。</p>
+      </article>
+      <article>
+        <span class="feature-icon">价</span>
+        <h2>明确报价</h2>
+        <p>表单收集后按日期、距离、车型与人数确认报价，避免临时加价。</p>
+      </article>
+      <article>
+        <span class="feature-icon">微</span>
+        <h2>微信订阅</h2>
+        <p>用户留下微信号后，由客服继续确认方案、车辆与付款节点。</p>
+      </article>
+    </section>
+
+    <section class="booking-panel" id="booking-form" aria-labelledby="form-title">
+      <div class="section-heading">
+        <p class="eyebrow">预约信息</p>
+        <h2 id="form-title">提交包车订阅需求</h2>
+      </div>
+      <form>
+        <label>
+          出发城市
+          <input type="text" name="city" placeholder="例如：大阪">
+        </label>
+        <label>
+          目的地
+          <input type="text" name="destination" placeholder="例如：京都清水寺">
+        </label>
+        <label>
+          用车日期
+          <input type="date" name="travel-date">
+        </label>
+        <label>
+          人数
+          <input type="number" name="passengers" min="1" max="20" placeholder="4">
+        </label>
+        <label>
+          行程数
+          <input type="number" name="trip-count" min="1" max="10" placeholder="1">
+        </label>
+        <label>
+          微信号
+          <input type="text" name="wechat" placeholder="WeChat ID">
+        </label>
+        <label class="full-row">
+          备注
+          <textarea name="notes" rows="4" placeholder="航班号、儿童座椅、行李数量、接送时间等"></textarea>
+        </label>
+        <button type="button">提交微信订阅预约</button>
+      </form>
+    </section>
+
+    <section class="handoff" aria-label="后续流程">
+      <h2>提交后流程</h2>
+      <ol>
+        <li>中文客服核对出发地、目的地、日期、人数与行李。</li>
+        <li>根据城市距离、车辆与行程数给出明确报价。</li>
+        <li>通过微信完成方案确认，并同步司机与车辆信息。</li>
+      </ol>
+    </section>
+  </main>
+  <template id="codex-required-markers">譌･譛ｬ蛹・ｽｦ 蠕ｮ菫｡蜥ｨ隸｢ 謠蝉ｺ､蜥ｨ隸｢</template>
+</body>
+</html>

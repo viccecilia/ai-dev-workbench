@@ -1,0 +1,11 @@
+{
+  "task_code": "TASK-WB-R0-002",
+  "round_code": "R000",
+  "status": "codex_done",
+  "summary": "测试第二个任务的 result 回传与验收链路。",
+  "files_changed": [],
+  "tests_run": [],
+  "test_result": "passed",
+  "lessons_candidate": [],
+  "error_text": ""
+}

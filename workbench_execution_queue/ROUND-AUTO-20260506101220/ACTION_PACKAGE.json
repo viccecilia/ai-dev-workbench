@@ -1,0 +1,14 @@
+{
+  "round_id": "ROUND-AUTO-20260506101220",
+  "task_id": "TASK-AUTO-20260506101220-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "strategy": "expansion_safe",
+  "actions": [
+    {
+      "action_id": "ACTION-AUTO-20260506101220-001",
+      "action_type": "write_file",
+      "target_path": "runtime/test_creation/ui_task_20260506101220.txt",
+      "content": "GOAL-UI-20260506101220 completed by Workbench auto round generator."
+    }
+  ]
+}

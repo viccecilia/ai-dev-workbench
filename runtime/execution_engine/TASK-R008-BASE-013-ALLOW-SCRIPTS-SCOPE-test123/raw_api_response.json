@@ -1,0 +1,28 @@
+{
+  "id": "60a8a594-a17e-4b5a-9ab2-3509d5214c4d",
+  "object": "chat.completion",
+  "created": 1777597091,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<execute>\n<read_file>\n<path>scripts/local_action_runner.py</path>\n</read_file>\n</execute>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 841,
+    "completion_tokens": 26,
+    "total_tokens": 867,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 585
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

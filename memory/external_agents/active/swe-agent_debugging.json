@@ -1,0 +1,7 @@
+{
+  "agent_name": "SWE-Agent",
+  "skill_name": "debugging",
+  "skill_type": "generic",
+  "prompt_template": "Generic reusable skill.",
+  "workflow_pattern": "analyze -> execute"
+}

@@ -1,0 +1,175 @@
+{
+  "total_tasks": 46,
+  "total_actions_detected": 0,
+  "total_actions_applied": 0,
+  "failed_tasks": [
+    {
+      "task": "execution_engine",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "ASK-DADA-UI-QA-001",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-API-003",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-DVR-005B",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R004-002",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R004-002B_STREAMLIT_TASK_QUEUE_ONLY",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R005-001-CONTEXT-BRAIN-BUILDER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R005-001_CAPABILITY_AND_CONTEXT_INDEX",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R006-001-AUTONOMOUS-QUEUE",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R006-002-AUTO-TASK-INGESTION",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R006-003-QUEUE-STATE-TRANSITIONS",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R006-004-GOVERNANCE-LAYER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R006-005-GOVERNANCE-INJECTION",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R006-006-STRATEGIC-VALIDATOR",
+      "error": null
+    },
+    {
+      "task": "TASK-R006-008B-PATH-NORMALIZATION",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-001-IDEA-BLUEPRINT-ENGINE",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-001-PRODUCT-HANDOFF-LAYER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-002-GOAL-STATE-ENGINE",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-002-GOAL-STATE-ENGINETASK-R007-002-GOAL-STATE-ENGINE",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-002A-GOAL-ENGINE-PATCH",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-003-OBSERVER-FLIGHT-RECORDER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-004-AUTONOMOUS-RETRY-LAYER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-005-SELF-IMPROVEMENT-LAYER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-005A-PHASE-AWARENESS-PATCH",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R007-005A-SELF-IMPROVEMENT-VERIFY-OUTPUTS",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-001C-",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-005B-RESTORE-BOUNDARY-DETECTOR-LOGIC",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-006-REPLAN-ENGINE",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-006A-REPLAN-EXECUTION-MUTATION",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-006B-ALIGN-REPLAN-WITH-ROUND",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-007-REPLAN-TRIGGER-PRECISION",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-008-CAPABILITY-MEMORY",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-009-FORCE-REAL-EXECUTION",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-010C-REAL-WRITE-PROBE",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-002-TOOL-CALL-ACTION-APPLIER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-004-FIX-ACTION-RUNNER-SCOPE-AND-VERIFY",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-005-TRUSTED-APPLIER",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-006-SAFE-CORE-MODIFICATION-WITH-ROLLBACK",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-007-AUTONOMOUS-ACTION-LOOP",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-008A-PATCH-AUTO-APPLY-HOOK",
+      "error": "NO_XML_FOUND"
+    },
+    {
+      "task": "TASK-R008-BASE-TEST-FILE-CREATION",
+      "error": "NO_XML_FOUND"
+    }
+  ]
+}

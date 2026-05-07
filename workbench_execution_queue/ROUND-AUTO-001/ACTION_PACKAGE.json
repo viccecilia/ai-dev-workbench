@@ -1,0 +1,13 @@
+{
+  "round_id": "ROUND-AUTO-001",
+  "task_id": "TASK-AUTO-001-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "actions": [
+    {
+      "action_id": "ACTION-AUTO-001-001",
+      "action_type": "write_file",
+      "target_path": "runtime/test_creation/round_auto_001_marker.txt",
+      "content": "GOAL-AUTO-001 completed by Workbench auto round generator."
+    }
+  ]
+}

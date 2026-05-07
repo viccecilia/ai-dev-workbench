@@ -1,0 +1,28 @@
+{
+  "id": "359c7c65-5c5a-4bc7-b271-e6c117088cfd",
+  "object": "chat.completion",
+  "created": 1777681641,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "I am not permitted to apply patches to `scripts/execution_engine_switch.py` in this round (R006 Governance Layer) because the TEMP_RULES forbid touching unrelated files and the patch targets the execution engine, which is also forbidden by ROUND_RULES.\n\nI can only build governance files and inject governance into prompts.\n\n<write_to_file>\n  <path>runtime/patches/TASK-R008-BASE-023-MISSING-PROMPT-GUARD.md</path>\n  <content><![CDATA[\n# PATCH: MISSING PROMPT GUARD\n\n## Target\nscripts/execution_engine_switch.py\n\n## Problem\nCurrent code crashes when NEXT_PROMPT.md is missing:\n\nFileNotFoundError: runtime/next_prompt/<task>/NEXT_PROMPT.md\n\n## Fix\n\n### Step 1: modify read_text call\n\nLocate:\n\nprompt = read_text(pp)\n\nReplace with:\n\nif not pp.exists():\n    result = {\n        \"schema_version\": \"r003_1b\",\n        \"task\": task,\n        \"engine\": engine,\n        \"mode\": mode,\n        \"status\": \"blocked_missing_prompt\",\n        \"created_at\": now(),\n        \"response_path\": \"\",\n        \"raw_response_path\": \"\",\n        \"next_action\": \"provide_prompt_and_retry\",\n        \"action_applied\": False,\n        \"action_apply_failed\": False,\n        \"action_apply_detected_actions\": 0,\n        \"action_apply_applied_actions\": 0,\n        \"action_apply_failed_actions\": 0\n    }\n\n    result_path = Path(f\"runtime/execution_engine/{task}/execution_engine_result.json\")\n    result_path.parent.mkdir(parents=True, exist_ok=True)\n    result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding=\"utf-8\")\n\n    print(f\"[BLOCKED] Missing NEXT_PROMPT.md for task: {task}\")\n    sys.exit(0)\n\nprompt = read_text(pp)\n\n## Expected Behavior\n\nBefore:\n→ crash\n\nAfter:\n→ no crash\n→ execution_engine_result.json written\n→ status = blocked_missing_prompt\n\n]]></content>\n</write_to_file>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1085,
+    "completion_tokens": 482,
+    "total_tokens": 1567,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 701
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

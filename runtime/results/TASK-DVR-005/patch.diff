@@ -1,0 +1,497 @@
+diff --git a/portal_driver/calendar_page.py b/portal_driver/calendar_page.py
+--- a/portal_driver/calendar_page.py
++++ b/portal_driver/calendar_page.py
+@@ -1 +1,493 @@
++# -*- coding: utf-8 -*-
++from __future__ import annotations
++
++from collections import defaultdict
++from datetime import date, datetime, timedelta
++from html import escape
++from typing import Any
++
++import streamlit as st
++
++from portal_driver.components import driver_section_head, status_badge
++from portal_driver.utils import execution_status_text, fmt_text
++from repo.schedule_view_repo import list_driver_schedule_rows
++
++VIEW_OPTIONS = ("24h", "Week", "Month")
++TYPE_META = {
++    "pickup": ("Pickup", "#2563EB", "#DBEAFE"),
++    "dropoff": ("Drop-off", "#16A34A", "#DCFCE7"),
++    "charter": ("Charter", "#7C3AED", "#EDE9FE"),
++    "transfer": ("Transfer", "#F97316", "#FFEDD5"),
++    "abnormal": ("Issue", "#DC2626", "#FEE2E2"),
++    "default": ("Order", "#64748B", "#F1F5F9"),
++}
++
++
++def _get_anchor_date() -> date:
++    val = st.session_state.get("driver_calendar_anchor_date")
++    if isinstance(val, date):
++        return val
++    today = date.today()
++    st.session_state["driver_calendar_anchor_date"] = today
++    return today
++
++
++def _set_anchor_date(value: date) -> None:
++    st.session_state["driver_calendar_anchor_date"] = value
++
++
++def _get_view_mode() -> str:
++    val = str(st.session_state.get("driver_calendar_view", "Week"))
++    if val in VIEW_OPTIONS:
++        return val
++    st.session_state["driver_calendar_view"] = "Week"
++    return "Week"
++
++
++def _set_view_mode(value: str) -> None:
++    st.session_state["driver_calendar_view"] = value if value in VIEW_OPTIONS else "Week"
++
++
++def _parse_date(value: Any, default: date | None = None) -> date:
++    if isinstance(value, date):
++        return value
++    text = str(value or "").strip()
++    if not text:
++        return default or date.today()
++    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d"):
++        try:
++            return datetime.strptime(text[:10], fmt).date()
++        except ValueError:
++            continue
++    try:
++        return date.fromisoformat(text[:10])
++    except ValueError:
++        return default or date.today()
++
++
++def _month_bounds(anchor: date) -> tuple[date, date]:
++    start = anchor.replace(day=1)
++    if start.month == 12:
++        next_month = date(start.year + 1, 1, 1)
++    else:
++        next_month = date(start.year, start.month + 1, 1)
++    return start, next_month - timedelta(days=1)
++
++
++def _window_for_view(anchor: date, view_mode: str) -> tuple[date, date]:
++    if view_mode == "24h":
++        return anchor, anchor
++    if view_mode == "Month":
++        return _month_bounds(anchor)
++    week_start = anchor - timedelta(days=anchor.weekday())
++    return week_start, week_start + timedelta(days=6)
++
++
++def _shift_anchor(anchor: date, view_mode: str, direction: int) -> date:
++    if view_mode == "24h":
++        return anchor + timedelta(days=direction)
++    if view_mode == "Month":
++        month = anchor.month + direction
++        year = anchor.year
++        if month < 1:
++            month = 12
++            year -= 1
++        elif month > 12:
++            month = 1
++            year += 1
++        day = min(anchor.day, 28)
++        return date(year, month, day)
++    return anchor + timedelta(days=7 * direction)
++
++
++def _time_range(row: dict[str, Any]) -> str:
++    start_date = fmt_text(row.get("service_date"))
++    start_time = fmt_text(row.get("start_time"), "")
++    end_date = fmt_text(row.get("end_date"), "")
++    end_time = fmt_text(row.get("end_time"), "")
++    if end_date and end_date != "-" and end_date != start_date:
++        return f"{start_date} {start_time} - {end_date} {end_time}".strip()
++    if end_time:
++        return f"{start_date} {start_time} - {end_time}".strip()
++    return f"{start_date} {start_time}".strip()
++
++
++def _status_tone(status: str) -> str:
++    key = (status or "").strip()
++    if key == "completed":
++        return "ok"
++    if key in {"abnormal", "cancelled", "timeout_returned", "auction_failed"}:
++        return "danger"
++    if key in {"assigned", "in_service", "driver_departed", "arrived", "picked_up"}:
++        return "brand"
++    if key in {"accepted", "pending", "published"}:
++        return "warn"
++    return "default"
++
++
++def _order_token(row: dict[str, Any]) -> str:
++    for key in ["order_code", "display_order_code", "oid"]:
++        value = row.get(key)
++        if value not in (None, ""):
++            return str(value)
++    return "-"
++
++
++def _order_type_key(row: dict[str, Any]) -> str:
++    status = str(row.get("execution_status") or row.get("current_status") or "").lower()
++    raw = " ".join(
++        str(row.get(key) or "")
++        for key in ("order_type", "service_type", "route_text", "execution_status_label")
++    ).lower()
++    if status in {"abnormal", "cancelled", "timeout_returned", "auction_failed"}:
++        return "abnormal"
++    if any(word in raw for word in ("charter", "包车", "hour", "小时")):
++        return "charter"
++    if any(word in raw for word in ("drop", "send", "送", "送机", "dropoff")):
++        return "dropoff"
++    if any(word in raw for word in ("pickup", "接", "接机")):
++        return "pickup"
++    if any(word in raw for word in ("transfer", "route", "线路", "city")):
++        return "transfer"
++    return "default"
++
++
++def _type_meta(row: dict[str, Any]) -> tuple[str, str, str]:
++    return TYPE_META.get(_order_type_key(row), TYPE_META["default"])
++
++
++def _group_rows_by_day(rows: list[dict[str, Any]]) -> dict[date, list[dict[str, Any]]]:
++    grouped: dict[date, list[dict[str, Any]]] = defaultdict(list)
++    for row in rows:
++        grouped[_parse_date(row.get("service_date"))].append(row)
++    for items in grouped.values():
++        items.sort(key=lambda item: (str(item.get("start_time") or ""), str(item.get("oid") or "")))
++    return grouped
++
++
++def _calendar_css() -> None:
++    st.markdown(
++        """
++        <style>
++        .driver-calendar-hero{
++          border-radius:26px;
++          padding:18px;
++          color:white;
++          background:linear-gradient(135deg,#2563EB 0%,#0EA5E9 58%,#14B8A6 100%);
++          box-shadow:0 18px 36px rgba(37,99,235,.22);
++          position:relative;
++          overflow:hidden;
++        }
++        .driver-calendar-hero:after{
++          content:"";
++          position:absolute;
++          width:150px;
++          height:150px;
++          right:-54px;
++          top:-54px;
++          border-radius:999px;
++          background:rgba(255,255,255,.18);
++        }
++        .driver-calendar-hero-title{font-size:15px;font-weight:800;opacity:.82;}
++        .driver-calendar-hero-range{font-size:25px;font-weight:950;letter-spacing:-.04em;margin-top:5px;}
++        .driver-calendar-hero-sub{font-size:12px;font-weight:750;opacity:.82;margin-top:7px;}
++        .driver-calendar-pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
++        .driver-calendar-pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:850;}
++        .driver-calendar-dot{width:8px;height:8px;border-radius:999px;display:inline-block;}
++        .driver-calendar-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
++        .driver-calendar-day{border:1px solid rgba(148,163,184,.22);border-radius:18px;background:rgba(255,255,255,.72);padding:10px 8px;min-height:78px;box-shadow:0 10px 24px rgba(15,23,42,.05);}
++        .driver-calendar-day.today{border-color:rgba(37,99,235,.55);background:#EFF6FF;box-shadow:0 12px 28px rgba(37,99,235,.13);}
++        .driver-calendar-day.muted{opacity:.48;}
++        .driver-calendar-day-name{font-size:11px;font-weight:900;color:#64748B;text-transform:uppercase;}
++        .driver-calendar-day-num{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:950;color:#0F172A;margin-top:2px;}
++        .driver-calendar-today-badge{font-size:10px;color:#2563EB;background:#DBEAFE;border-radius:999px;padding:3px 6px;font-weight:950;}
++        .driver-calendar-mini-bars{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;}
++        .driver-calendar-mini-bar{width:9px;height:9px;border-radius:999px;}
++        .driver-calendar-count{font-size:11px;color:#64748B;font-weight:850;margin-top:7px;}
++        .driver-calendar-card{border-radius:22px;padding:15px 16px;margin-bottom:11px;border:1px solid rgba(148,163,184,.22);background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,250,252,.88));box-shadow:0 12px 28px rgba(15,23,42,.07);}
++        .driver-calendar-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
++        .driver-calendar-time{font-size:12px;color:#64748B;font-weight:850;}
++        .driver-calendar-route{font-size:16px;color:#0F172A;font-weight:950;margin-top:4px;line-height:1.25;}
++        .driver-calendar-meta{font-size:12px;color:#64748B;font-weight:750;margin-top:7px;line-height:1.45;}
++        .driver-calendar-type{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:950;white-space:nowrap;}
++        .driver-calendar-empty{border:1px dashed rgba(148,163,184,.36);border-radius:22px;padding:22px;text-align:center;background:rgba(255,255,255,.58);color:#64748B;font-weight:850;}
++        .driver-calendar-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
++        .driver-calendar-detail-cell{border:1px solid rgba(148,163,184,.22);border-radius:16px;background:#F8FAFC;padding:11px;}
++        .driver-calendar-detail-label{font-size:11px;color:#64748B;font-weight:850;}
++        .driver-calendar-detail-value{font-size:13px;color:#0F172A;font-weight:900;margin-top:4px;word-break:break-word;}
++        @media (max-width:420px){
++          .driver-calendar-strip{gap:6px;}
++          .driver-calendar-day{min-height:70px;padding:8px 6px;border-radius:15px;}
++          .driver-calendar-day-num{font-size:16px;}
++          .driver-calendar-detail-grid{grid-template-columns:1fr;}
++        }
++        </style>
++        """,
++        unsafe_allow_html=True,
++    )
++
++
++def _jump_to_detail(order_token: str) -> None:
++    if order_token and order_token != "-":
++        st.session_state["driver_selected_order_id"] = order_token
++    st.session_state["driver_nav"] = "detail"
++    try:
++        st.query_params["driver_nav"] = "detail"
++    except Exception:
++        pass
++    st.rerun()
++
++
++def _open_task_modal(row: dict[str, Any], idx: int) -> None:
++    st.session_state["driver_calendar_modal_row"] = dict(row)
++    st.session_state["driver_calendar_modal_idx"] = idx
++    st.rerun()
++
++
++def _render_detail_content(row: dict[str, Any]) -> None:
++    label, color, soft = _type_meta(row)
++    status = str(row.get("execution_status") or row.get("current_status") or "").strip()
++    status_label = fmt_text(row.get("execution_status_label") or execution_status_text(status))
++    token = _order_token(row)
++    st.markdown(
++        f"""
++        <div class="driver-calendar-card" style="margin-bottom:12px;">
++          <div class="driver-calendar-card-top">
++            <div>
++              <div class="driver-calendar-time">{escape(_time_range(row))}</div>
++              <div class="driver-calendar-route">{escape(fmt_text(row.get('route_text')))}</div>
++              <div class="driver-calendar-meta">Order {escape(token)}</div>
++            </div>
++            <span class="driver-calendar-type" style="color:{color};background:{soft};"><span class="driver-calendar-dot" style="background:{color};"></span>{escape(label)}</span>
++          </div>
++        </div>
++        """,
++        unsafe_allow_html=True,
++    )
++    status_badge(status_label, tone=_status_tone(status))
++    cells = [
++        ("Vehicle", fmt_text(row.get("vehicle_id"))),
++        ("Service Date", fmt_text(row.get("service_date"))),
++        ("Start", fmt_text(row.get("start_time"), "-")),
++        ("End", fmt_text(row.get("end_time"), "-")),
++        ("Driver", fmt_text(row.get("driver_name") or row.get("driver_username"))),
++        ("Status", status_label),
++    ]
++    html = "".join(
++        f'<div class="driver-calendar-detail-cell"><div class="driver-calendar-detail-label">{escape(k)}</div><div class="driver-calendar-detail-value">{escape(v)}</div></div>'
++        for k, v in cells
++    )
++    st.markdown(f'<div class="driver-calendar-detail-grid">{html}</div>', unsafe_allow_html=True)
++    cols = st.columns(2, gap="small")
++    with cols[0]:
++        if st.button("Open order", key="driver_calendar_modal_open", use_container_width=True):
++            _jump_to_detail(token)
++    with cols[1]:
++        if st.button("Close", key="driver_calendar_modal_close", use_container_width=True):
++            st.session_state.pop("driver_calendar_modal_row", None)
++            st.rerun()
++
++
++def _render_task_modal() -> None:
++    row = st.session_state.get("driver_calendar_modal_row")
++    if not isinstance(row, dict):
++        return
++    if hasattr(st, "dialog"):
++        @st.dialog("Task detail")
++        def _dialog() -> None:
++            _render_detail_content(row)
++        _dialog()
++    else:
++        st.markdown("### Task detail")
++        _render_detail_content(row)
++
++
++def _render_hero(anchor: date, start: date, end: date, rows: list[dict[str, Any]]) -> None:
++    today_count = sum(1 for row in rows if _parse_date(row.get("service_date"), start) == date.today())
++    running = sum(
++        1
++        for row in rows
++        if str(row.get("execution_status") or row.get("current_status") or "")
++        in {"driver_departed", "arrived", "picked_up", "in_service"}
++    )
++    st.markdown(
++        f"""
++        <div class="driver-calendar-hero">
++          <div class="driver-calendar-hero-title">Driver calendar</div>
++          <div class="driver-calendar-hero-range">{escape(start.strftime('%b %d'))} - {escape(end.strftime('%b %d'))}</div>
++          <div class="driver-calendar-hero-sub">Anchor day: {escape(anchor.isoformat())}</div>
++          <div class="driver-calendar-pill-row">
++            <span class="driver-calendar-pill">{len(rows)} orders</span>
++            <span class="driver-calendar-pill">{running} active</span>
++            <span class="driver-calendar-pill">Today {today_count}</span>
++          </div>
++        </div>
++        """,
++        unsafe_allow_html=True,
++    )
++
++
++def _render_controls(anchor: date, view_mode: str) -> None:
++    with st.container(border=True):
++        picked = st.date_input("Anchor date", value=anchor, key="driver_calendar_date_picker")
++        if isinstance(picked, date) and picked != anchor:
++            _set_anchor_date(picked)
++            st.rerun()
++
++        cols = st.columns(3, gap="small")
++        for col, label in zip(cols, VIEW_OPTIONS):
++            with col:
++                if st.button(
++                    label,
++                    key=f"driver_calendar_view_{label}",
++                    use_container_width=True,
++                    type="primary" if view_mode == label else "secondary",
++                ):
++                    _set_view_mode(label)
++                    st.rerun()
++
++        nav_cols = st.columns(3, gap="small")
++        for col, label, action in [
++            (nav_cols[0], "Previous", -1),
++            (nav_cols[1], "Today", 0),
++            (nav_cols[2], "Next", 1),
++        ]:
++            with col:
++                if st.button(label, key=f"driver_calendar_nav_{label}", use_container_width=True):
++                    _set_anchor_date(date.today() if action == 0 else _shift_anchor(anchor, view_mode, action))
++                    st.rerun()
++
++
++def _render_legend() -> None:
++    chips = "".join(
++        f'<span class="driver-calendar-pill" style="background:{soft};color:{color};"><span class="driver-calendar-dot" style="background:{color};"></span>{label}</span>'
++        for key, (label, color, soft) in TYPE_META.items()
++        if key != "default"
++    )
++    st.markdown(f'<div class="driver-calendar-pill-row">{chips}</div>', unsafe_allow_html=True)
++
++
++def _render_task_card(row: dict[str, Any], idx: int, prefix: str) -> None:
++    token = _order_token(row)
++    status = str(row.get("execution_status") or row.get("current_status") or "").strip()
++    status_label = fmt_text(row.get("execution_status_label") or execution_status_text(status))
++    label, color, soft = _type_meta(row)
++    st.markdown(
++        f"""
++        <div class="driver-calendar-card">
++          <div class="driver-calendar-card-top">
++            <div>
++              <div class="driver-calendar-time">{escape(_time_range(row))}</div>
++              <div class="driver-calendar-route">{escape(fmt_text(row.get('route_text')))}</div>
++              <div class="driver-calendar-meta">Vehicle {escape(fmt_text(row.get('vehicle_id')))} · Order {escape(token)}</div>
++            </div>
++            <span class="driver-calendar-type" style="color:{color};background:{soft};"><span class="driver-calendar-dot" style="background:{color};"></span>{escape(label)}</span>
++          </div>
++        </div>
++        """,
++        unsafe_allow_html=True,
++    )
++    cols = st.columns([1.25, 1, 1], gap="small")
++    with cols[0]:
++        status_badge(status_label, tone=_status_tone(status))
++    with cols[1]:
++        if st.button("Details", key=f"{prefix}_detail_{idx}", use_container_width=True):
++            _open_task_modal(row, idx)
++    with cols[2]:
++        if st.button("Open", key=f"{prefix}_open_{idx}", use_container_width=True):
++            _jump_to_detail(token)
++
++
++def _render_agenda(rows: list[dict[str, Any]], grouped: dict[date, list[dict[str, Any]]], start: date, end: date, view_mode: str) -> None:
++    if not rows:
++        st.markdown('<div class="driver-calendar-empty">No orders in this calendar window.</div>', unsafe_allow_html=True)
++        return
++    if view_mode == "24h":
++        for idx, row in enumerate(grouped.get(start, [])):
++            _render_task_card(row, idx, "driver_calendar_24h")
++        return
++    day = start
++    idx = 0
++    while day <= end:
++        day_rows = grouped.get(day, [])
++        if day_rows:
++            badge = " · Today" if day == date.today() else ""
++            st.markdown(f"### {escape(day.strftime('%a %b %d'))}{badge}")
++            for row in day_rows:
++                _render_task_card(row, idx, "driver_calendar_week")
++                idx += 1
++        day += timedelta(days=1)
++
++
++def _render_month_grid(anchor: date, grouped: dict[date, list[dict[str, Any]]]) -> None:
++    month_start, month_end = _month_bounds(anchor)
++    grid_start = month_start - timedelta(days=month_start.weekday())
++    grid_end = month_end + timedelta(days=(6 - month_end.weekday()))
++    cells: list[str] = []
++    day = grid_start
++    while day <= grid_end:
++        rows = grouped.get(day, [])
++        muted = " muted" if day.month != anchor.month else ""
++        today_cls = " today" if day == date.today() else ""
++        badge = '<span class="driver-calendar-today-badge">Today</span>' if day == date.today() else ""
++        bars = "".join(
++            f'<span class="driver-calendar-mini-bar" style="background:{_type_meta(row)[1]};"></span>'
++            for row in rows[:5]
++        )
++        count = f'<div class="driver-calendar-count">{len(rows)} task{"s" if len(rows) != 1 else ""}</div>' if rows else '<div class="driver-calendar-count">Free</div>'
++        cells.append(
++            f"""
++            <div class="driver-calendar-day{muted}{today_cls}">
++              <div class="driver-calendar-day-name">{escape(day.strftime('%a'))}</div>
++              <div class="driver-calendar-day-num"><span>{day.day}</span>{badge}</div>
++              <div class="driver-calendar-mini-bars">{bars}</div>
++              {count}
++            </div>
++            """
++        )
++        day += timedelta(days=1)
++    st.markdown(f'<div class="driver-calendar-strip">{"".join(cells)}</div>', unsafe_allow_html=True)
++
++    selected_day_rows = grouped.get(anchor, [])
++    st.markdown(f"### {escape(anchor.strftime('%b %d'))} tasks")
++    if selected_day_rows:
++        for idx, row in enumerate(selected_day_rows):
++            _render_task_card(row, idx, "driver_calendar_month")
++    else:
++        st.markdown('<div class="driver-calendar-empty">No tasks on the selected anchor day.</div>', unsafe_allow_html=True)
++
++
++def render_driver_calendar_page(conn, driver_ref: str) -> None:
++    _calendar_css()
++    driver_section_head(
++        "Calendar",
++        "Review assigned work by 24h, week, or month. This page only changes driver-facing UI presentation.",
++    )
++
++    anchor = _get_anchor_date()
++    view_mode = _get_view_mode()
++    start, end = _window_for_view(anchor, view_mode)
++
++    rows = list_driver_schedule_rows(
++        conn,
++        driver_username=driver_ref,
++        start_date=start,
++        end_date=end,
++        limit=500,
++    )
++    active_rows = sorted(
++        rows,
++        key=lambda item: (str(item.get("service_date") or ""), str(item.get("start_time") or ""), str(item.get("oid") or "")),
++    )
++    grouped = _group_rows_by_day(active_rows)
++
++    _render_hero(anchor, start, end, active_rows)
++    _render_controls(anchor, view_mode)
++    _render_legend()
++
++    if view_mode == "Month":
++        _render_month_grid(anchor, grouped)
++    else:
++        _render_agenda(active_rows, grouped, start, end, view_mode)
++
++    _render_task_modal()

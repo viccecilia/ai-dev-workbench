@@ -1,0 +1,104 @@
+{
+  "schema_version": "api_context_pack.v1",
+  "required_sections": [
+    "blueprint_context",
+    "roadmap_context",
+    "round_context",
+    "task_context",
+    "result_context",
+    "error_context",
+    "judgment_request"
+  ],
+  "blueprint_context": {
+    "description": "Project blueprint and long-term direction used as the source of truth.",
+    "fields": {
+      "project_id": "string",
+      "blueprint_status_path": "string",
+      "current_phase": "string",
+      "current_layer": "string",
+      "completed_capabilities": "array[string]",
+      "next_recommendation": "string"
+    }
+  },
+  "roadmap_context": {
+    "description": "Current roadmap, strategy, and project progress signals.",
+    "fields": {
+      "roadmap_path": "string",
+      "current_strategy": "string",
+      "strategy_reason": "string",
+      "progress_path": "string",
+      "total_rounds": "integer",
+      "accepted_rounds": "integer",
+      "failed_rounds": "integer",
+      "blocked_rounds": "integer"
+    }
+  },
+  "round_context": {
+    "description": "Current round package and execution boundary.",
+    "fields": {
+      "round_id": "string",
+      "round_name": "string",
+      "round_goal": "string",
+      "round_package_path": "string",
+      "execution_mode": "string",
+      "allowed_scope": "array[string]",
+      "forbidden_scope": "array[string]",
+      "acceptance_criteria": "array[string]"
+    }
+  },
+  "task_context": {
+    "description": "Current task details inside the active round.",
+    "fields": {
+      "task_id": "string",
+      "task_name": "string",
+      "task_goal": "string",
+      "task_status": "string",
+      "expected_outputs": "array[string]",
+      "constraints": "array[string]"
+    }
+  },
+  "result_context": {
+    "description": "Execution artifacts, verification evidence, and gate status.",
+    "fields": {
+      "result_path": "string",
+      "round_summary_path": "string",
+      "patch_summary_path": "string",
+      "test_output_path": "string",
+      "conclusion_path": "string",
+      "verification_result_path": "string",
+      "gate_decision_path": "string",
+      "gate_status": "string",
+      "next_allowed_action": "string"
+    }
+  },
+  "error_context": {
+    "description": "Errors, blocked reasons, drift, missing evidence, and retry history.",
+    "fields": {
+      "has_error": "boolean",
+      "error_type": "string",
+      "error_message": "string",
+      "failure_type": "string",
+      "verification_reasons": "array[string]",
+      "scope_drift": "boolean",
+      "retry_count": "integer",
+      "last_failed_round_id": "string"
+    }
+  },
+  "judgment_request": {
+    "description": "Decision request sent to ChatGPT or DeepSeek.",
+    "allowed_actions": [
+      "continue",
+      "retry",
+      "supplement_task",
+      "supplement_round",
+      "stop"
+    ],
+    "fields": {
+      "question": "string",
+      "requested_action_options": "array[string]",
+      "decision_required": "boolean",
+      "default_safe_action": "string",
+      "human_required_if_uncertain": "boolean"
+    }
+  }
+}

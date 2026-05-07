@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-04-27T01:27:35.521736",
+  "task": {
+    "task_id": "TASK-R001-017-DEMO",
+    "title": "Fix Python service import error",
+    "description": "修复 Python service 运行报错，涉及 ModuleNotFoundError、import、scripts service、命令行运行方式。",
+    "tags": [
+      "python",
+      "import",
+      "debugging",
+      "execution",
+      "verification",
+      "service"
+    ]
+  },
+  "selected_count": 5,
+  "selected_skills": [
+    {
+      "id": 19,
+      "agent_name": "SWE-Agent",
+      "skill_name": "debugging",
+      "skill_type": "generic",
+      "skill_tree_path": "debugging/traceback_repair",
+      "skill_level": "leaf",
+      "parent_skill": "debugging",
+      "inject_scope": "codex_context",
+      "task_tags": "debugging,traceback,error,repair",
+      "priority": 85,
+      "risk_level": "low",
+      "reusable_score": 8,
+      "md_path": "memory\\skills\\debugging\\traceback_repair\\swe_agent_debugging.md",
+      "match_score": 86
+    },
+    {
+      "id": 5,
+      "agent_name": "Aider",
+      "skill_name": "patching",
+      "skill_type": "generic",
+      "skill_tree_path": "execution/minimal_patch",
+      "skill_level": "leaf",
+      "parent_skill": "execution",
+      "inject_scope": "codex_context",
+      "task_tags": "patching,diff,minimal-change,git",
+      "priority": 80,
+      "risk_level": "low",
+      "reusable_score": 8,
+      "md_path": "memory\\skills\\execution\\minimal_patch\\aider_patching.md",
+      "match_score": 56
+    },
+    {
+      "id": 4,
+      "agent_name": "Aider",
+      "skill_name": "execution",
+      "skill_type": "execution",
+      "skill_tree_path": "execution/safe_patch",
+      "skill_level": "leaf",
+      "parent_skill": "execution",
+      "inject_scope": "codex_context",
+      "task_tags": "execution,patch,file-edit,codex",
+      "priority": 75,
+      "risk_level": "low",
+      "reusable_score": 8,
+      "md_path": "memory\\skills\\execution\\safe_patch\\aider_execution.md",
+      "match_score": 55
+    },
+    {
+      "id": 3,
+      "agent_name": "OpenHands",
+      "skill_name": "verification",
+      "skill_type": "verification",
+      "skill_tree_path": "verification/test_feedback_loop",
+      "skill_level": "leaf",
+      "parent_skill": "verification",
+      "inject_scope": "codex_context",
+      "task_tags": "verification,test,check,quality",
+      "priority": 85,
+      "risk_level": "low",
+      "reusable_score": 8,
+      "md_path": "memory\\skills\\verification\\test_feedback_loop\\openhands_verification.md",
+      "match_score": 46
+    },
+    {
+      "id": 10,
+      "agent_name": "Continue",
+      "skill_name": "context",
+      "skill_type": "generic",
+      "skill_tree_path": "context/context_pack",
+      "skill_level": "leaf",
+      "parent_skill": "context",
+      "inject_scope": "codex_context",
+      "task_tags": "context,repo-scan,retrieval,codex-context",
+      "priority": 85,
+      "risk_level": "low",
+      "reusable_score": 8,
+      "md_path": "memory\\skills\\context\\context_pack\\continue_context.md",
+      "match_score": 16
+    }
+  ]
+}

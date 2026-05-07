@@ -1,0 +1,28 @@
+{
+  "id": "d165b8ac-e419-4657-848b-d5b2afa471b5",
+  "object": "chat.completion",
+  "created": 1777714736,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<write_to_file>\n  <path>scripts/test123456.py</path>\n  <content><![CDATA[\nprint(\"test123456 from workbench pipeline\")\n]]></content>\n</write_to_file>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 617,
+    "completion_tokens": 44,
+    "total_tokens": 661,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 105
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

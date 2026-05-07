@@ -1,0 +1,28 @@
+{
+  "id": "721c8c87-28b5-4cef-ac0e-068e4ea24706",
+  "object": "chat.completion",
+  "created": 1777347364,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "I understand you're referring to an API success response with code 3. In HTTP terms, a 3xx response is typically a redirect, but \"API_OK_3\" isn't a standard HTTP status code.\n\nCould you please clarify what you need me to do? For example:\n\n- Implement a handler for a custom API_OK_3 response (code 3 meaning success in your system)?\n- Create a mock API that returns status code 3?\n- Explain HTTP status codes in the 3xx range?\n- Something else?\n\nPlease provide more context about your specific requirements."
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 117,
+    "total_tokens": 161,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 44
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

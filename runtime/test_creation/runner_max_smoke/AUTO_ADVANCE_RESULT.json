@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "rounds_run": 0,
+  "max_rounds": 2,
+  "stop_reason": "no_ready_round",
+  "history": [
+    {
+      "phase": "start",
+      "status": "idle",
+      "reason": "no_ready_round",
+      "round_id": "",
+      "queue_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\test_creation\\missing_queue.json"
+    }
+  ]
+}

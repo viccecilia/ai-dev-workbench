@@ -1,0 +1,35 @@
+{
+  "round_id": "ROUND-CODEX-20260506220129",
+  "declared_completion": true,
+  "execution_mode": "codex",
+  "task_id": "TASK-CODEX-20260506220129",
+  "files_changed": [
+    "runtime/test_creation/ui_task_20260506220129.txt"
+  ],
+  "commands_run": [
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506220129\\CODEX_TASK_BRIEF.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506220129\\CODEX_ALLOWED_SCOPE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506220129\\CODEX_FORBIDDEN_SCOPE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506220129\\CODEX_ACCEPTANCE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506220129\\CODEX_OUTPUT_CONTRACT.md",
+    "Get-Content -LiteralPath scripts\\execution_score.py",
+    "Get-Content -LiteralPath tests\\test_execution_score.py",
+    "python -B -m unittest tests.test_execution_score -v",
+    "python -B -m scripts.codex_result_intake --round-id ROUND-CODEX-20260506220129",
+    "python -B -m scripts.codex_verification_generator --round-id ROUND-CODEX-20260506220129 --marker-path runtime\\test_creation\\ui_task_20260506220129.txt --expected-marker-content GOAL-UI-20260506220129 --observer-path runtime\\codex_tasks\\ROUND-CODEX-20260506220129\\codex_output\\OBSERVER_FILE_CHANGES.json",
+    "python -B -m scripts.round_queue_guard --round-id ROUND-CODEX-20260506220129",
+    "python -B -c \"import json; from pathlib import Path; from scripts.round_queue_runner import apply_gate_decision_to_queue; decision=json.loads(Path('runtime/results/ROUND-CODEX-20260506220129/GATE_DECISION.json').read_text(encoding='utf-8')); print(apply_gate_decision_to_queue('ROUND-CODEX-20260506220129', decision))\""
+  ],
+  "tests_run": [
+    "python -B -m unittest tests.test_execution_score -v",
+    {
+      "command": "python -B -m unittest tests.test_execution_score -v",
+      "status": "passed",
+      "tests": 6
+    }
+  ],
+  "known_risks": [
+    "The task package contains an internal scope conflict: ROUND_GOAL.md text requests scripts/tests changes, but CODEX_ALLOWED_SCOPE.md allows only runtime/test_creation/ and CODEX_FORBIDDEN_SCOPE.md forbids scripts/. Existing scripts/tests already matched the requested behavior, so no forbidden files were modified.",
+    "git was unavailable on PATH, so git status could not be collected."
+  ]
+}

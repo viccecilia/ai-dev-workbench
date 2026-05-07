@@ -1,0 +1,28 @@
+{
+  "id": "efd3ae21-ccec-46e7-94b1-3b8f04adc2ee",
+  "object": "chat.completion",
+  "created": 1777714738,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<write_to_file>\n  <path>scripts/testtest123.py</path>\n  <content><![CDATA[\nprint(\"testtest123 from auto apply pipeline\")\n]]></content>\n</write_to_file>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 615,
+    "completion_tokens": 44,
+    "total_tokens": 659,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 103
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

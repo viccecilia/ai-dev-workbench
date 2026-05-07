@@ -1,0 +1,7 @@
+{
+  "agent_name": "AutoGPT",
+  "skill_name": "memory",
+  "skill_type": "generic",
+  "prompt_template": "Generic reusable skill.",
+  "workflow_pattern": "analyze -> execute"
+}

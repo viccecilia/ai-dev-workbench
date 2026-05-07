@@ -1,0 +1,10 @@
+{
+  "round_id": "ROUND-CODEX-20260507093132",
+  "task_id": "TASK-CODEX-20260507093132",
+  "execution_mode": "codex",
+  "prompt_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\iteration_loop\\CODEX_TASK_BRIEF.md",
+  "engine_module": "scripts.codex_cli_adapter",
+  "dry_run": false,
+  "status": "prepared",
+  "codex_task_package_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260507093132"
+}

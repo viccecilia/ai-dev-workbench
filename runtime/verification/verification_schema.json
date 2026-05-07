@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "description": "Verification strategies derived from local_action ACTION_PACKAGE.json action_type values.",
+  "required": true,
+  "strategies": {
+    "write_file": {
+      "strategy": "target_text_equals_content",
+      "required_action_fields": [
+        "target_path",
+        "content"
+      ],
+      "checks": [
+        "target_file_exists",
+        "target_content_equals_action_content"
+      ]
+    },
+    "append_file": {
+      "strategy": "target_text_contains_content",
+      "required_action_fields": [
+        "target_path",
+        "content"
+      ],
+      "checks": [
+        "target_file_exists",
+        "target_content_contains_appended_content"
+      ]
+    },
+    "copy_file": {
+      "strategy": "target_content_equals_source_content",
+      "required_action_fields": [
+        "source_path",
+        "target_path"
+      ],
+      "checks": [
+        "source_file_exists",
+        "target_file_exists",
+        "target_content_equals_source_content"
+      ]
+    },
+    "update_json_value": {
+      "strategy": "json_path_value_equals_action_value",
+      "required_action_fields": [
+        "target_path",
+        "json_path",
+        "value"
+      ],
+      "checks": [
+        "target_file_exists",
+        "target_json_is_valid",
+        "json_path_value_equals_action_value"
+      ]
+    }
+  },
+  "unsupported_action_behavior": {
+    "status": "failed",
+    "reason": "unsupported action_type has no verification strategy"
+  }
+}

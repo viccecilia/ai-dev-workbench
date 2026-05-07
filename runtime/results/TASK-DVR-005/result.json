@@ -1,0 +1,22 @@
+{
+    "task":  "TASK-DVR-005",
+    "title":  "Driver Calendar UI",
+    "status":  "completed",
+    "round":  "REAL_VALIDATION_ROUND_001",
+    "changed_files":  [
+                          "portal_driver/calendar_page.py"
+                      ],
+    "untouched_areas":  [
+                            "backend logic",
+                            "dispatch logic",
+                            "database logic"
+                        ],
+    "features":  [
+                     "24h / Week / Month calendar toggle",
+                     "Order color type legend and per-task chips",
+                     "Today badge in hero summary and month grid",
+                     "Task detail dialog with order metadata and open-order action",
+                     "Mobile shell compatible card/grid styling"
+                 ],
+    "generated_at":  "2026-04-27T18:51:56.2168275+09:00"
+}

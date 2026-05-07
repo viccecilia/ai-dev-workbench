@@ -1,0 +1,30 @@
+{
+  "schema_version": "r002_6",
+  "round": "R002",
+  "task": "TASK-R002-003-DEMO",
+  "created_at": "2026-04-27T12:41:08",
+  "status": "waiting_for_codex_execution",
+  "retry_reasons": [
+    "codex_execution_missing"
+  ],
+  "strategy": {
+    "strategy": "execute_codex_first",
+    "severity": "normal",
+    "description": "A standard artifact contract exists, but the real Codex execution result is still pending.",
+    "next_action": "run_codex_or_executor",
+    "should_redispatch": false,
+    "should_regenerate_context": false
+  },
+  "retry_prompt": "Retry task `TASK-R002-003-DEMO` using strategy `execute_codex_first`.\n\nReasons:\n- codex_execution_missing\n\nInstructions:\n- Do not repeat completed work.\n- Use existing CODEX_CONTEXT.md and CODEX_MULTI_AGENT_CONTEXT.md when available.\n- If context is insufficient, regenerate context before execution.\n- Write final execution artifacts to runtime/results/TASK-R002-003-DEMO/.\n- Ensure result.json, patch.diff, logs.txt, and verification.json exist.\n",
+  "inputs": {
+    "codex_result_review": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_result_review\\TASK-R002-003-DEMO\\codex_result_review.json",
+    "artifact_verification": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-R002-003-DEMO\\verification.json",
+    "artifact_result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-R002-003-DEMO\\result.json",
+    "dispatch_report": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\round_agent_dispatch\\TASK-R002-003-DEMO\\round_agent_dispatch_report.json"
+  },
+  "force": false,
+  "next_commands": [
+    "# Run Codex or your executor for TASK-R002-003-DEMO, then update runtime/results/TASK-R002-003-DEMO/result.json",
+    "python -m scripts.codex_result_review_bridge --task TASK-R002-003-DEMO --result-path runtime/results/TASK-R002-003-DEMO/result.json"
+  ]
+}

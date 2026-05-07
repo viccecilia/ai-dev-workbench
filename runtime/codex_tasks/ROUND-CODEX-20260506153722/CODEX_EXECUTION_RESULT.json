@@ -1,0 +1,8 @@
+{
+  "status": "blocked",
+  "reason": "Codex CLI execution failed: [WinError 5] 拒绝访问。",
+  "returncode": null,
+  "stdout": "",
+  "stderr": "[WinError 5] 拒绝访问。",
+  "executed_at": "2026-05-06T15:37:25"
+}

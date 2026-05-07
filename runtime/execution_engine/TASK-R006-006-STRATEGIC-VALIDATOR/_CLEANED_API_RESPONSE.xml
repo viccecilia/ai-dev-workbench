@@ -1,0 +1,85 @@
+<write_to_file>
+<path>scan_codex_results.py</path>
+<content>#!/usr/bin/env python3
+"""
+scan_codex_results.py
+
+Strategic neutrality:
+- Aggregates executor artifacts
+- Does NOT decide next phase
+- Only reflects executor recommendation
+"""
+
+import json, os, logging
+
+logger = logging.getLogger(__name__)
+
+def scan_latest_result(executor_output_path: str = "artifacts/task_results/TASK-R006-008/result_latest.json") -> dict:
+    """
+    Load executor output and neutralize strategic recommendation.
+    """
+    if not os.path.exists(executor_output_path):
+        logger.warning("No executor output found at %s", executor_output_path)
+        return _neutral_response("No executor output available")
+
+    with open(executor_output_path, "r") as f:
+        raw = json.load(f)
+
+    # Extract executor's recommendation if provided, else neutral default
+    executor_rec = raw.get("executor_recommendation") or raw.get("executor_recommendation")
+    if not executor_rec:
+        executor_rec = "Awaiting ChatGPT strategic decision"
+
+    return {
+        "status": raw.get("status", "unknown"),
+        "phase": raw.get("phase", "unknown"),
+        "executor_recommendation": executor_rec,
+        "artifacts": raw.get("artifacts", []),
+        "issues": raw.get("issues", []),
+        "summary": raw.get("summary", "No summary provided"),
+    }
+
+
+def _neutral_response(msg: str) -> dict:
+    return {
+        "status": "neutral",
+        "phase": "unknown",
+        "executor_recommendation": "Awaiting ChatGPT strategic decision",
+        "artifacts": [],
+        "issues": [],
+        "summary": msg,
+    }
+
+
+def update_markdown_feedback(md_path: str, scan_result: dict) -> None:
+    """
+    Update markdown feedback file with neutralized fields.
+    """
+    if not os.path.exists(md_path):
+        logger.warning("Markdown feedback not found at %s", md_path)
+        return
+
+    with open(md_path, "r") as f:
+        content = f.read()
+
+    # Replace any next_recommendation reference
+    content = content.replace("next_recommendation", "executor_recommendation")
+
+    # Replace any hardcoded phase advance
+    if "Proceed to R007" in content:
+        content = content.replace(
+            "Proceed to R007 Product Factory",
+            "Awaiting ChatGPT strategic decision"
+        )
+
+    with open(md_path, "w") as f:
+        f.write(content)
+
+    logger.info("Markdown feedback updated at %s", md_path)
+
+
+if __name__ == "__main__":
+    result = scan_latest_result()
+    print(json.dumps(result, indent=2))
+</content>
+</write_to_file>

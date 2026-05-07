@@ -1,0 +1,143 @@
+{
+  "round_id": "ROUND-CODEX-20260506181839",
+  "verification_status": "failed",
+  "status": "failed",
+  "passed": false,
+  "summary_quality_passed": true,
+  "checks": {
+    "marker_exists": true,
+    "marker_content_correct": true,
+    "artifacts_complete": true,
+    "result_exists": true,
+    "result_round_id_matches": true,
+    "result_declared_completion": true,
+    "result_files_changed_ok": false,
+    "intake_success": true,
+    "acceptance_exists": true,
+    "forbidden_scope_clean": true,
+    "scope_clean": false,
+    "summary_exists": true,
+    "task_results_exist": true,
+    "task_results_have_required_sections": true,
+    "summary_has_required_sections": true,
+    "summary_has_real_content": true,
+    "summary_mentions_modified_files": true,
+    "summary_mentions_verification_command": true,
+    "summary_mentions_test_result": true,
+    "summary_mentions_risks_or_unfinished": true,
+    "summary_mentions_next_action": true,
+    "summary_consistent_with_result": true,
+    "summary_consistent_with_patch": true,
+    "summary_quality_passed": true
+  },
+  "artifact_checks": {
+    "RESULT.json": true,
+    "PATCH_SUMMARY.md": true,
+    "TEST_OUTPUT.md": true,
+    "CONCLUSION.md": true
+  },
+  "task_result_checks": {
+    "passed": true,
+    "required_sections": [
+      "What Changed",
+      "Modified Files",
+      "Verification Command",
+      "Verification Result",
+      "Risks / Unfinished",
+      "Next Recommendation"
+    ],
+    "details": {
+      "ROUND-CODEX-20260506181839_RESULT.md": {
+        "passed": true,
+        "missing_sections": [],
+        "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\TASK_RESULTS\\ROUND-CODEX-20260506181839_RESULT.md"
+      },
+      "TASK-CODEX-20260506181839_RESULT.md": {
+        "passed": true,
+        "missing_sections": [],
+        "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\TASK_RESULTS\\TASK-CODEX-20260506181839_RESULT.md"
+      }
+    }
+  },
+  "summary_quality_checks": {
+    "has_real_file_changes": true,
+    "mentions_modified_files": true,
+    "mentions_verification_command": true,
+    "mentions_test_result": true,
+    "mentions_risks_or_unfinished": true,
+    "mentions_next_action": true
+  },
+  "summary_consistency_check": {
+    "round_id": "ROUND-CODEX-20260506181839",
+    "status": "passed",
+    "passed": true,
+    "checks": {
+      "result_exists": true,
+      "patch_summary_exists": true,
+      "round_summary_exists": true,
+      "result_files_mentioned": true,
+      "patch_changes_mentioned_in_round_summary": true,
+      "status_consistent": true
+    },
+    "missing_result_files": [],
+    "missing_patch_paths": [],
+    "paths": {
+      "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\RESULT.json",
+      "patch_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\PATCH_SUMMARY.md",
+      "round_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\ROUND_SUMMARY.md",
+      "output": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\SUMMARY_CONSISTENCY_CHECK.json"
+    }
+  },
+  "scope_check": {
+    "round_id": "ROUND-CODEX-20260506181839",
+    "status": "failed",
+    "passed": false,
+    "checks": {
+      "observer_exists": true,
+      "observer_round_matches": false,
+      "allowed_scope_exists": true,
+      "forbidden_scope_exists": true,
+      "changed_files_found": false,
+      "all_changes_within_allowed_scope": true,
+      "forbidden_scope_clean": true
+    },
+    "changed_files": [],
+    "allowed_scope": [
+      "runtime/test_creation/",
+      "runtime/test_creation/ui_codex_smoke_marker.txt"
+    ],
+    "forbidden_scope": [
+      "scripts/",
+      "ui/",
+      "runtime/kernel/",
+      "*.db"
+    ],
+    "out_of_scope_changes": [],
+    "forbidden_changes": [],
+    "paths": {
+      "observer": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\observer\\LATEST_FILE_CHANGES.json",
+      "allowed_scope": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_ALLOWED_SCOPE.md",
+      "forbidden_scope": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_FORBIDDEN_SCOPE.md",
+      "output": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\verification\\SCOPE_CHECK.json"
+    },
+    "scanned_at": "2026-05-06T18:23:49",
+    "reasons": [
+      "LATEST_FILE_CHANGES.json belongs to a different round: ROUND-AUTO-20260506122741.",
+      "No changed files were found in observer output."
+    ]
+  },
+  "paths": {
+    "marker": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\test_creation\\codex_test_marker.txt",
+    "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\RESULT.json",
+    "codex_output": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output",
+    "acceptance": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_ACCEPTANCE.md",
+    "forbidden_scope": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_FORBIDDEN_SCOPE.md",
+    "scope_check": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\verification\\SCOPE_CHECK.json",
+    "round_summary": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\ROUND_SUMMARY.md",
+    "task_results": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506181839\\TASK_RESULTS"
+  },
+  "reasons": [
+    "Intaked RESULT.json files_changed does not include marker file.",
+    "Scope check failed: LATEST_FILE_CHANGES.json belongs to a different round: ROUND-AUTO-20260506122741. No changed files were found in observer output."
+  ]
+}

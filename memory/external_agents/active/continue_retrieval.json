@@ -1,0 +1,7 @@
+{
+  "agent_name": "Continue",
+  "skill_name": "retrieval",
+  "skill_type": "generic",
+  "prompt_template": "Generic reusable skill.",
+  "workflow_pattern": "analyze -> execute"
+}

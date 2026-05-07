@@ -1,0 +1,17 @@
+{
+  "schema_version": "r003_1b",
+  "task": "TASK-AUTO-APPLY-SMOKE",
+  "engine": "deepseek_api",
+  "mode": "api",
+  "status": "api_response_ready",
+  "created_at": "2026-04-30T20:12:50",
+  "response_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-AUTO-APPLY-SMOKE\\API_RESPONSE.md",
+  "raw_response_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-AUTO-APPLY-SMOKE\\raw_api_response.json",
+  "next_action": "review_action_apply_result_and_continue",
+  "action_applier_called": true,
+  "action_apply_detected_actions": 1,
+  "action_apply_applied_actions": 1,
+  "action_apply_failed_actions": 0,
+  "action_applied": true,
+  "action_apply_failed": false
+}

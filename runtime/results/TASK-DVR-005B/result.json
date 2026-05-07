@@ -1,0 +1,26 @@
+{
+    "task":  "TASK-DVR-005B",
+    "title":  "Driver Bottom Navigation + Calendar Validation",
+    "status":  "completed",
+    "changed_files":  [
+                          "portal_driver/sidebar.py",
+                          "portal_driver/styles.py"
+                      ],
+    "untouched_areas":  [
+                            "database",
+                            "backend logic",
+                            "API routes",
+                            "login/auth",
+                            "dispatch logic",
+                            "upload backend",
+                            "location backend"
+                        ],
+    "summary":  [
+                    "Bottom navigation labels are now 首页 / 日历 / 任务 / 地图 / 我的.",
+                    "日历 nav item links to ?driver_nav=calendar and marks active calendar state with aria-current.",
+                    "Bottom nav wrapper is forced to remain a non-scrolling bottom flex item in the mobile shell.",
+                    "Bottom nav styling was strengthened with higher contrast background, shadow, and larger label weight.",
+                    "Calendar route still maps to render_driver_calendar_page and exposes 24h / Week / Month."
+                ],
+    "generated_at":  "2026-04-27T19:45:01.7659658+09:00"
+}

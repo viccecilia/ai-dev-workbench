@@ -1,0 +1,20 @@
+{
+  "agent_name": "OpenHands",
+  "repo_url": "https://github.com/All-Hands-AI/OpenHands",
+  "homepage_url": "https://www.all-hands.dev/",
+  "category": "software_engineering_agent",
+  "description": "Open source autonomous software engineering agent.",
+  "core_strengths": [
+    "sandbox execution",
+    "tool orchestration",
+    "multi-step planning"
+  ],
+  "importable_skills": [
+    "planning",
+    "execution",
+    "verification"
+  ],
+  "risk_level": "medium",
+  "review_status": "pending",
+  "created_at": "2026-04-27T00:12:48.561361"
+}

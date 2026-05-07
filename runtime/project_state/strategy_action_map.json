@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "description": "Maps project execution strategy to allowed local action generation behavior.",
+  "strategies": {
+    "expansion": {
+      "next_round_type": "EXPANSION_ROUND",
+      "purpose": "Create a new safe artifact or new isolated path.",
+      "allowed_actions": [
+        "write_file"
+      ],
+      "forbidden_actions": [
+        "append_file",
+        "copy_file",
+        "update_json_value",
+        "verify_only",
+        "shell_command",
+        "arbitrary_python",
+        "delete_file",
+        "network_request",
+        "database_write"
+      ],
+      "path_policy": "new_path_only",
+      "must_target_scope": "runtime/test_creation/"
+    },
+    "expansion_safe": {
+      "next_round_type": "EXPANSION_SAFE_ROUND",
+      "purpose": "Redirect execution away from repeated polish by creating a new safe isolated artifact.",
+      "allowed_actions": [
+        "write_file"
+      ],
+      "forbidden_actions": [
+        "append_file",
+        "copy_file",
+        "update_json_value",
+        "verify_only",
+        "shell_command",
+        "arbitrary_python",
+        "delete_file",
+        "network_request",
+        "database_write"
+      ],
+      "path_policy": "new_path_only",
+      "must_target_scope": "runtime/test_creation/"
+    },
+    "refinement": {
+      "next_round_type": "FIX_ROUND",
+      "purpose": "Modify existing safe resources to repair or improve behavior.",
+      "allowed_actions": [
+        "append_file",
+        "update_json_value"
+      ],
+      "forbidden_actions": [
+        "write_file_new_path",
+        "copy_file",
+        "verify_only",
+        "shell_command",
+        "arbitrary_python",
+        "delete_file",
+        "network_request",
+        "database_write"
+      ],
+      "path_policy": "existing_path_only",
+      "must_target_scope": "runtime/test_creation/"
+    },
+    "polish": {
+      "next_round_type": "POLISH_ROUND",
+      "purpose": "Apply lightweight consistency or verification-oriented changes without expanding structure.",
+      "allowed_actions": [
+        "append_file",
+        "verify_only"
+      ],
+      "non_executable_actions": [
+        "verify_only"
+      ],
+      "forbidden_actions": [
+        "write_file",
+        "write_file_new_path",
+        "copy_file",
+        "update_json_value",
+        "shell_command",
+        "arbitrary_python",
+        "delete_file",
+        "network_request",
+        "database_write"
+      ],
+      "path_policy": "existing_path_only",
+      "must_target_scope": "runtime/test_creation/"
+    }
+  }
+}

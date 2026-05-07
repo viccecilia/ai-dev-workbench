@@ -1,0 +1,16 @@
+{
+  "scanned_files": [
+    "reports\\executor_run_20260417_154747.md",
+    "runtime\\latest_executor_result.json",
+    "reports\\executor_run_20260417_154747.json",
+    "reports\\executor_run_20260417_153830.md",
+    "reports\\executor_run_20260417_153830.json",
+    "reports\\executor_run_20260417_152501.json",
+    "reports\\executor_run_20260417_152501.md",
+    "reports\\executor_run_20260417_151142.md"
+  ],
+  "detected": [],
+  "inserted_incidents": 0,
+  "inserted_improvements": 0,
+  "latest_summary": "最近未观察到新的典型问题。"
+}

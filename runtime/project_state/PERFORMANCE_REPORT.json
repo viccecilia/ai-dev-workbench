@@ -1,0 +1,215 @@
+{
+  "status": "performance_report_generated",
+  "generated_at": "2026-05-04T19:26:10",
+  "summary": {
+    "repeated_rounds_detected": true,
+    "low_value_rounds_detected": true,
+    "efficiency_needs_attention": true
+  },
+  "metrics": {
+    "analyzed_result_rounds": 26,
+    "project_total_rounds": 27,
+    "project_accepted_rounds": 26,
+    "accepted_ratio": 0.963,
+    "unique_files_changed": 13,
+    "average_unique_files_per_result_round": 0.5,
+    "repeated_rounds_count": 14,
+    "repeated_round_ratio": 0.5385,
+    "low_value_rounds_count": 14,
+    "low_value_round_ratio": 0.5385
+  },
+  "repeated_rounds": [
+    {
+      "signature": "actions=append_file|targets=runtime/test_creation/round_polish_014_marker.txt|files=runtime/test_creation/round_polish_014_marker.txt",
+      "round_ids": [
+        "ROUND-AUTO-015",
+        "ROUND-AUTO-017",
+        "ROUND-AUTO-018",
+        "ROUND-AUTO-019",
+        "ROUND-AUTO-020",
+        "ROUND-AUTO-021",
+        "ROUND-AUTO-022",
+        "ROUND-AUTO-023",
+        "ROUND-AUTO-024",
+        "ROUND-AUTO-025",
+        "ROUND-AUTO-026",
+        "ROUND-AUTO-027",
+        "ROUND-AUTO-028",
+        "ROUND-AUTO-029"
+      ],
+      "count": 14,
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ],
+      "action_types": [
+        "append_file"
+      ]
+    },
+    {
+      "signature": "actions=write_file|targets=runtime/test_creation/round_polish_014_marker.txt|files=runtime/test_creation/round_polish_014_marker.txt",
+      "round_ids": [
+        "ROUND-AUTO-014",
+        "ROUND-AUTO-016"
+      ],
+      "count": 2,
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ],
+      "action_types": [
+        "write_file"
+      ]
+    }
+  ],
+  "low_value_rounds": [
+    {
+      "round_id": "ROUND-AUTO-016",
+      "task_id": "TASK-AUTO-016-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-017",
+      "task_id": "TASK-AUTO-017-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-018",
+      "task_id": "TASK-AUTO-018-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-019",
+      "task_id": "TASK-AUTO-019-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-020",
+      "task_id": "TASK-AUTO-020-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-021",
+      "task_id": "TASK-AUTO-021-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-022",
+      "task_id": "TASK-AUTO-022-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-023",
+      "task_id": "TASK-AUTO-023-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-024",
+      "task_id": "TASK-AUTO-024-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-025",
+      "task_id": "TASK-AUTO-025-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-026",
+      "task_id": "TASK-AUTO-026-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-027",
+      "task_id": "TASK-AUTO-027-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-028",
+      "task_id": "TASK-AUTO-028-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    },
+    {
+      "round_id": "ROUND-AUTO-029",
+      "task_id": "TASK-AUTO-029-LOCAL-ACTION",
+      "reasons": [
+        "repeated action signature after an earlier round"
+      ],
+      "files_changed": [
+        "runtime/test_creation/round_polish_014_marker.txt"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Prefer refinement or consolidation before generating another round with the same action signature.",
+    "Reduce repeated polish loops; require a distinct target or explicit value note for the next auto goal.",
+    "Review low-value rounds before expanding the queue."
+  ],
+  "source_paths": {
+    "results": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results",
+    "project_progress": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\project_state\\PROJECT_PROGRESS.json",
+    "queue": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\workbench_execution_queue\\queue.json"
+  }
+}

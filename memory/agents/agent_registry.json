@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "planner_agent": {
+      "role": "Break task into safe, verifiable engineering steps.",
+      "status": "active_mvp"
+    },
+    "executor_agent": {
+      "role": "Prepare execution context for Codex / existing Workbench executor.",
+      "status": "active_mvp"
+    },
+    "reviewer_agent": {
+      "role": "Review plan/execution artifacts and recommend pass/fail/retry.",
+      "status": "active_mvp"
+    }
+  },
+  "runs": [
+    {
+      "round": "R002",
+      "task_id": "TASK-R002-001-DEMO",
+      "created_at": "2026-04-27T11:21:59",
+      "recommendation": "pass_to_codex"
+    },
+    {
+      "round": "R002",
+      "task_id": "TASK-R002-002-DEMO",
+      "created_at": "2026-04-27T11:41:29",
+      "recommendation": "pass_to_codex"
+    }
+  ]
+}

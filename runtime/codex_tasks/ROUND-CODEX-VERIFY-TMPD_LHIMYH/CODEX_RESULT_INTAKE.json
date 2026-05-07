@@ -1,0 +1,17 @@
+{
+  "round_id": "ROUND-CODEX-VERIFY-TMPD_LHIMYH",
+  "status": "collected",
+  "source_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\codex_output",
+  "target_dir": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH",
+  "missing_artifacts": [],
+  "copied_artifacts": [
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\RESULT.json",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\PATCH_SUMMARY.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\TEST_OUTPUT.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\CONCLUSION.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\ROUND_SUMMARY.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\TASK_RESULTS\\TASK-CODEX-UNIT_RESULT.md"
+  ],
+  "result_path": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmpd_lhimyh\\results\\ROUND-CODEX-VERIFY-TMPD_LHIMYH\\RESULT.json",
+  "intaked_at": "2026-05-06T21:34:16"
+}

@@ -1,0 +1,33 @@
+{
+  "round_id": "ROUND-TEST-008",
+  "task_id": "TASK-TEST-008-MULTI",
+  "execution_mode": "local_action",
+  "actions": [
+    {
+      "action_id": "ACTION-008-001",
+      "action_type": "write_file",
+      "target_path": "runtime/test_creation/test008_a.txt",
+      "content": "A"
+    },
+    {
+      "action_id": "ACTION-008-002",
+      "action_type": "append_file",
+      "target_path": "runtime/test_creation/test008_a.txt",
+      "content": "B"
+    },
+    {
+      "action_id": "ACTION-008-003",
+      "action_type": "copy_file",
+      "source_path": "runtime/test_creation/test008_a.txt",
+      "target_path": "runtime/test_creation/test008_b.txt"
+    },
+    {
+      "action_id": "ACTION-008-004",
+      "action_type": "update_json_value",
+      "target_path": "runtime/test_creation/test008.json",
+      "json_path": "status",
+      "key_path": "status",
+      "value": "ok"
+    }
+  ]
+}

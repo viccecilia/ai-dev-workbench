@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light;
+  --bg: #fff8f1;
+  --panel: #ffffff;
+  --ink: #2d2320;
+  --muted: #6f625c;
+  --line: #eadfd5;
+  --brand: #e66b2c;
+  --brand-dark: #b94316;
+  --accent: #168a75;
+  --shadow: 0 18px 45px rgba(77, 46, 27, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 20px 0 40px;
+}
+
+.hero {
+  min-height: 74vh;
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  padding: 42px 24px 34px;
+  border-radius: 0 0 28px 28px;
+  background:
+    linear-gradient(135deg, rgba(230, 107, 44, 0.92), rgba(22, 138, 117, 0.76)),
+    url("https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80") center/cover;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.2rem, 7vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  max-width: 680px;
+  margin: 18px 0 0;
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-action,
+.secondary-action,
+button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-action,
+button {
+  background: var(--brand);
+  color: #fff;
+}
+
+.secondary-action {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: -24px 12px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-grid article,
+.booking-panel,
+.handoff {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.feature-grid article {
+  padding: 18px;
+}
+
+.feature-icon {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1e8;
+  color: var(--brand-dark);
+  font-weight: 800;
+}
+
+.feature-grid h2,
+.handoff h2,
+.section-heading h2 {
+  margin: 12px 0 8px;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.feature-grid p,
+.handoff li {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.booking-panel {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  margin-top: 0;
+  font-size: 1.4rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 13px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.full-row,
+button {
+  grid-column: 1 / -1;
+}
+
+button {
+  justify-self: start;
+  min-width: 190px;
+}
+
+.handoff {
+  padding: 22px 24px;
+}
+
+.handoff ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+@media (max-width: 860px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 20px, 520px);
+    padding-top: 10px;
+  }
+
+  .hero {
+    min-height: 68vh;
+    padding: 32px 18px 28px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    margin-inline: 0;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    justify-self: stretch;
+  }
+}

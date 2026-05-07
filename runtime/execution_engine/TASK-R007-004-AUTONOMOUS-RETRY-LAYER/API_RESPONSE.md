@@ -1,0 +1,195 @@
+I'll implement the autonomous retry layer for TASK-R007-004. Let me create the necessary files under `runtime/retry/`.
+
+```json
+// runtime/retry/RETRY_DECISION.json
+{
+  "decision_id": "DEC-001",
+  "timestamp": "2026-04-28T20:54:34.822471",
+  "trigger": "system_detected_failure",
+  "failure_signature": {
+    "not_applied": false,
+    "no_files_modified": false,
+    "commit_failed": false,
+    "repeated_drift": false,
+    "repeated_validation_failure": false
+  },
+  "decision": "allow_execution",
+  "reason": "No failure conditions detected at bootstrap. Proceeding with normal execution.",
+  "recommended_action": "none",
+  "escalation_level": 0,
+  "human_escalation_required": false,
+  "retry_count": 0,
+  "max_retries": 3,
+  "backoff_seconds": 30,
+  "rollback_required": false,
+  "block_execution": false
+}
+```
+
+```json
+// runtime/retry/FAILURE_CLASSIFICATION.json
+{
+  "classification_id": "CLS-001",
+  "timestamp": "2026-04-28T20:54:34.822471",
+  "failure_categories": {
+    "not_applied": {
+      "detected": false,
+      "description": "Files were not applied to the target system",
+      "severity": "high",
+      "action": "retry_current_task",
+      "retry_strategy": "regenerate_and_apply"
+    },
+    "no_files_modified": {
+      "detected": false,
+      "description": "No files were modified during execution",
+      "severity": "high",
+      "action": "retry_current_task",
+      "retry_strategy": "force_file_generation"
+    },
+    "commit_failed": {
+      "detected": false,
+      "description": "Git commit or push failed",
+      "severity": "critical",
+      "action": "retry_commit",
+      "retry_strategy": "stash_and_retry"
+    },
+    "repeated_drift": {
+      "detected": false,
+      "description": "Multiple consecutive drifts detected",
+      "severity": "critical",
+      "action": "rollback_previous_patch",
+      "retry_strategy": "revert_to_last_stable"
+    },
+    "repeated_validation_failure": {
+      "detected": false,
+      "description": "Validation checks failing repeatedly",
+      "severity": "critical",
+      "action": "escalate_to_human",
+      "retry_strategy": "human_override_required"
+    }
+  },
+  "escalation_triggers": [
+    "2_consecutive_retries_failed",
+    "critical_failure_without_recovery",
+    "human_override_flag_set"
+  ],
+  "current_escalation_level": 0,
+  "max_escalation_level": 3,
+  "escalation_levels": {
+    "0": "continue_normal_operation",
+    "1": "increase_logging_and_monitoring",
+    "2": "reduce_autonomy_scope",
+    "3": "stop_all_non_essential_operations"
+  }
+}
+```
+
+```markdown
+# runtime/retry/RETRY_PLAN.md
+
+## Retry Strategy Overview
+
+This document defines the autonomous retry strategies for the execution engine.
+
+### Failure Types and Retry Actions
+
+| Failure Type | Action | Max Retries | Backoff (s) |
+|---|---|---|---|
+| not_applied | Regenerate and apply files | 3 | 30 |
+| no_files_modified | Force file generation | 3 | 30 |
+| commit_failed | Stash and retry commit | 3 | 60 |
+| repeated_drift | Rollback to last stable | 1 | 120 |
+| repeated_validation_failure | Escalate to human | 0 | N/A |
+
+### Retry Flow
+
+1. Detect failure condition
+2. Classify failure type
+3. Check retry count
+4. If retries < max_retries:
+   - Execute retry action
+   - Increment retry counter
+   - Apply backoff
+   - Re-evaluate
+5. If retries >= max_retries:
+   - Escalate to human
+   - Set block_execution flag
+
+### Rollback Procedure
+
+1. Identify last stable commit hash
+2. Revert to that commit
+3. Clear retry state
+4. Log rollback event
+
+### Block Execution Conditions
+
+- 3 consecutive retries failed
+- Human escalation flag set
+- Critical integrity violation detected
+
+### Human Escalation Template
+
+When escalation is required, generate a HUMAN_ESCALATION.md with:
+- Failure signature
+- Retry attempts made
+- Recommended action
+- Context data for debugging
+```
+
+```markdown
+# runtime/retry/HUMAN_ESCALATION.md
+
+## Escalation Report
+
+**Status**: No Escalation Required
+
+**Timestamp**: 2026-04-28T20:54:34.822471
+
+**Current Phase**: R005 Context Brain
+
+**Current Task**: TASK-R007-004-AUTONOMOUS-RETRY-LAYER
+
+---
+
+### Failure Summary
+
+No failure conditions detected at this time. The autonomous retry layer has been initialized successfully.
+
+### Retry Attempts
+
+| Attempt | Failure Type | Action Taken | Result |
+|---|---|---|---|
+| - | - | - | - |
+
+### Recommended Human Actions
+
+None. System is operating normally.
+
+### Context Data
+
+- Retry Decision: `runtime/retry/RETRY_DECISION.json`
+- Failure Classification: `runtime/retry/FAILURE_CLASSIFICATION.json`
+- Retry Plan: `runtime/retry/RETRY_PLAN.md`
+
+### Escalation Trigger Conditions
+
+The following conditions will trigger human escalation:
+
+1. **2 consecutive retries failed** - Retry count exceeded max_retries for any failure type
+2. **Critical failure without recovery** - repeated_validation_failure detected
+3. **Human override flag set** - Manual intervention requested
+
+---
+
+*This file is auto-generated by the Autonomous Retry Layer.*
+```
+
+All four retry layer files have been created under `runtime/retry/`:
+
+1. **RETRY_DECISION.json** - Current decision state (no escalation needed)
+2. **FAILURE_CLASSIFICATION.json** - Defines failure types, severity, and retry strategies
+3. **RETRY_PLAN.md** - Documents retry flow, rollback procedure, and escalation rules
+4. **HUMAN_ESCALATION.md** - Escalation report template (currently showing no escalation needed)
+
+The autonomous retry layer is initialized and ready. It will monitor for failures (`not_applied`, `no_files_modified`, `commit_failed`, `repeated_drift`, `repeated_validation_failure`) and automatically decide to retry, rollback, block, or escalate based on the defined rules.

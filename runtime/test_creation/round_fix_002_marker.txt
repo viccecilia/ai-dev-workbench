@@ -1,0 +1,1 @@
+GOAL-FIX-002 rebuilt missing output by Workbench recovery loop.

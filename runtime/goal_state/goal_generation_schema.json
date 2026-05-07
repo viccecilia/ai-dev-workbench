@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "description": "Rules for generating NEXT_GOAL.md from Workbench runtime state.",
+  "input_sources": [
+    "workbench_execution_queue/queue.json",
+    "runtime/results/",
+    "runtime/verification/",
+    "runtime/iteration_loop/NEXT_ALLOWED_ACTION.md",
+    "runtime/iteration_loop/AUTO_ADVANCE_RESULT.json"
+  ],
+  "output_path": "runtime/goal_state/NEXT_GOAL.md",
+  "output_required_fields": [
+    "Goal ID",
+    "Goal Name",
+    "Goal Type",
+    "Target Scope",
+    "Allowed Actions",
+    "Forbidden Scope",
+    "Expected Output",
+    "Acceptance Criteria"
+  ],
+  "supported_goal_types": [
+    "local_action"
+  ],
+  "allowed_actions": [
+    "write_file",
+    "append_file",
+    "copy_file",
+    "update_json_value"
+  ],
+  "forbidden_actions": [
+    "shell_command",
+    "arbitrary_python",
+    "delete_file",
+    "network_request",
+    "database_write"
+  ],
+  "safe_target_scopes": [
+    "runtime/test_creation/"
+  ],
+  "forbidden_scopes": [
+    "scripts/",
+    "ui/",
+    "runtime/kernel/",
+    "*.db",
+    "database files",
+    "DaDa platform business code",
+    "Codex or DeepSeek API integration logic"
+  ],
+  "generation_limits": {
+    "default_max_generated_goals_per_run": 1,
+    "default_max_rounds_per_run": 2,
+    "requires_gate_pass_before_next_goal": true,
+    "requires_explicit_overwrite_for_existing_goal": true
+  },
+  "safety_rules": [
+    "Generated goals must use Goal Type: local_action.",
+    "Generated goals must not include shell_command, arbitrary_python, delete_file, network_request, or database_write.",
+    "Generated goals must not target business code, runtime/kernel, scripts, ui, database files, or API integration logic.",
+    "Generated expected output paths must stay under a safe target scope.",
+    "Generated goals must include acceptance criteria that can be verified from local files."
+  ],
+  "example_goal": {
+    "Goal ID": "GOAL-AUTO-002",
+    "Goal Name": "Create next auto generated marker file",
+    "Goal Type": "local_action",
+    "Target Scope": "runtime/test_creation/",
+    "Allowed Actions": [
+      "write_file"
+    ],
+    "Forbidden Scope": [
+      "scripts/",
+      "ui/",
+      "runtime/kernel/",
+      "*.db"
+    ],
+    "Expected Output": [
+      "runtime/test_creation/round_auto_002_marker.txt"
+    ],
+    "Acceptance Criteria": [
+      "marker file exists",
+      "marker file contains GOAL-AUTO-002"
+    ]
+  }
+}

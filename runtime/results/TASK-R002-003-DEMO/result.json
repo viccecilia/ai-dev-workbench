@@ -1,0 +1,17 @@
+{
+  "schema_version": "r002_5",
+  "task": "TASK-R002-003-DEMO",
+  "artifact_status": "placeholder_created",
+  "execution_status": "pending_codex_execution",
+  "summary": "No existing Codex result.json was found. This placeholder establishes the standard artifact contract.",
+  "normalized_at": "2026-04-27T12:16:49",
+  "source_result_path": null,
+  "raw_result": null,
+  "required_codex_output_contract": {
+    "result_json": "runtime/results/TASK-R002-003-DEMO/result.json",
+    "patch_diff": "runtime/results/TASK-R002-003-DEMO/patch.diff",
+    "logs": "runtime/results/TASK-R002-003-DEMO/logs.txt",
+    "verification": "runtime/results/TASK-R002-003-DEMO/verification.json"
+  },
+  "next_step": "Run Codex or executor, then overwrite/update this result.json with actual execution details."
+}

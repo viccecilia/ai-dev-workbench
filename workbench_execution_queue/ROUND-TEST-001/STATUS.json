@@ -1,0 +1,15 @@
+{
+  "round_id": "ROUND-TEST-001",
+  "status": "ready",
+  "pipeline": {
+    "execution": {
+      "status": "pending"
+    },
+    "test": {
+      "status": "pending"
+    },
+    "acceptance": {
+      "status": "pending"
+    }
+  }
+}

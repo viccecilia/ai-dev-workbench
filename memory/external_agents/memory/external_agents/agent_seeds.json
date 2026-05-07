@@ -1,0 +1,42 @@
+[
+  {
+    "agent_name": "OpenHands",
+    "repo_url": "https://github.com/OpenHands/OpenHands",
+    "homepage_url": "https://openhands.dev/",
+    "category": "software_engineering_agent",
+    "description": "Open source autonomous software engineering agent.",
+    "risk_level": "medium",
+    "source_type": "github",
+    "importable_skills": ["planning", "execution", "verification"]
+  },
+  {
+    "agent_name": "SWE-agent",
+    "repo_url": "https://github.com/swe-agent/swe-agent",
+    "homepage_url": "https://swe-agent.com/",
+    "category": "issue_fixing_agent",
+    "description": "Agent workflow for fixing GitHub issues in real repositories.",
+    "risk_level": "medium",
+    "source_type": "github",
+    "importable_skills": ["issue_analysis", "patch_generation", "verification"]
+  },
+  {
+    "agent_name": "Aider",
+    "repo_url": "https://github.com/aider-ai/aider",
+    "homepage_url": "https://aider.chat/",
+    "category": "terminal_pair_programming",
+    "description": "AI pair programming workflow in terminal with git-friendly editing.",
+    "risk_level": "low",
+    "source_type": "github",
+    "importable_skills": ["repo_editing", "diff_review", "git_workflow"]
+  },
+  {
+    "agent_name": "Continue",
+    "repo_url": "https://github.com/continuedev/continue",
+    "homepage_url": "https://continue.dev/",
+    "category": "ai_code_assistant",
+    "description": "Open source AI code assistant and source-controlled AI checks.",
+    "risk_level": "low",
+    "source_type": "github",
+    "importable_skills": ["retrieval", "code_review", "ci_check"]
+  }
+]

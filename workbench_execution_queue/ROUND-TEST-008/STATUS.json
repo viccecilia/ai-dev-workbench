@@ -1,0 +1,8 @@
+{
+  "round_id": "ROUND-TEST-008",
+  "status": "ready",
+  "task_id": "TASK-TEST-008-MULTI",
+  "execution_mode": "local_action",
+  "action_package_path": "workbench_execution_queue/ROUND-TEST-008/ACTION_PACKAGE.json",
+  "updated_at": "2026-05-04T16:00:00"
+}

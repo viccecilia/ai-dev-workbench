@@ -1,0 +1,21 @@
+{
+  "round_id": "ROUND-SMOKE",
+  "gate_status": "needs_human",
+  "next_allowed_action": "request_human_decision",
+  "checks": {
+    "result_exists": false,
+    "round_id_matches": true,
+    "declared_completion": false,
+    "verification_passed": false,
+    "forbidden_changes_clean": true
+  },
+  "reasons": [
+    "RESULT.json is missing."
+  ],
+  "paths": {
+    "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\test_creation\\guard_smoke\\results\\ROUND-SMOKE\\RESULT.json",
+    "verification": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\test_creation\\guard_smoke\\verification\\VERIFICATION_RESULT.json",
+    "file_changes": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\test_creation\\guard_smoke\\observer\\LATEST_FILE_CHANGES.json"
+  },
+  "forbidden_changes": []
+}

@@ -1,0 +1,17 @@
+{
+  "round_id": "ROUND-CODEX-20260506175710",
+  "status": "collected",
+  "source_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506175710\\codex_output",
+  "target_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710",
+  "missing_artifacts": [],
+  "copied_artifacts": [
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\RESULT.json",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\PATCH_SUMMARY.md",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\TEST_OUTPUT.md",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\CONCLUSION.md",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\ROUND_SUMMARY.md",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\TASK_RESULTS\\TASK-CODEX-20260506175710_RESULT.md"
+  ],
+  "result_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506175710\\RESULT.json",
+  "intaked_at": "2026-05-06T18:01:30"
+}

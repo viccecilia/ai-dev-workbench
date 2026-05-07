@@ -1,0 +1,17 @@
+{
+  "round_id": "ROUND-CODEX-20260506151609",
+  "status": "blocked",
+  "source_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506151609\\codex_output",
+  "target_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506151609",
+  "missing_artifacts": [
+    "RESULT.json",
+    "PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md",
+    "CONCLUSION.md",
+    "ROUND_SUMMARY.md",
+    "TASK_RESULTS/*_RESULT.md"
+  ],
+  "copied_artifacts": [],
+  "result_path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-CODEX-20260506151609\\RESULT.json",
+  "intaked_at": "2026-05-06T15:17:17"
+}

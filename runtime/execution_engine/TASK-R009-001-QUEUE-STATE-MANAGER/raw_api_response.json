@@ -1,0 +1,28 @@
+{
+  "id": "fb1604a1-5a83-46cf-b097-c73e51ab804d",
+  "object": "chat.completion",
+  "created": 1777718457,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "<write_to_file>\n  <path>scripts/queue_state_manager.py</path>\n  <content><![CDATA[\nfrom __future__ import annotations\n\nimport argparse\nimport json\nfrom datetime import datetime\nfrom pathlib import Path\n\n\nQUEUE_PATH = Path(\"runtime/task_queue/stateful_queue.json\")\n\n\ndef now():\n    return datetime.now().isoformat(timespec=\"seconds\")\n\n\ndef load_queue():\n    if not QUEUE_PATH.exists():\n        return {\"tasks\": []}\n    return json.loads(QUEUE_PATH.read_text(encoding=\"utf-8\"))\n\n\ndef save_queue(data):\n    QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)\n    QUEUE_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding=\"utf-8\")\n\n\ndef init_queue(tasks):\n    data = {\n        \"tasks\": [\n            {\"task\": t, \"status\": \"pending\", \"updated_at\": now()}\n            for t in tasks\n        ]\n    }\n    save_queue(data)\n    print(\"Queue initialized\")\n\n\ndef get_next_task():\n    data = load_queue()\n    for t in data[\"tasks\"]:\n        if t[\"status\"] == \"pending\":\n            print(t[\"task\"])\n            return\n    print(\"No pending task\")\n\n\ndef update_status(task, status):\n    data = load_queue()\n    for t in data[\"tasks\"]:\n        if t[\"task\"] == task:\n            t[\"status\"] = status\n            t[\"updated_at\"] = now()\n            break\n    save_queue(data)\n    print(f\"{task} -> {status}\")\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n\n    parser.add_argument(\"--init\", nargs=\"*\")\n    parser.add_argument(\"--next\", action=\"store_true\")\n    parser.add_argument(\"--start\")\n    parser.add_argument(\"--complete\")\n    parser.add_argument(\"--fail\")\n    parser.add_argument(\"--block\")\n\n    args = parser.parse_args()\n\n    if args.init is not None:\n        init_queue(args.init)\n\n    elif args.next:\n        get_next_task()\n\n    elif args.start:\n        update_status(args.start, \"running\")\n\n    elif args.complete:\n        update_status(args.complete, \"completed\")\n\n    elif args.fail:\n        update_status(args.fail, \"failed\")\n\n    elif args.block:\n        update_status(args.block, \"blocked\")\n\n\nif __name__ == \"__main__\":\n    main()\n]]></content>\n</write_to_file>"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1280,
+    "completion_tokens": 518,
+    "total_tokens": 1798,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 128
+  },
+  "system_fingerprint": "fp_058df29938_prod0820_fp8_kvcache_20260402"
+}

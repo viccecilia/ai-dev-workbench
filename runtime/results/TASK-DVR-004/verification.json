@@ -1,0 +1,37 @@
+{
+  "task_id": "TASK-DVR-004",
+  "status": "verified_with_manual_followup",
+  "checks": {
+    "driver_page_importable": true,
+    "bottom_nav_visible_in_markup": true,
+    "ui_shell_mobile_refactor_present": true,
+    "backend_files_touched": false,
+    "database_schema_changed": false,
+    "api_routes_changed": false,
+    "order_lifecycle_logic_changed": false
+  },
+  "automated_evidence": {
+    "ast_compile": [
+      "portal_driver/main.py",
+      "portal_driver/styles.py",
+      "portal_driver/sidebar.py",
+      "portal_driver/components.py"
+    ],
+    "import_checks": [
+      "portal_driver.main",
+      "portal_driver.styles",
+      "portal_driver.sidebar",
+      "portal_driver.components"
+    ]
+  },
+  "manual_checks_required": [
+    "Open the driver portal page and confirm the phone-like shell is visible.",
+    "Confirm the bottom navigation is visible at the bottom of the shell.",
+    "Confirm switching between Home, Calendar, Tasks, Map, and Profile stays within the same driver page flow.",
+    "Compare spacing, header hierarchy, and radius against Driver_UI_DEMO_V1.html."
+  ],
+  "notes": [
+    "Existing feature pages still keep their own internal content structure; this task only replaced the shared shell layer.",
+    "A local py_compile cache write failed due to environment permissions, so verification used read-only AST and import checks."
+  ]
+}

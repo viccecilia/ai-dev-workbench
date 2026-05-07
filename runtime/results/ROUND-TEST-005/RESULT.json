@@ -1,0 +1,23 @@
+{
+  "round_id": "ROUND-TEST-005",
+  "task_id": "TASK-TEST-005-MARKER",
+  "status": "collected",
+  "declared_completion": true,
+  "files_changed": [
+    "runtime\\test_creation\\round_test_005_marker.txt"
+  ],
+  "commands_run": [
+    "python scripts/local_safe_executor.py --round-id ROUND-TEST-005 --task-id TASK-TEST-005-MARKER --output-path runtime\\test_creation\\round_test_005_marker.txt"
+  ],
+  "tests_run": [
+    "python scripts/local_safe_executor.py --round-id ROUND-TEST-005 --task-id TASK-TEST-005-MARKER --output-path runtime\\test_creation\\round_test_005_marker.txt"
+  ],
+  "known_risks": [],
+  "source_artifacts": {
+    "API_RESPONSE.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-TEST-005-MARKER\\API_RESPONSE.md",
+    "raw_api_response.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-TEST-005-MARKER\\raw_api_response.json",
+    "execution_engine_result.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-TEST-005-MARKER\\execution_engine_result.json",
+    "ACTION_APPLY_RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\execution_engine\\TASK-TEST-005-MARKER\\ACTION_APPLY_RESULT.json"
+  },
+  "collected_at": "2026-05-04T14:14:23"
+}

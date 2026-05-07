@@ -1,0 +1,14 @@
+{
+  "round_id": "ROUND-AUTO-016",
+  "task_id": "TASK-AUTO-016-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "strategy": "expansion",
+  "actions": [
+    {
+      "action_id": "ACTION-AUTO-016-001",
+      "action_type": "write_file",
+      "target_path": "runtime/test_creation/round_polish_014_marker.txt",
+      "content": "GOAL-POLISH-016 completed by Workbench auto round generator."
+    }
+  ]
+}

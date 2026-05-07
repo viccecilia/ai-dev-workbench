@@ -1,0 +1,9 @@
+{
+  "round_id": "ROUND-AUTO-011",
+  "status": "ready",
+  "task_id": "TASK-AUTO-011-LOCAL-ACTION",
+  "execution_mode": "local_action",
+  "action_package_path": "workbench_execution_queue\\ROUND-AUTO-011\\ACTION_PACKAGE.json",
+  "generated_from_goal_id": "GOAL-AUTO-011",
+  "updated_at": "2026-05-04T16:21:50"
+}

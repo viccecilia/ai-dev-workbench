@@ -1,0 +1,23 @@
+TASK-DVR-005A Driver Mobile Shell Container Fix
+Generated: 2026-04-27T19:37:04.7049369+09:00
+
+Problem addressed:
+- Header appeared near the bottom of the viewport.
+- Large blank area appeared above the driver shell.
+- Calendar/content cards were not visually contained by the mobile app shell.
+
+Root cause handled:
+- The previous renderer opened and closed raw HTML shell/body divs across separate st.markdown calls while rendering Streamlit widgets between them. Streamlit does not reliably nest widget output inside those raw HTML wrappers, so shell chrome and page content could render as separate layout blocks.
+
+Implementation:
+- portal_driver/main.py now renders header, selected page content, and bottom nav as normal Streamlit flow items.
+- portal_driver/styles.py now turns .stApp .main .block-container into the centered mobile shell.
+- The Streamlit vertical block is flex column.
+- The content wrapper marked by .driver-mobile-content-start is flex:1 and scrolls internally.
+- Bottom nav remains at the bottom of the shell as the final flex item.
+- Existing TASK-DVR-005 calendar renderer remains unchanged and should now appear in the scrollable content region.
+
+Validation:
+- AST syntax validation passed for portal_driver/main.py, portal_driver/styles.py, portal_driver/calendar_page.py, portal_driver/components.py, and portal_driver/sidebar.py.
+- Import validation passed with PYTHONDONTWRITEBYTECODE=1.
+- Searched changed files for backend/auth/database/dispatch/API terms; no backend logic edits were introduced.

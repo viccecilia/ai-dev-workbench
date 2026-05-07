@@ -1,0 +1,406 @@
+diff --git a/portal_driver/main.py b/portal_driver/main.py
+--- a/portal_driver/main.py
++++ b/portal_driver/main.py
+@@ -1 +1,114 @@
++# -*- coding: utf-8 -*-
++from __future__ import annotations
++
++import streamlit as st
++
++from portal_driver.calendar_page import render_driver_calendar_page
++from portal_driver.components import build_driver_mobile_statusbar, build_driver_mobile_topbar
++from portal_driver.current_order_page import render_driver_current_order_page
++from portal_driver.emergency_page import render_driver_emergency_page
++from portal_driver.map_page import render_driver_map_page
++from portal_driver.order_detail_page import render_driver_order_detail_page
++from portal_driver.profile_page import render_driver_profile_page
++from portal_driver.progress_page import render_driver_progress_page
++from portal_driver.sidebar import build_driver_bottom_nav_html
++from portal_driver.status_page import render_driver_status_page
++from portal_driver.styles import inject_driver_theme
++from portal_driver.upcoming_orders_page import render_driver_upcoming_orders_page
++from portal_driver.upload_page import render_driver_upload_page
++
++_PAGE_META = [
++    ("current", "Current", "DaDa Driver", "Driver workbench", "HOME", render_driver_current_order_page),
++    ("calendar", "Calendar", "Calendar", "Personal task calendar", "CAL", render_driver_calendar_page),
++    ("upcoming", "Tasks", "Tasks", "Upcoming assigned work", "OK", render_driver_upcoming_orders_page),
++    ("map", "Map", "Map", "Location and route overview", "MAP", render_driver_map_page),
++    ("detail", "Order Detail", "Order Detail", "Route, vehicle, and contact details", "DET", render_driver_order_detail_page),
++    ("progress", "Progress", "Progress", "Execution checkpoints", "LOG", render_driver_progress_page),
++    ("status", "Status", "Status", "Location, notes, and status update", "STS", render_driver_status_page),
++    ("upload", "Upload", "Upload", "Photos and attachments", "UP", render_driver_upload_page),
++    ("emergency", "Emergency", "Emergency", "Incident and support center", "!", render_driver_emergency_page),
++    ("profile", "Profile", "Profile", "Driver profile and documents", "ME", render_driver_profile_page),
++]
++
++
++def _sync_query_params(key: str) -> None:
++    try:
++        if hasattr(st, "query_params"):
++            if key and key != "current":
++                st.query_params = {"driver_nav": key}
++            else:
++                st.query_params = {}
++        else:
++            if key and key != "current":
++                st.experimental_set_query_params(driver_nav=key)
++            else:
++                st.experimental_set_query_params()
++    except Exception:
++        pass
++
++
++def _resolve_nav_key() -> str:
++    valid = {item[0] for item in _PAGE_META}
++    key = st.session_state.get("driver_nav")
++
++    if not key:
++        qp = {}
++        try:
++            qp = dict(st.query_params) if hasattr(st, "query_params") else st.experimental_get_query_params()
++        except Exception:
++            qp = {}
++        qv = qp.get("driver_nav")
++        if isinstance(qv, list):
++            qv = qv[0] if qv else ""
++        key = qv
++
++    key = str(key or "current").strip()
++    if key not in valid:
++        key = "current"
++
++    st.session_state["driver_nav"] = key
++    _sync_query_params(key)
++    return key
++
++
++def _render_selected_page(renderer, selected: str, conn, username: str, order_id) -> None:
++    if selected in {"detail", "map"}:
++        renderer(conn, username, order_id)
++    elif selected == "progress":
++        renderer(conn, order_id)
++    elif selected == "status":
++        renderer(conn, username, order_id)
++    elif selected == "upload":
++        renderer(conn, order_id, username)
++    elif selected == "emergency":
++        renderer(conn, username, order_id)
++    elif selected == "profile":
++        renderer(conn, username, username)
++    else:
++        renderer(conn, username)
++
++
++def render_driver_portal(conn, username: str):
++    inject_driver_theme()
++    selected = _resolve_nav_key()
++    _key, _title_cn, title_en, subtitle, _icon, renderer = next(item for item in _PAGE_META if item[0] == selected)
++    order_id = st.session_state.get("driver_selected_order_id")
++
++    # Streamlit does not reliably keep widgets inside raw HTML wrappers split
++    # across markdown calls. Keep every page element in normal Streamlit flow;
++    # CSS turns the active block-container into the mobile app shell.
++    st.markdown('<div class="driver-shell-marker"></div>', unsafe_allow_html=True)
++    st.markdown(build_driver_mobile_statusbar(), unsafe_allow_html=True)
++    st.markdown(
++        build_driver_mobile_topbar(
++            title_en,
++            subtitle,
++            username,
++            action_href="?driver_nav=emergency",
++        ),
++        unsafe_allow_html=True,
++    )
++    with st.container():
++        st.markdown('<div class="driver-page driver-mobile-content-start"></div>', unsafe_allow_html=True)
++        _render_selected_page(renderer, selected, conn, username, order_id)
++    st.markdown(build_driver_bottom_nav_html(selected), unsafe_allow_html=True)
+diff --git a/portal_driver/styles.py b/portal_driver/styles.py
+--- a/portal_driver/styles.py
++++ b/portal_driver/styles.py
+@@ -1 +1,284 @@
++from __future__ import annotations
++
++import streamlit as st
++from ui.role_theme import build_css_vars
++
++
++def inject_driver_theme() -> None:
++    skin = str(st.session_state.get("driver_skin", "default"))
++    css_vars = build_css_vars("driver", skin=skin, prefix="driver")
++    st.markdown(
++        """
++        <style>
++        :root{
++          __CSS_VARS__
++          --dada-page:var(--driver-page);
++          --dada-page-2:var(--driver-page-2);
++          --dada-card:var(--driver-panel);
++          --dada-soft:var(--driver-panel-2);
++          --dada-border:var(--driver-border);
++          --dada-text:var(--driver-text);
++          --dada-sub:var(--driver-sub);
++          --dada-muted:var(--driver-muted);
++          --driver:var(--driver-primary);
++          --driver-hover:var(--driver-primary-2);
++          --driver-soft:var(--driver-primary-soft);
++        }
++        .stApp{
++          background:
++            radial-gradient(circle at 14% 16%, var(--driver-radial-a) 0%, rgba(93,167,255,0) 26%),
++            radial-gradient(circle at 82% 10%, var(--driver-radial-b) 0%, rgba(103,195,255,0) 30%),
++            linear-gradient(180deg,var(--dada-page) 0%, var(--dada-page-2) 100%) !important;
++          color:var(--dada-text);
++        }
++        header[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer{ display:none !important; }
++                .stApp .main .block-container{
++          width:min(100%, 420px) !important;
++          max-width:420px !important;
++          height:calc(100dvh - 28px) !important;
++          min-height:640px;
++          margin:14px auto !important;
++          padding:0 !important;
++          background:rgba(255,255,255,.76);
++          border:1px solid rgba(138,166,214,.24);
++          border-radius:34px;
++          box-shadow:0 24px 58px rgba(37,88,173,.18);
++          overflow:hidden;
++          position:relative;
++          backdrop-filter:blur(16px);
++        }
++        .stApp .main .block-container > div[data-testid="stVerticalBlock"]{
++          height:100%;
++          min-height:0;
++          display:flex;
++          flex-direction:column;
++          gap:0;
++        }
++        .stApp .main .block-container > div[data-testid="stVerticalBlock"] > div{
++          flex:0 0 auto;
++        }
++                .driver-shell{
++          width:100%;
++          min-height:0;
++          margin:0;
++          background:transparent;
++          border:0;
++          border-radius:0;
++          box-shadow:none;
++          overflow:visible;
++          position:relative;
++          backdrop-filter:none;
++        }
++        .driver-shell-marker{
++          display:none;
++        }
++                .driver-mobile-statusbar{
++          flex:0 0 34px;
++          height:34px;
++          padding:9px 20px 0;
++          display:flex;
++          align-items:flex-start;
++          justify-content:space-between;
++          font-size:12px;
++          font-weight:800;
++          color:var(--dada-text);
++          background:rgba(255,255,255,.92);
++        }
++                .driver-mobile-topbar{
++          flex:0 0 auto;
++          display:flex;
++          justify-content:space-between;
++          align-items:center;
++          gap:12px;
++          padding:12px 16px 14px;
++          background:rgba(255,255,255,.94);
++          border-bottom:1px solid rgba(138,166,214,.18);
++        }
++        .driver-mobile-brand{
++          display:flex;
++          align-items:center;
++          gap:10px;
++          min-width:0;
++        }
++        .driver-mobile-avatar{
++          width:42px;
++          height:42px;
++          border-radius:15px;
++          display:grid;
++          place-items:center;
++          background:linear-gradient(180deg,#4D8DFF 0%, #2E6FFF 100%);
++          color:#fff;
++          font-weight:900;
++          font-size:18px;
++          box-shadow:0 10px 24px rgba(46,111,255,.22);
++          flex:0 0 auto;
++        }
++        .driver-mobile-title{
++          font-size:16px;
++          font-weight:900;
++          color:#0F172A;
++          line-height:1.2;
++        }
++        .driver-mobile-subtitle{
++          margin-top:3px;
++          font-size:12px;
++          color:#64748B;
++        }
++        .driver-mobile-user{
++          margin-top:2px;
++          font-size:11px;
++          color:#94A3B8;
++        }
++        .driver-mobile-action{
++          width:38px;
++          height:38px;
++          border-radius:14px;
++          display:grid;
++          place-items:center;
++          background:#F8FAFC;
++          border:1px solid #E2E8F0;
++          color:#0F172A;
++          font-size:16px;
++          font-weight:900;
++          text-decoration:none;
++          flex:0 0 auto;
++        }
++                .driver-mobile-body{
++          flex:1 1 auto;
++          min-height:0;
++          padding:16px 16px 18px;
++          overflow-y:auto;
++          overflow-x:hidden;
++          overscroll-behavior:contain;
++          -webkit-overflow-scrolling:touch;
++        }
++                .driver-screen-shell{
++          display:flex;
++          flex-direction:column;
++          gap:14px;
++        }
++        .driver-mobile-content-start{
++          display:none;
++        }
++        div[data-testid="stVerticalBlock"] > div:has(.driver-mobile-content-start){
++          flex:1 1 auto !important;
++          min-height:0 !important;
++          overflow-y:auto !important;
++          overflow-x:hidden !important;
++          padding:16px 16px 18px !important;
++          overscroll-behavior:contain;
++          -webkit-overflow-scrolling:touch;
++        }
++        div[data-testid="stVerticalBlock"] > div:has(.driver-mobile-content-start) > div,
++        div[data-testid="stVerticalBlock"] > div:has(.driver-mobile-content-start) div[data-testid="stVerticalBlock"]{
++          min-height:0;
++        }
++                .stApp .main .block-container .stButton > button,
++        .stApp .main .block-container .stLinkButton > a{
++          min-height:var(--driver-btn-h) !important;
++          padding:0 16px !important;
++          border-radius:var(--driver-btn-radius) !important;
++          background:linear-gradient(180deg,var(--driver) 0%, var(--driver-hover) 100%) !important;
++          border:0 !important;
++          color:#fff !important;
++          font-size:var(--driver-btn-text-size) !important;
++          font-weight:800 !important;
++          text-decoration:none !important;
++          box-shadow:var(--driver-btn-shadow);
++        }
++                .stApp .main .block-container .stButton > button[kind="secondary"]{
++          background:rgba(255,255,255,.72) !important;
++          color:var(--dada-text) !important;
++          border:1px solid rgba(136,164,210,.24) !important;
++          box-shadow:none !important;
++        }
++        .driver-panel{
++          border-radius:var(--driver-radius-panel);
++          border:1px solid var(--dada-border);
++          background:var(--driver-panel-gradient);
++          box-shadow:var(--driver-shadow);
++          padding:16px 16px 12px 16px;
++        }
++                .stApp .main .block-container .stTextInput input,
++        .stApp .main .block-container .stNumberInput input,
++        .stApp .main .block-container .stTextArea textarea,
++        .stApp .main .block-container div[data-baseweb="select"] > div,
++        .stApp .main .block-container [data-testid="stDateInput"] input{
++          min-height:42px !important;
++          border-radius:14px !important;
++          border:1px solid rgba(136,164,210,.16) !important;
++          background:rgba(255,255,255,.72) !important;
++          color:var(--dada-text) !important;
++          box-shadow:none !important;
++        }
++                .stApp .main .block-container .stDataFrame,
++        .stApp .main .block-container [data-testid="stDataFrame"]{
++          border-radius:18px;
++          overflow:hidden;
++          border:1px solid rgba(136,164,210,.20);
++        }
++                .driver-bottom-nav{
++          flex:0 0 auto;
++          position:relative;
++          bottom:auto;
++          display:grid;
++          grid-template-columns:repeat(5, minmax(0,1fr));
++          gap:8px;
++          padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
++          background:rgba(255,255,255,.96);
++          border-top:1px solid rgba(138,166,214,.18);
++          backdrop-filter:blur(14px);
++        }
++        .driver-bottom-link{
++          min-height:56px;
++          border-radius:16px;
++          text-decoration:none;
++          color:#94A3B8;
++          display:flex;
++          flex-direction:column;
++          align-items:center;
++          justify-content:center;
++          gap:4px;
++          font-size:11px;
++          font-weight:800;
++          letter-spacing:.01em;
++          transition:.18s ease;
++        }
++        .driver-bottom-link.active{
++          background:#EFF6FF;
++          color:#2563EB;
++          box-shadow:inset 0 0 0 1px rgba(147,197,253,.52);
++        }
++        .driver-bottom-icon{
++          display:block;
++          font-size:18px;
++          line-height:1;
++          font-weight:900;
++        }
++        .driver-bottom-label{
++          display:block;
++          line-height:1;
++        }
++                @media (max-width:520px){
++          .stApp .main .block-container{
++            width:100% !important;
++            max-width:none !important;
++            height:100dvh !important;
++            min-height:100dvh;
++            margin:0 !important;
++            border-radius:0;
++            border:none;
++            box-shadow:none;
++          }
++          .driver-shell{
++            width:100%;
++            min-height:0;
++            border-radius:0;
++            border:none;
++            box-shadow:none;
++          }
++        }
++        </style>
++        """.replace("__CSS_VARS__", css_vars),
++        unsafe_allow_html=True,
++    )

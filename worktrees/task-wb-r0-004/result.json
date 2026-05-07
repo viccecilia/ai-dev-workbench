@@ -1,0 +1,11 @@
+{
+  "task_code": "TASK-WB-R0-004",
+  "round_code": "R000",
+  "status": "codex_done",
+  "summary": "测试 autonomous loop 对 TASK-WB-R0-004 的自动派发、上下文生成、结果回收与验收。",
+  "files_changed": [],
+  "tests_run": [],
+  "test_result": "passed",
+  "lessons_candidate": [],
+  "error_text": ""
+}

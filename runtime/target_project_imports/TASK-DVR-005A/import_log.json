@@ -1,0 +1,15 @@
+{
+  "task": "TASK-DVR-005A",
+  "project_key": "dada_dispatch",
+  "project_root": "C:\\PycharmProjects\\pythonProject - 1\\planfome",
+  "source_dir": "C:\\PycharmProjects\\pythonProject - 1\\planfome\\runtime\\results\\TASK-DVR-005A",
+  "target_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-DVR-005A",
+  "copied_files": [
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-DVR-005A\\logs.txt",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-DVR-005A\\patch.diff",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-DVR-005A\\result.json",
+    "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\TASK-DVR-005A\\verification.json"
+  ],
+  "imported_at": "2026-04-27T19:38:11",
+  "status": "imported"
+}

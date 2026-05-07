@@ -1,0 +1,15 @@
+{
+  "round_id": "ROUND-TEST-002",
+  "status": "blocked",
+  "pipeline": {
+    "execution": {
+      "status": "pending"
+    },
+    "test": {
+      "status": "pending"
+    },
+    "acceptance": {
+      "status": "pending"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "agent_name": "Aider",
+  "repo_url": "https://github.com/Aider-AI/aider",
+  "homepage_url": "",
+  "category": "coding_assistant",
+  "description": "AI pair programming workflow with git-aware code editing.",
+  "core_strengths": [
+    "diff editing",
+    "git workflow",
+    "minimal patching"
+  ],
+  "importable_skills": [
+    "execution",
+    "patching",
+    "review"
+  ],
+  "risk_level": "low",
+  "review_status": "pending",
+  "created_at": "2026-04-27T00:12:48.569362"
+}

@@ -1,0 +1,85 @@
+{
+  "entries": [
+    {
+      "engine": "deepseek_api",
+      "status": "error",
+      "error_type": "connection_error",
+      "message": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+      "response_text": "",
+      "latency_ms": 2042,
+      "timestamp": "2026-05-06T13:17:42"
+    },
+    {
+      "engine": "deepseek_api",
+      "status": "error",
+      "error_type": "connection_error",
+      "message": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+      "response_text": "",
+      "latency_ms": 2046,
+      "timestamp": "2026-05-06T13:17:57"
+    },
+    {
+      "engine": "deepseek_api",
+      "status": "ok",
+      "error_type": "",
+      "message": "API smoke test returned a response.",
+      "response_text": "OK",
+      "latency_ms": 1497,
+      "timestamp": "2026-05-06T13:18:17"
+    },
+    {
+      "engine": "openai_api",
+      "status": "error",
+      "error_type": "connection_error",
+      "message": "HTTPError 400: {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"max_tokens\",\n    \"code\": \"unsupported_parameter\"\n  }\n}",
+      "response_text": "",
+      "latency_ms": 1799,
+      "timestamp": "2026-05-06T13:18:33"
+    },
+    {
+      "engine": "openai_api",
+      "status": "error",
+      "error_type": "connection_error",
+      "message": "HTTPError 400: {\n  \"error\": {\n    \"message\": \"Unsupported value: 'temperature' does not support 0 with this model. Only the default (1) value is supported.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"temperature\",\n    \"code\": \"unsupported_value\"\n  }\n}",
+      "response_text": "",
+      "latency_ms": 1814,
+      "timestamp": "2026-05-06T13:19:46"
+    },
+    {
+      "engine": "openai_api",
+      "status": "ok",
+      "error_type": "",
+      "message": "API smoke test returned a response.",
+      "response_text": "OK",
+      "latency_ms": 1360,
+      "timestamp": "2026-05-06T13:19:59"
+    },
+    {
+      "engine": "deepseek_api",
+      "status": "ok",
+      "error_type": "",
+      "message": "API smoke test returned a response.",
+      "response_text": "OK",
+      "latency_ms": 786,
+      "timestamp": "2026-05-06T13:20:48"
+    },
+    {
+      "engine": "openai_api",
+      "status": "ok",
+      "error_type": "",
+      "message": "API smoke test returned a response.",
+      "response_text": "OK",
+      "latency_ms": 1543,
+      "timestamp": "2026-05-06T13:21:00"
+    },
+    {
+      "engine": "deepseek_api",
+      "status": "ok",
+      "error_type": "",
+      "message": "API smoke test returned a response.",
+      "response_text": "OK",
+      "latency_ms": 791,
+      "timestamp": "2026-05-06T15:08:22"
+    }
+  ]
+}

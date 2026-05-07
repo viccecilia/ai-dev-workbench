@@ -1,0 +1,7 @@
+{
+  "agent_name": "SWE-Agent",
+  "skill_name": "verification",
+  "skill_type": "verification",
+  "prompt_template": "Run tests and validate output after execution.",
+  "workflow_pattern": "execute -> test -> verify"
+}

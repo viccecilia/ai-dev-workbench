@@ -1,0 +1,35 @@
+{
+  "round_id": "ROUND-CODEX-20260506181839",
+  "task_id": "TASK-CODEX-20260506181839",
+  "execution_mode": "codex",
+  "declared_completion": true,
+  "files_changed": [
+    "runtime/test_creation/ui_codex_smoke_marker.txt"
+  ],
+  "commands_run": [
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_TASK_BRIEF.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_ALLOWED_SCOPE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_FORBIDDEN_SCOPE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_ACCEPTANCE.md",
+    "Get-Content -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\CODEX_OUTPUT_CONTRACT.md",
+    "Test-Path -LiteralPath runtime\\test_creation\\ui_codex_smoke_marker.txt; Select-String -Path runtime\\test_creation\\ui_codex_smoke_marker.txt -Pattern \"GOAL-UI-20260506181839\"; Get-Content -LiteralPath runtime\\test_creation\\ui_codex_smoke_marker.txt",
+    "Get-ChildItem -LiteralPath runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output -Recurse -File | Select-Object FullName,Length",
+    "python -B scripts\\codex_result_intake.py --round-id ROUND-CODEX-20260506181839",
+    "python -B -m scripts.codex_verification_generator --round-id ROUND-CODEX-20260506181839 --marker-path runtime\\test_creation\\ui_codex_smoke_marker.txt --expected-marker-content \"ui codex smoke passed\\nGOAL-UI-20260506181839\" --observer-path runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output\\FILE_CHANGES_OBSERVER.json",
+    "python -B -m scripts.round_queue_guard --round-id ROUND-CODEX-20260506181839"
+  ],
+  "tests_run": [
+    "Test-Path -LiteralPath runtime\\test_creation\\ui_codex_smoke_marker.txt; Select-String -Path runtime\\test_creation\\ui_codex_smoke_marker.txt -Pattern \"GOAL-UI-20260506181839\""
+  ],
+  "known_risks": [],
+  "status": "collected",
+  "source_artifacts": {
+    "RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output\\RESULT.json",
+    "PATCH_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output\\PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output\\TEST_OUTPUT.md",
+    "CONCLUSION.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output\\CONCLUSION.md",
+    "ROUND_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-20260506181839\\codex_output\\ROUND_SUMMARY.md"
+  },
+  "intake_status": "collected",
+  "intaked_at": "2026-05-06T18:23:49"
+}

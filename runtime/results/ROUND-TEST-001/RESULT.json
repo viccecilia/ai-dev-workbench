@@ -1,0 +1,16 @@
+{
+  "round_id": "ROUND-TEST-001",
+  "task_id": "TASK-TEST-001",
+  "declared_completion": true,
+  "status": "collected",
+  "files_changed": [
+    "runtime/test_creation/round_test_001_marker.txt"
+  ],
+  "commands_run": [],
+  "tests_run": [
+    "manual dry-run result package validation"
+  ],
+  "known_risks": [],
+  "source_artifacts": {},
+  "collected_at": "2026-05-04T00:00:00"
+}

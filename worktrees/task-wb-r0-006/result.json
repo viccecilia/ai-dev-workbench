@@ -1,0 +1,11 @@
+{
+  "task_code": "TASK-WB-R0-006",
+  "round_code": "R000",
+  "status": "codex_done",
+  "summary": "测试 TASK-WB-R0-006 的自动派发、上下文生成、结果回收与验收。",
+  "files_changed": [],
+  "tests_run": [],
+  "test_result": "passed",
+  "lessons_candidate": [],
+  "error_text": ""
+}

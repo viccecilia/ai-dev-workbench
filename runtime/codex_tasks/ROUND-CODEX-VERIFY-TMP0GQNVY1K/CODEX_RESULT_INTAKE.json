@@ -1,0 +1,17 @@
+{
+  "round_id": "ROUND-CODEX-VERIFY-TMP0GQNVY1K",
+  "status": "collected",
+  "source_dir": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\codex_output",
+  "target_dir": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K",
+  "missing_artifacts": [],
+  "copied_artifacts": [
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\RESULT.json",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\PATCH_SUMMARY.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\TEST_OUTPUT.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\CONCLUSION.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\ROUND_SUMMARY.md",
+    "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\TASK_RESULTS\\TASK-CODEX-UNIT_RESULT.md"
+  ],
+  "result_path": "C:\\Users\\pangv\\AppData\\Local\\Temp\\tmp0gqnvy1k\\results\\ROUND-CODEX-VERIFY-TMP0GQNVY1K\\RESULT.json",
+  "intaked_at": "2026-05-06T22:53:17"
+}

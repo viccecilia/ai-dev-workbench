@@ -1,0 +1,12 @@
+{
+  "active_project": "dada_dispatch",
+  "projects": {
+    "dada_dispatch": {
+      "name": "DaDa Dispatch Platform",
+      "root": "C:/PycharmProjects/pythonProject - 1/planfome",
+      "result_path": "runtime/results",
+      "snapshot_path": "snapshots",
+      "change_history_path": "docs/change_history"
+    }
+  }
+}

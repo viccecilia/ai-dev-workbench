@@ -1,0 +1,44 @@
+TASK-DVR-004 started
+Goal: refactor driver UI shell only, no backend logic changes
+
+Reference inputs used:
+- docs/driver/Driver_UI_DEMO_V1.html
+- docs/driver/DRIVER_FEATURE_BLUEPRINT.md
+- runtime/results/TASK-DVR-003/DRIVER_UI_TOKEN_GAP_REPORT.md
+
+Files changed:
+- portal_driver/main.py
+- portal_driver/styles.py
+- portal_driver/sidebar.py
+- portal_driver/components.py
+
+Shell changes:
+1. Removed desktop sidebar-led shell from active driver entry.
+2. Added mobile phone-frame shell wrapper.
+3. Added mobile status bar.
+4. Added compact mobile topbar with avatar/title/subtitle/action.
+5. Added fixed bottom navigation with five tabs:
+   - current
+   - calendar
+   - upcoming
+   - map
+   - profile
+6. Tightened page container width, spacing, and card rhythm for a mobile layout.
+7. Kept existing page renderers attached without touching task/order/status logic.
+
+Verification notes:
+- AST compile check passed for all changed files.
+- Import check passed for:
+  - portal_driver.main
+  - portal_driver.styles
+  - portal_driver.sidebar
+  - portal_driver.components
+- py_compile was not used for final verification because local __pycache__ write access was denied in this environment.
+
+Guardrails:
+- No database schema changed
+- No API route changed
+- No backend repo logic changed
+- No order lifecycle logic changed
+
+TASK-DVR-004 completed

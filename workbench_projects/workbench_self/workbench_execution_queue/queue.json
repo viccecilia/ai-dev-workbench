@@ -1,0 +1,308 @@
+{
+  "current_round": "",
+  "policy": {
+    "max_rounds_per_run": 1,
+    "stop_on_failure": true,
+    "require_verification": true,
+    "require_acceptance": true
+  },
+  "rounds": [
+    {
+      "id": "ROUND-TEST-001",
+      "status": "accepted",
+      "path": "workbench_execution_queue/ROUND-TEST-001",
+      "depends_on": [],
+      "updated_at": "2026-05-04T12:44:17"
+    },
+    {
+      "id": "ROUND-TEST-002",
+      "status": "blocked",
+      "path": "workbench_execution_queue/ROUND-TEST-002",
+      "depends_on": [
+        "ROUND-TEST-001"
+      ],
+      "updated_at": "2026-05-04T12:45:44"
+    },
+    {
+      "id": "ROUND-TEST-005",
+      "status": "accepted",
+      "path": "workbench_execution_queue/ROUND-TEST-005",
+      "depends_on": [],
+      "task_id": "TASK-TEST-005-MARKER",
+      "execution_mode": "local_safe",
+      "local_safe_target": "runtime/test_creation/round_test_005_marker.txt",
+      "local_safe_content": "ROUND-SYS-005 local safe executor validation passed.",
+      "updated_at": "2026-05-04T14:14:23"
+    },
+    {
+      "id": "ROUND-TEST-006",
+      "status": "accepted",
+      "path": "workbench_execution_queue/ROUND-TEST-006",
+      "depends_on": [],
+      "task_id": "TASK-TEST-006-WRITE-FILE",
+      "execution_mode": "local_action",
+      "action_package_path": "workbench_execution_queue/ROUND-TEST-006/ACTION_PACKAGE.json",
+      "updated_at": "2026-05-04T15:05:04"
+    },
+    {
+      "id": "ROUND-AUTO-001",
+      "round_id": "ROUND-AUTO-001",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-001-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-001",
+      "depends_on": [],
+      "updated_at": "2026-05-04T15:46:17"
+    },
+    {
+      "id": "ROUND-TEST-008",
+      "round_id": "ROUND-TEST-008",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-TEST-008-MULTI",
+      "path": "workbench_execution_queue/ROUND-TEST-008",
+      "depends_on": [],
+      "updated_at": "2026-05-04T16:02:43"
+    },
+    {
+      "id": "ROUND-AUTO-009",
+      "round_id": "ROUND-AUTO-009",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-009-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-009",
+      "depends_on": [],
+      "updated_at": "2026-05-04T16:21:50"
+    },
+    {
+      "id": "ROUND-AUTO-010",
+      "round_id": "ROUND-AUTO-010",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-010-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-010",
+      "depends_on": [],
+      "updated_at": "2026-05-04T16:21:50"
+    },
+    {
+      "id": "ROUND-AUTO-011",
+      "round_id": "ROUND-AUTO-011",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-011-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-011",
+      "depends_on": [],
+      "updated_at": "2026-05-04T16:52:52"
+    },
+    {
+      "id": "ROUND-AUTO-012",
+      "round_id": "ROUND-AUTO-012",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-012-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-012",
+      "depends_on": [],
+      "updated_at": "2026-05-04T16:56:57"
+    },
+    {
+      "id": "ROUND-AUTO-013",
+      "round_id": "ROUND-AUTO-013",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-013-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-013",
+      "depends_on": [],
+      "updated_at": "2026-05-04T17:17:08"
+    },
+    {
+      "id": "ROUND-AUTO-014",
+      "round_id": "ROUND-AUTO-014",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-014-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-014",
+      "depends_on": [],
+      "updated_at": "2026-05-04T17:17:08"
+    },
+    {
+      "id": "ROUND-AUTO-015",
+      "round_id": "ROUND-AUTO-015",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-015-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-015",
+      "depends_on": [],
+      "updated_at": "2026-05-04T17:58:49"
+    },
+    {
+      "id": "ROUND-AUTO-016",
+      "round_id": "ROUND-AUTO-016",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-016-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-016",
+      "depends_on": [],
+      "updated_at": "2026-05-04T17:58:49"
+    },
+    {
+      "id": "ROUND-AUTO-017",
+      "round_id": "ROUND-AUTO-017",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-017-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-017",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:00:04"
+    },
+    {
+      "id": "ROUND-AUTO-018",
+      "round_id": "ROUND-AUTO-018",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-018-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-018",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:00:05"
+    },
+    {
+      "id": "ROUND-AUTO-019",
+      "round_id": "ROUND-AUTO-019",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-019-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-019",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:19:29"
+    },
+    {
+      "id": "ROUND-AUTO-020",
+      "round_id": "ROUND-AUTO-020",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-020-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-020",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:19:29"
+    },
+    {
+      "id": "ROUND-AUTO-021",
+      "round_id": "ROUND-AUTO-021",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-021-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-021",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:32:40"
+    },
+    {
+      "id": "ROUND-AUTO-022",
+      "round_id": "ROUND-AUTO-022",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-022-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-022",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:32:40"
+    },
+    {
+      "id": "ROUND-AUTO-023",
+      "round_id": "ROUND-AUTO-023",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-023-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-023",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:33:11"
+    },
+    {
+      "id": "ROUND-AUTO-024",
+      "round_id": "ROUND-AUTO-024",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-024-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-024",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:33:11"
+    },
+    {
+      "id": "ROUND-AUTO-025",
+      "round_id": "ROUND-AUTO-025",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-025-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-025",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:44:39"
+    },
+    {
+      "id": "ROUND-AUTO-026",
+      "round_id": "ROUND-AUTO-026",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-026-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-026",
+      "depends_on": [],
+      "updated_at": "2026-05-04T18:44:39"
+    },
+    {
+      "id": "ROUND-AUTO-027",
+      "round_id": "ROUND-AUTO-027",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-027-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-027",
+      "depends_on": [],
+      "updated_at": "2026-05-04T19:15:50"
+    },
+    {
+      "id": "ROUND-AUTO-028",
+      "round_id": "ROUND-AUTO-028",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-028-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-028",
+      "depends_on": [],
+      "updated_at": "2026-05-04T19:15:50"
+    },
+    {
+      "id": "ROUND-AUTO-029",
+      "round_id": "ROUND-AUTO-029",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-029-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-029",
+      "depends_on": [],
+      "updated_at": "2026-05-04T19:24:56"
+    },
+    {
+      "id": "ROUND-AUTO-030",
+      "round_id": "ROUND-AUTO-030",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-030-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-030",
+      "depends_on": [],
+      "updated_at": "2026-05-04T19:36:39"
+    },
+    {
+      "id": "ROUND-AUTO-031",
+      "round_id": "ROUND-AUTO-031",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-031-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-031",
+      "depends_on": [],
+      "updated_at": "2026-05-04T19:36:39"
+    },
+    {
+      "id": "ROUND-AUTO-032",
+      "round_id": "ROUND-AUTO-032",
+      "status": "accepted",
+      "execution_mode": "local_action",
+      "task_id": "TASK-AUTO-032-LOCAL-ACTION",
+      "path": "workbench_execution_queue\\ROUND-AUTO-032",
+      "depends_on": [],
+      "updated_at": "2026-05-04T19:56:09"
+    }
+  ]
+}

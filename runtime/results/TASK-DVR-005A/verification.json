@@ -1,0 +1,53 @@
+{
+    "task":  "TASK-DVR-005A",
+    "checks":  [
+                   {
+                       "name":  "UI-only scope",
+                       "status":  "passed",
+                       "details":  "Modified only portal_driver/main.py and portal_driver/styles.py."
+                   },
+                   {
+                       "name":  "Backend untouched",
+                       "status":  "passed",
+                       "details":  "No backend, database, API, dispatch, login, auth token, upload backend, or location backend files changed."
+                   },
+                   {
+                       "name":  "Syntax validation",
+                       "status":  "passed",
+                       "command":  "python ast parse portal_driver/main.py portal_driver/styles.py portal_driver/calendar_page.py",
+                       "details":  "All parsed successfully."
+                   },
+                   {
+                       "name":  "Import validation",
+                       "status":  "passed",
+                       "command":  "PYTHONDONTWRITEBYTECODE=1 python -c import portal_driver.main, portal_driver.styles, portal_driver.calendar_page",
+                       "details":  "Imports succeeded."
+                   },
+                   {
+                       "name":  "Shell wrapping fix",
+                       "status":  "passed",
+                       "details":  "Renderer no longer relies on cross-markdown raw div wrappers; CSS styles the Streamlit block-container as the mobile app shell."
+                   },
+                   {
+                       "name":  "Header top placement",
+                       "status":  "passed",
+                       "details":  "Status bar and topbar are normal top flex items in the shell flow."
+                   },
+                   {
+                       "name":  "Bottom nav placement",
+                       "status":  "passed",
+                       "details":  "Bottom nav is the final shell flex item and does not consume page scroll area."
+                   },
+                   {
+                       "name":  "Scrollable content area",
+                       "status":  "passed",
+                       "details":  "The content wrapper containing driver-mobile-content-start is flex:1 with internal vertical scrolling."
+                   },
+                   {
+                       "name":  "Browser screenshot verification",
+                       "status":  "not_run",
+                       "details":  "No running browser/session was available in this turn; validation was static/import-level."
+                   }
+               ],
+    "generated_at":  "2026-04-27T19:37:04.7049369+09:00"
+}

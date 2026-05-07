@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-R008-BASE-006",
+  "mode": "core",
+  "changed_files": [
+    "scripts/test_local_action_runner_write.py"
+  ],
+  "backup_paths": [
+    "runtime/backups/TASK-R008-BASE-006/20260430_163931/scripts/test_local_action_runner_write.py"
+  ],
+  "before_hash": {
+    "scripts/test_local_action_runner_write.py": "650b280c092f47ae7d61cc2c358913b7a71b09d8dbddb52e27f595e57567f594"
+  },
+  "after_hash": {
+    "scripts/test_local_action_runner_write.py": "c53bc36f2e5da7567d8911738a0b2123e388730ec86040be99e5d124315f4278"
+  },
+  "verified_exists": true
+}

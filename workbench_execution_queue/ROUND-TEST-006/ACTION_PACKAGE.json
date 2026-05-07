@@ -1,0 +1,13 @@
+{
+  "round_id": "ROUND-TEST-006",
+  "task_id": "TASK-TEST-006-WRITE-FILE",
+  "execution_mode": "local_action",
+  "actions": [
+    {
+      "action_id": "ACTION-006-001",
+      "action_type": "write_file",
+      "target_path": "runtime/test_creation/round_test_006_marker.txt",
+      "content": "ROUND-SYS-006 local action registry validation passed."
+    }
+  ]
+}

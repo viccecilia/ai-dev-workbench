@@ -1,0 +1,7 @@
+{
+  "agent_name": "SWE-Agent",
+  "skill_name": "execution",
+  "skill_type": "execution",
+  "prompt_template": "Safely patch code with minimal file changes.",
+  "workflow_pattern": "read -> patch -> validate"
+}

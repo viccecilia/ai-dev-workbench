@@ -1,0 +1,7 @@
+{
+  "agent_name": "Continue",
+  "skill_name": "planning",
+  "skill_type": "planning",
+  "prompt_template": "Break task into executable subtasks before coding.",
+  "workflow_pattern": "analyze -> decompose -> execute"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "dry_run",
+  "reason": "dry-run requested; Codex CLI was not executed",
+  "returncode": null,
+  "stdout": "",
+  "stderr": "",
+  "executed_at": "2026-05-04T20:46:58"
+}

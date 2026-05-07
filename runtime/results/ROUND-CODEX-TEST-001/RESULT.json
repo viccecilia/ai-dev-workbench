@@ -1,0 +1,27 @@
+{
+  "round_id": "ROUND-CODEX-TEST-001",
+  "task_id": "TASK-CODEX-TEST-001-MARKER",
+  "status": "collected",
+  "declared_completion": true,
+  "files_changed": [
+    "runtime/test_creation/codex_test_marker.txt"
+  ],
+  "commands_run": [],
+  "tests_run": [
+    "manual Codex App execution verification"
+  ],
+  "known_risks": [],
+  "source_artifacts": {
+    "task_brief": "runtime/codex_tasks/ROUND-CODEX-TEST-001/CODEX_TASK_BRIEF.md",
+    "allowed_scope": "runtime/codex_tasks/ROUND-CODEX-TEST-001/CODEX_ALLOWED_SCOPE.md",
+    "forbidden_scope": "runtime/codex_tasks/ROUND-CODEX-TEST-001/CODEX_FORBIDDEN_SCOPE.md",
+    "acceptance": "runtime/codex_tasks/ROUND-CODEX-TEST-001/CODEX_ACCEPTANCE.md",
+    "output_contract": "runtime/codex_tasks/ROUND-CODEX-TEST-001/CODEX_OUTPUT_CONTRACT.md",
+    "RESULT.json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-TEST-001\\codex_output\\RESULT.json",
+    "PATCH_SUMMARY.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-TEST-001\\codex_output\\PATCH_SUMMARY.md",
+    "TEST_OUTPUT.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-TEST-001\\codex_output\\TEST_OUTPUT.md",
+    "CONCLUSION.md": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-CODEX-TEST-001\\codex_output\\CONCLUSION.md"
+  },
+  "intake_status": "collected",
+  "intaked_at": "2026-05-05T11:29:45"
+}
