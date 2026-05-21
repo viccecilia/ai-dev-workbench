@@ -1,0 +1,92 @@
+{
+  "schema_version": "r008",
+  "round_id": "ROUND-R070",
+  "status": "passed",
+  "passed": true,
+  "trust_level": "trusted",
+  "evaluated_at": "2026-05-21T10:44:51",
+  "declared_files_changed": [
+    "scripts/failure_containment_system.py",
+    "scripts/runtime_artifact_system.py",
+    "config/failure_containment_policy.json",
+    "memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.json",
+    "memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.md",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_POLICY_SNAPSHOT.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_SIGNALS.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT.json",
+    "runtime/failure_containment/ROUND-R070/CONTAMINATION_ISOLATION.json",
+    "runtime/failure_containment/ROUND-R070/CHAIN_FAILURE_PREVENTION.json",
+    "runtime/failure_containment/ROUND-R070/CONTAINMENT_REPLAY.json",
+    "runtime/failure_containment/ROUND-R070/CONTAINMENT_EVIDENCE_ARCHIVE.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.md",
+    "runtime/failure_containment/ROUND-R070/containment_replay/REPLAY_STEPS.json",
+    "runtime/failure_containment/ROUND-R070/quarantine/CONTAINED_SIGNALS.json"
+  ],
+  "observed_files_changed": [
+    "scripts/failure_containment_system.py",
+    "scripts/runtime_artifact_system.py",
+    "config/failure_containment_policy.json",
+    "memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.json",
+    "memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.md",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_POLICY_SNAPSHOT.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_SIGNALS.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT.json",
+    "runtime/failure_containment/ROUND-R070/CONTAMINATION_ISOLATION.json",
+    "runtime/failure_containment/ROUND-R070/CHAIN_FAILURE_PREVENTION.json",
+    "runtime/failure_containment/ROUND-R070/CONTAINMENT_REPLAY.json",
+    "runtime/failure_containment/ROUND-R070/CONTAINMENT_EVIDENCE_ARCHIVE.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.json",
+    "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.md",
+    "runtime/failure_containment/ROUND-R070/containment_replay/REPLAY_STEPS.json",
+    "runtime/failure_containment/ROUND-R070/quarantine/CONTAINED_SIGNALS.json"
+  ],
+  "observer_selection": {
+    "status": "selected",
+    "source": "round_scoped_codex_output",
+    "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-R070\\codex_output\\OBSERVER_FILE_CHANGES.json",
+    "rejected": []
+  },
+  "comparison": {
+    "matches": true,
+    "missing_from_observer": [],
+    "missing_from_result": []
+  },
+  "detections": {
+    "fake_result_detected": false,
+    "fake_verification_detected": false,
+    "observer_mismatch_detected": false,
+    "result_mismatch_detected": false
+  },
+  "checks": {
+    "result_exists": true,
+    "result_json_valid": true,
+    "result_round_matches": true,
+    "result_declares_completion": true,
+    "result_status_not_failed": true,
+    "observer_evidence_selected": true,
+    "observer_round_matches": true,
+    "observer_has_task_changes": true,
+    "observer_priority_used": true,
+    "result_matches_observer": true,
+    "verification_exists": true,
+    "verification_json_valid": true,
+    "verification_round_matches": true,
+    "verification_passed": true,
+    "verification_checks_passed": true,
+    "runtime_round_consistent": true,
+    "runtime_final_consistent": true,
+    "fake_result_not_detected": true,
+    "fake_verification_not_detected": true,
+    "observer_mismatch_not_detected": true
+  },
+  "reasons": [],
+  "evidence": {
+    "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\RESULT.json",
+    "verification": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\VERIFICATION_RESULT.json",
+    "observer": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\codex_tasks\\ROUND-R070\\codex_output\\OBSERVER_FILE_CHANGES.json",
+    "runtime_state": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\RUNTIME_ROUND_STATE.json",
+    "bundle_json": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\result_trust\\ROUND-R070\\EVIDENCE_BUNDLE.json",
+    "bundle_markdown": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\result_trust\\ROUND-R070\\EVIDENCE_BUNDLE.md"
+  }
+}

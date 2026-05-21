@@ -1,0 +1,30 @@
+{
+  "schema_version": "r070_containment_replay",
+  "round_id": "ROUND-R070",
+  "generated_at": "2026-05-21T10:36:45",
+  "status": "passed",
+  "passed": true,
+  "replay_dir": "runtime/failure_containment/ROUND-R070/containment_replay",
+  "steps": [
+    {
+      "step": "load_failure_signals",
+      "status": "passed"
+    },
+    {
+      "step": "apply_containment_decision",
+      "status": "passed",
+      "level": "isolate"
+    },
+    {
+      "step": "write_quarantine_evidence",
+      "status": "passed",
+      "target": "runtime/failure_containment/ROUND-R070/quarantine"
+    },
+    {
+      "step": "verify_no_production_mutation",
+      "status": "passed"
+    }
+  ],
+  "replay_consistent": true,
+  "production_business_runtime_mutation": false
+}

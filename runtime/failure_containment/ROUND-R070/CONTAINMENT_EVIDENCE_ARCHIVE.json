@@ -1,0 +1,27 @@
+{
+  "schema_version": "r070_containment_evidence_archive",
+  "round_id": "ROUND-R070",
+  "generated_at": "2026-05-21T10:36:45",
+  "evidence": [
+    {
+      "name": "policy",
+      "path": "config/failure_containment_policy.json"
+    },
+    {
+      "name": "containment",
+      "path": "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT.json"
+    },
+    {
+      "name": "isolation",
+      "path": "runtime/failure_containment/ROUND-R070/CONTAMINATION_ISOLATION.json"
+    },
+    {
+      "name": "chain_prevention",
+      "path": "runtime/failure_containment/ROUND-R070/CHAIN_FAILURE_PREVENTION.json"
+    },
+    {
+      "name": "replay",
+      "path": "runtime/failure_containment/ROUND-R070/CONTAINMENT_REPLAY.json"
+    }
+  ]
+}

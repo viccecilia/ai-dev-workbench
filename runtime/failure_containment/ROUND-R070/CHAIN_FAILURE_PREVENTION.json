@@ -1,0 +1,10 @@
+{
+  "schema_version": "r070_chain_failure_prevention",
+  "round_id": "ROUND-R070",
+  "generated_at": "2026-05-21T10:36:45",
+  "status": "blocking_recommended",
+  "block_new_rounds": true,
+  "require_operator_review": true,
+  "reason": "Containment level requires preventing chained execution.",
+  "enforcement_mode": "evidence_only"
+}

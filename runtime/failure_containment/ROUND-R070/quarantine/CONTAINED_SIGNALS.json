@@ -1,0 +1,22 @@
+{
+  "signals": [
+    {
+      "signal": "runtime_file_count_drift",
+      "severity": "medium",
+      "source": "runtime/live_runtime_constraints/ROUND-R069/DRIFT_DETECTION.json",
+      "reason": "archive_or_cleanup_runtime_evidence"
+    },
+    {
+      "signal": "runtime_size_drift",
+      "severity": "medium",
+      "source": "runtime/live_runtime_constraints/ROUND-R069/DRIFT_DETECTION.json",
+      "reason": "throttle_new_rounds_until_runtime_cleanup_review"
+    },
+    {
+      "signal": "throttling_active",
+      "severity": "medium",
+      "source": "runtime/live_runtime_constraints/ROUND-R069/ADAPTIVE_RUNTIME_THROTTLING.json",
+      "reason": "Runtime throttling is cautious."
+    }
+  ]
+}

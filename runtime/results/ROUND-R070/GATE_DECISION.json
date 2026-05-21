@@ -1,0 +1,97 @@
+{
+  "schema_version": "r004",
+  "round_id": "ROUND-R070",
+  "gate_status": "pass",
+  "acceptance_status": "accepted",
+  "accepted": true,
+  "passed": true,
+  "next_allowed_action": "start_next_ready_round",
+  "merged_at": "2026-05-21T10:44:53",
+  "checks": {
+    "result_exists": true,
+    "result_round_matches": true,
+    "declared_completion": true,
+    "verification_exists": true,
+    "verification_round_matches": true,
+    "verification_passed": true,
+    "verification_checks_passed": true,
+    "scope_exists": true,
+    "scope_round_matches": true,
+    "scope_passed": true,
+    "all_changes_within_allowed_scope": true,
+    "forbidden_scope_clean": true,
+    "no_out_of_scope_changes": true,
+    "no_forbidden_changes": true,
+    "result_trust_exists": true,
+    "result_trust_round_matches": true,
+    "result_trust_passed": true
+  },
+  "inputs": {
+    "result": {
+      "status": "passed",
+      "passed": true,
+      "checks": {
+        "result_exists": true,
+        "result_round_matches": true,
+        "declared_completion": true
+      },
+      "reasons": [],
+      "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\RESULT.json"
+    },
+    "verification": {
+      "status": "passed",
+      "passed": true,
+      "checks": {
+        "verification_exists": true,
+        "verification_round_matches": true,
+        "verification_passed": true,
+        "verification_checks_passed": true
+      },
+      "reasons": [],
+      "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\VERIFICATION_RESULT.json"
+    },
+    "scope": {
+      "status": "passed",
+      "passed": true,
+      "checks": {
+        "scope_exists": true,
+        "scope_round_matches": true,
+        "scope_passed": true,
+        "all_changes_within_allowed_scope": true,
+        "forbidden_scope_clean": true,
+        "no_out_of_scope_changes": true,
+        "no_forbidden_changes": true
+      },
+      "reasons": [],
+      "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\SCOPE_CHECK.json",
+      "out_of_scope_changes": [],
+      "forbidden_changes": []
+    },
+    "result_trust": {
+      "status": "passed",
+      "passed": true,
+      "checks": {
+        "result_trust_exists": true,
+        "result_trust_round_matches": true,
+        "result_trust_passed": true
+      },
+      "reasons": [],
+      "path": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\RESULT_TRUST.json",
+      "detections": {
+        "fake_result_detected": false,
+        "fake_verification_detected": false,
+        "observer_mismatch_detected": false,
+        "result_mismatch_detected": false
+      }
+    }
+  },
+  "reasons": [],
+  "paths": {
+    "result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\RESULT.json",
+    "verification": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\VERIFICATION_RESULT.json",
+    "scope": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\SCOPE_CHECK.json",
+    "result_trust": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\RESULT_TRUST.json",
+    "gate_decision": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\GATE_DECISION.json",
+    "acceptance_result": "C:\\PycharmProjects\\AI_dev_workbench_v4_slim\\runtime\\results\\ROUND-R070\\ACCEPTANCE_RESULT.json"
+  }
+}

@@ -1,0 +1,2420 @@
+{
+  "schema_version": "r010",
+  "round_id": "ROUND-R070",
+  "created_at": "2026-05-21T10:44:54",
+  "archive_dir": "runtime/artifacts/ROUND-R070",
+  "required_evidence": {
+    "checks": {
+      "result": true,
+      "verification": true,
+      "scope": true,
+      "gate": true
+    },
+    "missing": [],
+    "passed": true
+  },
+  "file_count": 400,
+  "total_bytes": 2490914,
+  "files": [
+    {
+      "source_path": "config/action_permission_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/action_permission_policy.json",
+      "size_bytes": 1814,
+      "sha256": "ffb17eaa9c38ba5fd44cbae0a0f578bd9fa36469ecf736e76d5d5c6ff2e8f163"
+    },
+    {
+      "source_path": "config/action_registry.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/action_registry.json",
+      "size_bytes": 4661,
+      "sha256": "3cc1bcc83403bcc5bce44b6699ae1e8ed877ce88ee59ae4c6f76397c24d85235"
+    },
+    {
+      "source_path": "config/ai_cto_foundation_config.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/ai_cto_foundation_config.json",
+      "size_bytes": 342,
+      "sha256": "7db1b2033e23eb6e047154e541f6c845dfbf8a724bc98862ba95ef616bdae627"
+    },
+    {
+      "source_path": "config/autonomous_execution_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/autonomous_execution_policy.json",
+      "size_bytes": 2257,
+      "sha256": "d6805bcba57b8a6901694cf9ac10f9be91599c814dfa710bf692bf3bf47c0fef"
+    },
+    {
+      "source_path": "config/autonomous_retry_engine_config.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/autonomous_retry_engine_config.json",
+      "size_bytes": 682,
+      "sha256": "76c233cc0027a1728b05f6029a8026a3faa4c724cfcbf04a98daf7062bcaf484"
+    },
+    {
+      "source_path": "config/cognitive_gate_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/cognitive_gate_policy.json",
+      "size_bytes": 571,
+      "sha256": "db08e09490f6a7f8036103139ca45a2c9ea187f956faf4ad3e0e285ecbf15290"
+    },
+    {
+      "source_path": "config/cognitive_queue_runner_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/cognitive_queue_runner_policy.json",
+      "size_bytes": 796,
+      "sha256": "61c735bd0c19d3e7ed86d4d61158d4879a35dae71084a25b1acd2ff8dd4f10f9"
+    },
+    {
+      "source_path": "config/cognitive_runtime_governance_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/cognitive_runtime_governance_policy.json",
+      "size_bytes": 725,
+      "sha256": "94a51e2bfea398fedc7a2ef61b8e08b75b3662d5e6f1ce246951fb46a8ba002d"
+    },
+    {
+      "source_path": "config/dynamic_tool_routing_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/dynamic_tool_routing_policy.json",
+      "size_bytes": 3134,
+      "sha256": "7c134c6a447e28cb3403dbcf9e43d47cfdac702a6dd495a2f7f26093007cade8"
+    },
+    {
+      "source_path": "config/execution_sandbox_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/execution_sandbox_policy.json",
+      "size_bytes": 884,
+      "sha256": "f3d12809cd189e4c539e51e4389fd5a153e6799ea80892373e2140be3372514f"
+    },
+    {
+      "source_path": "config/failure_containment_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/failure_containment_policy.json",
+      "size_bytes": 767,
+      "sha256": "0dc5203e2a1479929e29731cc5dac4963ac572140bd2d5b2703eb9f4f54dffc1"
+    },
+    {
+      "source_path": "config/intelligent_recovery_orchestration_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/intelligent_recovery_orchestration_policy.json",
+      "size_bytes": 1720,
+      "sha256": "6732bb467aa076b876377670743de2c2f0682b04340538b64da3de09aef74798"
+    },
+    {
+      "source_path": "config/live_cognitive_routing_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/live_cognitive_routing_policy.json",
+      "size_bytes": 1002,
+      "sha256": "e8d1a521d970dc8073a2cbff77914dbd3cdaf5ad01007f42317cf384bc60f95f"
+    },
+    {
+      "source_path": "config/live_multi_agent_orchestration_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/live_multi_agent_orchestration_policy.json",
+      "size_bytes": 745,
+      "sha256": "0f2cb2ef433e0a1f321a47fee348257cb8e33095cfd9a4b96e60a92e96bd3079"
+    },
+    {
+      "source_path": "config/live_runtime_constraints_policy.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/live_runtime_constraints_policy.json",
+      "size_bytes": 857,
+      "sha256": "19bad2bdf4844d10bc5ed61c494d81c556e333f45663fe206b19144745caa9e6"
+    },
+    {
+      "source_path": "config/recovery_action_executor_config.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/recovery_action_executor_config.json",
+      "size_bytes": 834,
+      "sha256": "eb94a4d1a46dcd2486ef1506ebda4d4d469623a00218ae98db8e7f876b0d5f4b"
+    },
+    {
+      "source_path": "config/runtime_stability_config.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/runtime_stability_config.json",
+      "size_bytes": 642,
+      "sha256": "f4d8728e5451a9ed8f83d1b36c4de6d561e32f6533e7e8c4e3925542f2360684"
+    },
+    {
+      "source_path": "config/stable_ai_engineering_loop_config.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/config/stable_ai_engineering_loop_config.json",
+      "size_bytes": 548,
+      "sha256": "25b0b1911f66a8c1c33f0843361ab7fdd2c48882d1830fc514dd9b5bdd9a309a"
+    },
+    {
+      "source_path": "memory/action_system/ACTION_PERMISSION_POLICY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/action_system/ACTION_PERMISSION_POLICY.md",
+      "size_bytes": 993,
+      "sha256": "2bf04df3791c0007d59ac96300d6723793ff7c081e08e387fe0a3ce07691213b"
+    },
+    {
+      "source_path": "memory/action_system/ACTION_PERMISSION_RESULT_ROUND-R062.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/action_system/ACTION_PERMISSION_RESULT_ROUND-R062.json",
+      "size_bytes": 10091,
+      "sha256": "468a2ca5aec9b46210c9fba1a01a8bb3c697e2bf7f1e7f0a01b6b8a2453653e6"
+    },
+    {
+      "source_path": "memory/action_system/ACTION_PERMISSION_RESULT_ROUND-R062.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/action_system/ACTION_PERMISSION_RESULT_ROUND-R062.md",
+      "size_bytes": 1652,
+      "sha256": "ecbbbab08a3a6a32a884b708db4a2160c61f7b4f64cacb88ee1ffe9dec51ee32"
+    },
+    {
+      "source_path": "memory/action_system/ACTION_REGISTRY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/action_system/ACTION_REGISTRY.md",
+      "size_bytes": 3649,
+      "sha256": "98e211ef9e3ea37c57fc2b2ed17687a9411e9210b25bdd6e2a7a5d940c28c1ee"
+    },
+    {
+      "source_path": "memory/action_system/CONTROLLED_ACTION_BINDING_ROUND-R061.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/action_system/CONTROLLED_ACTION_BINDING_ROUND-R061.json",
+      "size_bytes": 8222,
+      "sha256": "47f818d3e51d7478ddee09a228f2d9aa6fe39b29d5a2d951af4ab8e616c44894"
+    },
+    {
+      "source_path": "memory/action_system/CONTROLLED_ACTION_BINDING_ROUND-R061.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/action_system/CONTROLLED_ACTION_BINDING_ROUND-R061.md",
+      "size_bytes": 767,
+      "sha256": "3b09360569a9fc17404e58e0ece287fc3f545dcfcbb9a058f0ae4195ef762116"
+    },
+    {
+      "source_path": "memory/agent_debates/ROUND-R039_DEBATE_ARCHIVE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/agent_debates/ROUND-R039_DEBATE_ARCHIVE.json",
+      "size_bytes": 7635,
+      "sha256": "323fe2a8ac2b2537f1eb75d2ece80040fb43d3fea7e8a4bb1bbd078cd0c59391"
+    },
+    {
+      "source_path": "memory/agent_debates/ROUND-R039_DEBATE_ARCHIVE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/agent_debates/ROUND-R039_DEBATE_ARCHIVE.md",
+      "size_bytes": 1208,
+      "sha256": "697c874f915adc54575b5aca884e93a19b5504f0f149bd8b96ec227342ac7b1d"
+    },
+    {
+      "source_path": "memory/agents/AGENT_DISCUSSION_PROTOCOL_R024.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/agents/AGENT_DISCUSSION_PROTOCOL_R024.md",
+      "size_bytes": 468,
+      "sha256": "b172e6ee745ac4ec9b3bb0cb394d1f6e461cdfae143e42e5cbea7ebada0a064c"
+    },
+    {
+      "source_path": "memory/agents/MULTI_AGENT_REGISTRY_R023.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/agents/MULTI_AGENT_REGISTRY_R023.json",
+      "size_bytes": 1582,
+      "sha256": "82d6ce3bcc536ae36b0526a50bcba5d7811e2f09006a3245c46a94b498e2cd41"
+    },
+    {
+      "source_path": "memory/agents/MULTI_AGENT_REGISTRY_R023.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/agents/MULTI_AGENT_REGISTRY_R023.md",
+      "size_bytes": 1092,
+      "sha256": "80276f65ce48537b4ce8e9187846348fecf29bf554701ad4ca27f0c02ab7094e"
+    },
+    {
+      "source_path": "memory/ai_cto/AI_CTO_FOUNDATION_RESULT_R030.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/AI_CTO_FOUNDATION_RESULT_R030.json",
+      "size_bytes": 1073,
+      "sha256": "a13403071f276d6f5b91aa9f7ccbe817e975e7aeddf20125b098d30ac163b13c"
+    },
+    {
+      "source_path": "memory/ai_cto/AI_CTO_FOUNDATION_RESULT_R030.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/AI_CTO_FOUNDATION_RESULT_R030.md",
+      "size_bytes": 1124,
+      "sha256": "0835ade17d6818866f4a1dd79cb1423b65f6300be97d62dae4b04942d5f854cc"
+    },
+    {
+      "source_path": "memory/ai_cto/AI_CTO_RUNTIME_ORCHESTRATION_R030.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/AI_CTO_RUNTIME_ORCHESTRATION_R030.json",
+      "size_bytes": 1404,
+      "sha256": "99830c88b8b8a8f0c8865825b0d8a2812208aa409afbfa9941ae8b38f6455884"
+    },
+    {
+      "source_path": "memory/ai_cto/AI_CTO_RUNTIME_ORCHESTRATION_R030.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/AI_CTO_RUNTIME_ORCHESTRATION_R030.md",
+      "size_bytes": 1459,
+      "sha256": "904a1ea5aa24ee044a5245e178fa255d8d114d48a391322fe1fd5508c173928b"
+    },
+    {
+      "source_path": "memory/ai_cto/AUTONOMOUS_GOVERNANCE_R030.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/AUTONOMOUS_GOVERNANCE_R030.json",
+      "size_bytes": 1113,
+      "sha256": "6f840e754c28bc0966468ce6fe5facb4f0054a30d91711fb2d32cb6ccdec4976"
+    },
+    {
+      "source_path": "memory/ai_cto/AUTONOMOUS_GOVERNANCE_R030.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/AUTONOMOUS_GOVERNANCE_R030.md",
+      "size_bytes": 1161,
+      "sha256": "50a7c037a36a048dd14910e34f4ca9986d69e799cc17adc42bff047937964db2"
+    },
+    {
+      "source_path": "memory/ai_cto/LONG_TERM_EVOLUTION_PLAN_R030.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/LONG_TERM_EVOLUTION_PLAN_R030.json",
+      "size_bytes": 1358,
+      "sha256": "37b7399f3e1ccf4b36bd1d5ccf449944309016834eae3ace7856b60bd166d921"
+    },
+    {
+      "source_path": "memory/ai_cto/LONG_TERM_EVOLUTION_PLAN_R030.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/LONG_TERM_EVOLUTION_PLAN_R030.md",
+      "size_bytes": 1409,
+      "sha256": "7bc3e3b593f689dbf3f35befc2a396c300151318860eb4683a2f1c1fa2bf7fa1"
+    },
+    {
+      "source_path": "memory/ai_cto/ORGANIZATION_MEMORY_R030.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/ORGANIZATION_MEMORY_R030.json",
+      "size_bytes": 1462,
+      "sha256": "5f3e51c8449802dd0b73b93566b2d2031d51778301e55b0143ff9a6271674d86"
+    },
+    {
+      "source_path": "memory/ai_cto/ORGANIZATION_MEMORY_R030.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/ORGANIZATION_MEMORY_R030.md",
+      "size_bytes": 1508,
+      "sha256": "ff5dac5a5f40636ca047064c77e6ed98c2328c885da3c8dc26af3176a17647dc"
+    },
+    {
+      "source_path": "memory/ai_cto/STRATEGIC_PLANNING_R030.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/STRATEGIC_PLANNING_R030.json",
+      "size_bytes": 1441,
+      "sha256": "adf747d6f8111498134dd5fe13bfeb6c5babc8978fd8a0e2c0e96bd30d3f20d3"
+    },
+    {
+      "source_path": "memory/ai_cto/STRATEGIC_PLANNING_R030.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_cto/STRATEGIC_PLANNING_R030.md",
+      "size_bytes": 1486,
+      "sha256": "34c3049f019ecff5985a867d9dacf5df4a8e0c11df63c022ceb06633a414e676"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v1/AI_CTO_DECISION_ENGINE_R050.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v1/AI_CTO_DECISION_ENGINE_R050.json",
+      "size_bytes": 909,
+      "sha256": "4060c0b963af0d63af2840bbcd90de3056818fb76447d231b8796388269609b2"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v1/AI_SOFTWARE_ORGANIZATION_V1_RESULT_R050.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v1/AI_SOFTWARE_ORGANIZATION_V1_RESULT_R050.json",
+      "size_bytes": 1687,
+      "sha256": "fd40485b83b4d38c9944f7d70d555ad999118ff27e66c27b587f8914af34327a"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v1/AI_SOFTWARE_ORGANIZATION_V1_RESULT_R050.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v1/AI_SOFTWARE_ORGANIZATION_V1_RESULT_R050.md",
+      "size_bytes": 1344,
+      "sha256": "5d534787b97393a0c8a6b9a013bffeccd30ae707fd68c39a82fcc2acbab3ac1e"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v1/COGNITIVE_ROUTING_R050.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v1/COGNITIVE_ROUTING_R050.json",
+      "size_bytes": 1655,
+      "sha256": "1e804539f26d9d1b7e3806a92b33dd83d235a6b5eb405d88fbe27fe32b3c669c"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v2/AI_CTO_DECISION_RUNTIME_R060.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v2/AI_CTO_DECISION_RUNTIME_R060.json",
+      "size_bytes": 773,
+      "sha256": "b1de00969d066f63bc56c695614f09a8357ac85255832df3f4c472081c66aba1"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v2/AI_SOFTWARE_ORGANIZATION_V2_RESULT_R060.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v2/AI_SOFTWARE_ORGANIZATION_V2_RESULT_R060.json",
+      "size_bytes": 1873,
+      "sha256": "ed7d777095ffc44cdb37a3ed15a8f464ccaa6e5afe2cfd060e488711b6bf2482"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v2/AI_SOFTWARE_ORGANIZATION_V2_RESULT_R060.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v2/AI_SOFTWARE_ORGANIZATION_V2_RESULT_R060.md",
+      "size_bytes": 1445,
+      "sha256": "02d0b8e0c68450d265a7d37cf0a51e9d65931536962020d801968ef024163953"
+    },
+    {
+      "source_path": "memory/ai_software_organization_v2/ORGANIZATION_WIDE_COGNITIVE_INTEGRATION_R060.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/ai_software_organization_v2/ORGANIZATION_WIDE_COGNITIVE_INTEGRATION_R060.json",
+      "size_bytes": 2725,
+      "sha256": "43c66d70fc779c3c2705dab71bade09e2697e2240cda9be2bfb24849ea3fdc75"
+    },
+    {
+      "source_path": "memory/architecture_review/ARCHITECTURE_RECOMMENDATIONS_R048.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/ARCHITECTURE_RECOMMENDATIONS_R048.json",
+      "size_bytes": 1125,
+      "sha256": "87d2772d74883a0b26cbadfe1a0990d81324e0d302b787082804398bf70791f4"
+    },
+    {
+      "source_path": "memory/architecture_review/ARCHITECTURE_RECOMMENDATIONS_R048.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/ARCHITECTURE_RECOMMENDATIONS_R048.md",
+      "size_bytes": 1180,
+      "sha256": "dec4c79b3b901cc6e8e59976d9c1a5d2eacf433631b150a243d7daffb4777ce4"
+    },
+    {
+      "source_path": "memory/architecture_review/ARCHITECTURE_REVIEW_R048.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/ARCHITECTURE_REVIEW_R048.json",
+      "size_bytes": 1378,
+      "sha256": "f5ea4e073708b92b94445c51420ccb8e34210af68cb24846952c771602c4d78d"
+    },
+    {
+      "source_path": "memory/architecture_review/ARCHITECTURE_REVIEW_R048.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/ARCHITECTURE_REVIEW_R048.md",
+      "size_bytes": 1424,
+      "sha256": "7a41984fa11df979f2813c956d948f4878b6cc6a2a3730522c13c656495040f4"
+    },
+    {
+      "source_path": "memory/architecture_review/AUTONOMOUS_ARCHITECTURE_REVIEW_RESULT_R048.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/AUTONOMOUS_ARCHITECTURE_REVIEW_RESULT_R048.json",
+      "size_bytes": 1003,
+      "sha256": "1a77ea2626c34684fcc716f409dde7ac5d5536aab7058183ddf63273daad1a74"
+    },
+    {
+      "source_path": "memory/architecture_review/AUTONOMOUS_ARCHITECTURE_REVIEW_RESULT_R048.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/AUTONOMOUS_ARCHITECTURE_REVIEW_RESULT_R048.md",
+      "size_bytes": 1067,
+      "sha256": "5b74618fcaf7a88fd99bc5421f54d95c401d4afb6dccee1bd88a9bb80b91b71e"
+    },
+    {
+      "source_path": "memory/architecture_review/MAINTAINABILITY_SCORING_R048.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/MAINTAINABILITY_SCORING_R048.json",
+      "size_bytes": 415,
+      "sha256": "e5c268f3701bfd1178ce9bda0f7d2024f9946a958c7e49cc20aea2adca598643"
+    },
+    {
+      "source_path": "memory/architecture_review/MAINTAINABILITY_SCORING_R048.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/MAINTAINABILITY_SCORING_R048.md",
+      "size_bytes": 465,
+      "sha256": "2bb8eb3aac496d2e2e343a2c20108ea4b3eb9957df78bdbf37cf15858de0a24e"
+    },
+    {
+      "source_path": "memory/architecture_review/RUNTIME_ARCHITECTURE_RISK_R048.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/RUNTIME_ARCHITECTURE_RISK_R048.json",
+      "size_bytes": 895,
+      "sha256": "cb28b9b5386506f3c1cf9ae658d4147ea1687a1271cc505384fcb7f20b65a303"
+    },
+    {
+      "source_path": "memory/architecture_review/RUNTIME_ARCHITECTURE_RISK_R048.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/RUNTIME_ARCHITECTURE_RISK_R048.md",
+      "size_bytes": 947,
+      "sha256": "1186fe68d33c7e8782337bd49e5a40fde4d8c1e3012676d941c10a801abf60b9"
+    },
+    {
+      "source_path": "memory/architecture_review/SCALABILITY_ANALYSIS_R048.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/SCALABILITY_ANALYSIS_R048.json",
+      "size_bytes": 528,
+      "sha256": "485be85b388f40e3f32f292abbbdb4dc020daed2bbc81b81782318e57c1698f5"
+    },
+    {
+      "source_path": "memory/architecture_review/SCALABILITY_ANALYSIS_R048.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/architecture_review/SCALABILITY_ANALYSIS_R048.md",
+      "size_bytes": 575,
+      "sha256": "3276c599909c1fbf41fda802ea622c90034bbea613720bf79888304d0f602a54"
+    },
+    {
+      "source_path": "memory/audit_backfill/ROUND-R024_AUDIT_BACKFILL_REPORT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/audit_backfill/ROUND-R024_AUDIT_BACKFILL_REPORT.json",
+      "size_bytes": 8081,
+      "sha256": "c7b9987298a1319723f14c0ccdf3d84af1e6a3a69c37bd95e09da2cc7e1b8d75"
+    },
+    {
+      "source_path": "memory/audit_backfill/ROUND-R024_AUDIT_BACKFILL_REPORT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/audit_backfill/ROUND-R024_AUDIT_BACKFILL_REPORT.md",
+      "size_bytes": 384,
+      "sha256": "fc14fc8eebcd54c4566162b2a9d328c3cba605b6f06bd5d76e651195d7a105e0"
+    },
+    {
+      "source_path": "memory/autonomous_planning/AUTONOMOUS_PLANNING_RESULT_R028.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/AUTONOMOUS_PLANNING_RESULT_R028.json",
+      "size_bytes": 1290,
+      "sha256": "f40622c84aad8d7390b97215508e87646c581f39a90f49873d9b3773f6840d2c"
+    },
+    {
+      "source_path": "memory/autonomous_planning/AUTONOMOUS_ROADMAP_R028.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/AUTONOMOUS_ROADMAP_R028.json",
+      "size_bytes": 2249,
+      "sha256": "d7c4f38ba27acba4bc376b06f2a47d5fdf64ce1718a6f4f695212464c584a219"
+    },
+    {
+      "source_path": "memory/autonomous_planning/AUTONOMOUS_ROADMAP_R028.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/AUTONOMOUS_ROADMAP_R028.md",
+      "size_bytes": 448,
+      "sha256": "fda96abd4da3ef0a99375a2e44ffebf3cdac08883f91a1b8f82bc37f00e72b44"
+    },
+    {
+      "source_path": "memory/autonomous_planning/CAPABILITY_GAP_ANALYSIS_R028.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/CAPABILITY_GAP_ANALYSIS_R028.json",
+      "size_bytes": 2625,
+      "sha256": "1f2be1972f645af9f466cd2748cdc38bc1f01f5aaa9ddff533d184315f9d7455"
+    },
+    {
+      "source_path": "memory/autonomous_planning/CAPABILITY_GAP_ANALYSIS_R028.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/CAPABILITY_GAP_ANALYSIS_R028.md",
+      "size_bytes": 378,
+      "sha256": "9db6916b4fcbb1c230c9a2f6e7b722eafb4a2820888d60fc884d3fc0ebedccd3"
+    },
+    {
+      "source_path": "memory/autonomous_planning/NEXT_ROUND_PLAN_R028.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/NEXT_ROUND_PLAN_R028.json",
+      "size_bytes": 1160,
+      "sha256": "ffbc1dca9b42cfa1ac0469f2e01a610597dc42067b32968a4b61e36c3bda7f91"
+    },
+    {
+      "source_path": "memory/autonomous_planning/NEXT_ROUND_PLAN_R028.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/NEXT_ROUND_PLAN_R028.md",
+      "size_bytes": 732,
+      "sha256": "c4dcdc9487b94ed61c2f37418c5b8a46c977d43aafa9fdbffd6d8a36e130bdb8"
+    },
+    {
+      "source_path": "memory/autonomous_planning/PLANNING_CONFIDENCE_R028.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/PLANNING_CONFIDENCE_R028.json",
+      "size_bytes": 440,
+      "sha256": "d7185f9dc04f4bde6afe7546f532390644ef802fa80b4ac0cab640c686c749dc"
+    },
+    {
+      "source_path": "memory/autonomous_planning/PLANNING_CONFIDENCE_R028.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/PLANNING_CONFIDENCE_R028.md",
+      "size_bytes": 389,
+      "sha256": "c652ea5129a6e2cfd71dfb2c46d368efc43a1f4c7e04054ce2a29596e51d1971"
+    },
+    {
+      "source_path": "memory/autonomous_planning/TECHNICAL_DEBT_ANALYSIS_R028.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/TECHNICAL_DEBT_ANALYSIS_R028.json",
+      "size_bytes": 16589,
+      "sha256": "7f0cddac44481fddacbe6e284b80513970f810f1246569014a439215878dab5d"
+    },
+    {
+      "source_path": "memory/autonomous_planning/TECHNICAL_DEBT_ANALYSIS_R028.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/autonomous_planning/TECHNICAL_DEBT_ANALYSIS_R028.md",
+      "size_bytes": 362,
+      "sha256": "bd863aec0539b411475724ee1ffdc00ceb589056c64f8cf193f4c142229d1419"
+    },
+    {
+      "source_path": "memory/capability/archive/CAPABILITY_REVIEW_ROUND-R014.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/archive/CAPABILITY_REVIEW_ROUND-R014.json",
+      "size_bytes": 9498,
+      "sha256": "144994fdcdce2198d8ec139aaeeb0d11fe55107d1d8b0b82e7e5ac7fe3046016"
+    },
+    {
+      "source_path": "memory/capability/archive/CAPABILITY_REVIEW_ROUND-R014.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/archive/CAPABILITY_REVIEW_ROUND-R014.md",
+      "size_bytes": 4986,
+      "sha256": "7d1f2072b5661fb30a708fe6862ada501a0f0acd54c98e3e0c09dfd989622e97"
+    },
+    {
+      "source_path": "memory/capability/CAPABILITY_GRAPH_QUERY_R026.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/CAPABILITY_GRAPH_QUERY_R026.json",
+      "size_bytes": 2598,
+      "sha256": "5ffbb3e479c5339de442b983bb9a436f2152138ddfdc7c2641cbe2c1e83c9c03"
+    },
+    {
+      "source_path": "memory/capability/CAPABILITY_GRAPH_R026.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/CAPABILITY_GRAPH_R026.json",
+      "size_bytes": 7957,
+      "sha256": "01a0a37e6041550e8339d3a8b1a649c53844ead6775cab5a23e79f73ff97d028"
+    },
+    {
+      "source_path": "memory/capability/CAPABILITY_GRAPH_R026.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/CAPABILITY_GRAPH_R026.md",
+      "size_bytes": 1702,
+      "sha256": "cd02280e2fb1a6f9ef86b2ab31b15c9f8711b7def6053d16bec716a512c058fb"
+    },
+    {
+      "source_path": "memory/capability/CAPABILITY_INDEX.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/CAPABILITY_INDEX.json",
+      "size_bytes": 866,
+      "sha256": "53bf391001a08e6360d1441bef845e2767a571966f897a690846195c83da1a42"
+    },
+    {
+      "source_path": "memory/capability/CAPABILITY_REGISTRY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/CAPABILITY_REGISTRY.json",
+      "size_bytes": 10700,
+      "sha256": "897d4e3c28183508ade09e02850fc866f026a19f78e57d8b456f347d13ac57ee"
+    },
+    {
+      "source_path": "memory/capability/CAPABILITY_REGISTRY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/CAPABILITY_REGISTRY.md",
+      "size_bytes": 163,
+      "sha256": "64b12818a29e82a1f9a464b84c7de2a8b9269a8c849bf180856777fa02355407"
+    },
+    {
+      "source_path": "memory/capability/NEXT_CAPABILITY_RECOMMENDATION.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/NEXT_CAPABILITY_RECOMMENDATION.md",
+      "size_bytes": 680,
+      "sha256": "b932a1e59d63946524d2ceef28faf6dc126ea686d4af9dfb2f75da961ead9bbc"
+    },
+    {
+      "source_path": "memory/capability/SYSTEM_CAPABILITY_MAP.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/capability/SYSTEM_CAPABILITY_MAP.md",
+      "size_bytes": 619,
+      "sha256": "f2173ed45f2eea00861258f8ff262412e3d2f720150cb27d1ed3208db2320b32"
+    },
+    {
+      "source_path": "memory/cognitive_control_room_v2/COGNITIVE_CONTROL_ROOM_V2_ROUND-R059.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/cognitive_control_room_v2/COGNITIVE_CONTROL_ROOM_V2_ROUND-R059.json",
+      "size_bytes": 59490,
+      "sha256": "532c676c4aa8261ae3723834bcdb83202e07fd0ed19d66497fd3fac6595d206f"
+    },
+    {
+      "source_path": "memory/cognitive_control_room_v2/COGNITIVE_CONTROL_ROOM_V2_ROUND-R059.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/cognitive_control_room_v2/COGNITIVE_CONTROL_ROOM_V2_ROUND-R059.md",
+      "size_bytes": 982,
+      "sha256": "2fb459b2bcf456e82addb39b6eb0f30e9c2174a39bf25736b8e400fa1e723594"
+    },
+    {
+      "source_path": "memory/cognitive_gate/ROUND-R042_COGNITIVE_GATE_DECISION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/cognitive_gate/ROUND-R042_COGNITIVE_GATE_DECISION.json",
+      "size_bytes": 1792,
+      "sha256": "54374432631714b176655a489ea87ca77a4aff37f67eddd532fd7d14dda46d64"
+    },
+    {
+      "source_path": "memory/cognitive_gate/ROUND-R042_COGNITIVE_GATE_DECISION.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/cognitive_gate/ROUND-R042_COGNITIVE_GATE_DECISION.md",
+      "size_bytes": 463,
+      "sha256": "41d0c004e17cc9089197c76fe1630a345dc63edcb89003d17fad28f98613ff72"
+    },
+    {
+      "source_path": "memory/cognitive_runtime_governance/COGNITIVE_RUNTIME_GOVERNANCE_ROUND-R057.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/cognitive_runtime_governance/COGNITIVE_RUNTIME_GOVERNANCE_ROUND-R057.json",
+      "size_bytes": 4390,
+      "sha256": "8f78d93a6616ad56a7f709e8487d13c02647d83aa26253022a42e5465aa82665"
+    },
+    {
+      "source_path": "memory/cognitive_runtime_governance/COGNITIVE_RUNTIME_GOVERNANCE_ROUND-R057.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/cognitive_runtime_governance/COGNITIVE_RUNTIME_GOVERNANCE_ROUND-R057.md",
+      "size_bytes": 810,
+      "sha256": "683e4679da8dbf9a03ee9917515065cc2fc93e667e174e9b1142f30e5a8006ae"
+    },
+    {
+      "source_path": "memory/diff_intelligence/ROUND-R033_DIFF_INTELLIGENCE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/diff_intelligence/ROUND-R033_DIFF_INTELLIGENCE.json",
+      "size_bytes": 54461,
+      "sha256": "de5e9d0ee9021b322a050bbade4be375cb9c1b60e4b2c0c6fd4a313394b31377"
+    },
+    {
+      "source_path": "memory/diff_intelligence/ROUND-R033_DIFF_INTELLIGENCE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/diff_intelligence/ROUND-R033_DIFF_INTELLIGENCE.md",
+      "size_bytes": 6459,
+      "sha256": "4b220bc2879e6d5bf9102ddb60f279ca4fce6a9ae4c69e1967281dcce84c5d4d"
+    },
+    {
+      "source_path": "memory/dynamic_tool_routing/ROUND-R038_DYNAMIC_TOOL_ROUTING.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/dynamic_tool_routing/ROUND-R038_DYNAMIC_TOOL_ROUTING.json",
+      "size_bytes": 8208,
+      "sha256": "3d58010c9c26e5e2df173bcb9284efe53593f1b774dfcd472c6e5c2119269d12"
+    },
+    {
+      "source_path": "memory/dynamic_tool_routing/ROUND-R038_DYNAMIC_TOOL_ROUTING.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/dynamic_tool_routing/ROUND-R038_DYNAMIC_TOOL_ROUTING.md",
+      "size_bytes": 2087,
+      "sha256": "5470acfe207564517e0b1d4677250466918e6f7e0896c21ef5feceb84a6ce9f6"
+    },
+    {
+      "source_path": "memory/episodic/EPISODE_REGISTRY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/episodic/EPISODE_REGISTRY.json",
+      "size_bytes": 8093,
+      "sha256": "578286271a8c1a482afececfbf8ec0e4b1e8727737ae0b8bfd3d4bf5eb1904b6"
+    },
+    {
+      "source_path": "memory/episodic/EPISODE_REGISTRY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/episodic/EPISODE_REGISTRY.md",
+      "size_bytes": 206,
+      "sha256": "18d97d64f962d0ed833614857a922ead805aa6597aaece218af5a7279363f1df"
+    },
+    {
+      "source_path": "memory/episodic/ROUND-R031_EPISODE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/episodic/ROUND-R031_EPISODE.json",
+      "size_bytes": 7304,
+      "sha256": "b6054e0da81d4e6023fbefa0bd77fc22b9f4b81dd1c84c7cc7a1a98d272e7a2d"
+    },
+    {
+      "source_path": "memory/episodic/ROUND-R031_EPISODE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/episodic/ROUND-R031_EPISODE.md",
+      "size_bytes": 3726,
+      "sha256": "712350e1498d93961476304bfaaf73af6d7f5e588219a9da0487d28b6756b8b4"
+    },
+    {
+      "source_path": "memory/execution_strategy/EXECUTION_STRATEGY_ENGINE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/execution_strategy/EXECUTION_STRATEGY_ENGINE.json",
+      "size_bytes": 5404,
+      "sha256": "baaea61ff4a4fb5e25dbab3896bbb61bd2a886f33066f8b28eb5a4407d4a51de"
+    },
+    {
+      "source_path": "memory/execution_strategy/EXECUTION_STRATEGY_ENGINE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/execution_strategy/EXECUTION_STRATEGY_ENGINE.md",
+      "size_bytes": 750,
+      "sha256": "f895916dc4f6230bfd0ead475c65a175e3e9830c5f5294ba08358df6594e62b8"
+    },
+    {
+      "source_path": "memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.json",
+      "size_bytes": 4250,
+      "sha256": "ae4a1212b7876c6564ce7369b221b2ceca419e46f9d1d7ee93bd5a9a8779cf26"
+    },
+    {
+      "source_path": "memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/failure_containment/FAILURE_CONTAINMENT_SYSTEM.md",
+      "size_bytes": 621,
+      "sha256": "b7e5b52d128ea52521fd51fe1da303721fe683eb7cfe2075c4e242230bfa4f73"
+    },
+    {
+      "source_path": "memory/human_intent_alignment/HUMAN_INTENT_ALIGNMENT_ROUND-R056.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/human_intent_alignment/HUMAN_INTENT_ALIGNMENT_ROUND-R056.json",
+      "size_bytes": 6867,
+      "sha256": "538a1c29c7cbb3fcf845af26a357bf54c4831f499729ae86fdea6c540301d234"
+    },
+    {
+      "source_path": "memory/human_intent_alignment/HUMAN_INTENT_ALIGNMENT_ROUND-R056.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/human_intent_alignment/HUMAN_INTENT_ALIGNMENT_ROUND-R056.md",
+      "size_bytes": 791,
+      "sha256": "97e6d9b8dd28ac81740d830143964ef0418d76f4d578e9cc08ce1b74157b0bfe"
+    },
+    {
+      "source_path": "memory/lessons/anti_patterns/LESSON-ROUND-CODEX-20260507170223-SUMMARY-CONTRACT-FAILED_ANTI_PATTERN.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/lessons/anti_patterns/LESSON-ROUND-CODEX-20260507170223-SUMMARY-CONTRACT-FAILED_ANTI_PATTERN.md",
+      "size_bytes": 157,
+      "sha256": "ae642a4da79ddeecf055473d4340f4320a9f0bd4fa4fc9486cafb2b13fb4e919"
+    },
+    {
+      "source_path": "memory/lessons/archive/LESSON-ROUND-CODEX-20260507170223-SUMMARY-CONTRACT-FAILED.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/lessons/archive/LESSON-ROUND-CODEX-20260507170223-SUMMARY-CONTRACT-FAILED.json",
+      "size_bytes": 1350,
+      "sha256": "7496f6af58c5318702053ddaf11929d132a168b8854eeca87f23da8d43d8171e"
+    },
+    {
+      "source_path": "memory/lessons/archive/LESSON-ROUND-CODEX-20260507170223-SUMMARY-CONTRACT-FAILED.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/lessons/archive/LESSON-ROUND-CODEX-20260507170223-SUMMARY-CONTRACT-FAILED.md",
+      "size_bytes": 1055,
+      "sha256": "06d51434249f29038c4f0804dade0f9959d0dde2558e9af08c4803190e79d581"
+    },
+    {
+      "source_path": "memory/lessons/LESSONS_REGISTRY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/lessons/LESSONS_REGISTRY.json",
+      "size_bytes": 3379,
+      "sha256": "5cfbc68f0aba227c067da2d3e1de7b79bf9b0377abad2525c7058b27d7f4d129"
+    },
+    {
+      "source_path": "memory/lessons/LESSONS_REGISTRY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/lessons/LESSONS_REGISTRY.md",
+      "size_bytes": 237,
+      "sha256": "02ef573f6c134db8216b7fa3dedc8e0d0ffa7e3c516883ecf5c310aadb60ed27"
+    },
+    {
+      "source_path": "memory/lessons/LESSONS_TAG_INDEX.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/lessons/LESSONS_TAG_INDEX.json",
+      "size_bytes": 536,
+      "sha256": "0c45a0cbdbf523a5592fea2d4226f2cb27d685e87dff88efff8f7a1c6cf4887a"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-001.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-001.json",
+      "size_bytes": 1014,
+      "sha256": "1730d85068504120d655d31227d635434d750f060c4a689040ecb1411ea46453"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-001.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-001.md",
+      "size_bytes": 295,
+      "sha256": "eeae63ec2c1e883024bfe3e449ac8c1b7c63d023366419e893c252f3462b8333"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-002.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-002.json",
+      "size_bytes": 1014,
+      "sha256": "ae4a1e6856beb435b1f723dcc480965f1434009542019966e96347bcc738c47b"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-002.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-002.md",
+      "size_bytes": 295,
+      "sha256": "d924a60f2f81ae7fefb94030a638f58c6e2a1073d4f6f901890b0f3fd29caa17"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-003.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-003.json",
+      "size_bytes": 1014,
+      "sha256": "367ebc1268079a8cfc323a2bdd94a2b3fda3c9ae91852be8398834fa17c90fa2"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-003.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-003.md",
+      "size_bytes": 295,
+      "sha256": "e0b6ac79c6324a7150dadd09efeb8c1b2cdba7202fadccacd43ab609cabb1fdf"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-004.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-004.json",
+      "size_bytes": 1014,
+      "sha256": "ad74755750754f36ecf901aa59ab2ba8f0c4f888dce1c7a58d8651d65ea668cf"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-004.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-004.md",
+      "size_bytes": 295,
+      "sha256": "f42dff813ea9f66e4bda7bfe4fa1d2d501ad71e41b53d0b52ca8333dbce7c0fc"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-005.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-005.json",
+      "size_bytes": 1014,
+      "sha256": "8ec55d376a8425136cf2090883f4a139e8f31ac7ca1e686e9be0fa5eecb07f5e"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-005.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-005.md",
+      "size_bytes": 295,
+      "sha256": "0c20910514c8b12a6e5d6cfa59389af2cdc3b49b19f5555bbe2981e9a34ec582"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-006.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-006.json",
+      "size_bytes": 1014,
+      "sha256": "e0f0dbc468abff5153397819b8091d4ebf187defc4314d504267a49fb6dd6f4a"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-006.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-006.md",
+      "size_bytes": 295,
+      "sha256": "2b75e14ec6c4da66a63a5861e36c119435dda070be7a2aa715b9e61dfe36daac"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-DRY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-DRY.json",
+      "size_bytes": 1014,
+      "sha256": "a8aecea2b6c74b8e51bba8cfd6828c8acf43085d019b842df4cc4ba36055bf61"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-DRY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_-DRY.md",
+      "size_bytes": 292,
+      "sha256": "569dcd932790a77a5dc564e823e1f844cd323d9181a6d3130c46c9d3c448bfc6"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_294V.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_294V.json",
+      "size_bytes": 1074,
+      "sha256": "071ed306eb92e1cf619c874f2320bdc4590d55d85cbe7cda1702f24852c434a3"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_294V.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_294V.md",
+      "size_bytes": 307,
+      "sha256": "7296030fe189c9d0edb4c534c259b40cd63535dcd6f7c528aa36ed3cd18e0d70"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_59O3.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_59O3.json",
+      "size_bytes": 1074,
+      "sha256": "2170d77dd322221784073a78dae5c24c3a9fe3c6553af2709e07b78635d5ab2c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_59O3.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_59O3.md",
+      "size_bytes": 307,
+      "sha256": "6bc39ba80ef3459bcc4a0ee7096ec3d76d445b3dd1964384bd90a07b9cdc13cc"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_7YS0.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_7YS0.json",
+      "size_bytes": 1095,
+      "sha256": "a420f13a031e770a38c60b4e21120d02c973a58c00765541308260977adebedb"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_7YS0.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_7YS0.md",
+      "size_bytes": 329,
+      "sha256": "8cea9c4112f74fddc337e25c5349bdf406214dc2ba696e1367e6df37b2a8b01c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_8_T3.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_8_T3.json",
+      "size_bytes": 1074,
+      "sha256": "a494f5ecfa51ae6b38af6df5ab2669ddee2008a96a9005624696e5942ca06f10"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_8_T3.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_8_T3.md",
+      "size_bytes": 307,
+      "sha256": "e22ddc54913ef831412f98b2ed0f9b146fb6e8aa446f22906fc82e31729cf853"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__SGJ.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__SGJ.json",
+      "size_bytes": 1074,
+      "sha256": "f3a1c22fe250b31313f2143efc7a9dfe5ed400223533807db4347ace05f0c460"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__SGJ.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__SGJ.md",
+      "size_bytes": 307,
+      "sha256": "1ba2deaab119be3c807a9a68861cc492fac3a89540368d2dc46a48bf594d5b32"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__W3_.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__W3_.json",
+      "size_bytes": 1074,
+      "sha256": "5ff73560fb90bfb0434c3ab9608f53262357ee0283d8df64e986cd213471adf2"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__W3_.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT__W3_.md",
+      "size_bytes": 307,
+      "sha256": "7742989651fabecda6ea4467e309a5a0773b837869218149fb16df8e6f3767cc"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ATUS.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ATUS.json",
+      "size_bytes": 1026,
+      "sha256": "562cdab8708cfe7824e06e17ac3ac444cd5f2699add9081c5f85b0522e84efca"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ATUS.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ATUS.md",
+      "size_bytes": 295,
+      "sha256": "7032d2909f82911053f2dcaf65ebc38774e671a0c7cc33d3cd37a1d64634427f"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_B44T.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_B44T.json",
+      "size_bytes": 1074,
+      "sha256": "55152ffafb18ecaf4f2dde21bf18a86a22cc045e3375ce7500b838f886ac4732"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_B44T.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_B44T.md",
+      "size_bytes": 307,
+      "sha256": "f0f9a4ed7d86523fd2f3af24e9002c549b660ab4ac1ff835f311ce93cf58d739"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_E-OK.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_E-OK.json",
+      "size_bytes": 1042,
+      "sha256": "416206a3985654db0918e6acc907088130024020b5c5274e2ce53a8393df4129"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_E-OK.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_E-OK.md",
+      "size_bytes": 302,
+      "sha256": "e91c86ae34cc793c2fa52e4ba7a096d0bda2f6607d1a888cff8b73fa0fbf3bb9"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_EHJB.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_EHJB.json",
+      "size_bytes": 1074,
+      "sha256": "9ac6398c152817913736dcc534369927bba5b7baa8ff5f9ffb8ba47a94570342"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_EHJB.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_EHJB.md",
+      "size_bytes": 307,
+      "sha256": "89a90d94e60ebaf4f4a29a782eb7e6af9a5f0c1c952c71f50f5692291136bde0"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_FAIL.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_FAIL.json",
+      "size_bytes": 1018,
+      "sha256": "601eb135b2577eae3e7004b9b699e98d646e02586e4787c38f846a39b71bc174"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_FAIL.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_FAIL.md",
+      "size_bytes": 293,
+      "sha256": "c037352fc04cc7a6c02986d04f8c6ee651ef14c176fab4e80f3288264f53a5df"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_G9JH.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_G9JH.json",
+      "size_bytes": 1074,
+      "sha256": "12af21932b8459bbff3dde19d5a7f5638592b3d2eb1ece5e14daca10faf55406"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_G9JH.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_G9JH.md",
+      "size_bytes": 307,
+      "sha256": "19c4ffa0cdd32ed76837afcc398b30d1a76da66766dfb20df26886a047ae1c07"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_GP2Z.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_GP2Z.json",
+      "size_bytes": 1095,
+      "sha256": "63411390ed5d3623961962a7ba826a63e2ffbfa824175a684f2b16a7d137f906"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_GP2Z.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_GP2Z.md",
+      "size_bytes": 329,
+      "sha256": "c4c92b6188b56e13bda40c993596e9557975c627e79d938986f611e771d7439c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_IHRU.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_IHRU.json",
+      "size_bytes": 1127,
+      "sha256": "a62350c8d48ba45f79efa180d585ecb331c6e7c1c5d4dae1a1f790185bb9842e"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_IHRU.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_IHRU.md",
+      "size_bytes": 337,
+      "sha256": "b31c56dd0ecb672f34828809cf5d64bab3a219fa00fee155643b02a09023f751"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_KD8I.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_KD8I.json",
+      "size_bytes": 1074,
+      "sha256": "caf98fcc4b59502c3a3ebfe5f7da354755e86f872b42b65b7c2d8658c1df2acf"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_KD8I.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_KD8I.md",
+      "size_bytes": 307,
+      "sha256": "d0a0268a439afc46f6878efeb2b98c2963ed6576350ae380a30b4ad7886eb956"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LBOI.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LBOI.json",
+      "size_bytes": 1074,
+      "sha256": "7d07e7ca9b3fa76ec1eaf519945b1462ff83f785af9ecaf9355e4293e1f2c52e"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LBOI.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LBOI.md",
+      "size_bytes": 307,
+      "sha256": "30fbbb4b391db76ab98b7491496a3caf3b5b92aa9e745b6f60ca1b779264cf4c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LIST.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LIST.json",
+      "size_bytes": 1038,
+      "sha256": "90f3685fe440b312ad2f6268f5aa9b4c5c97ce622436af137c5ccc7b96297be6"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LIST.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_LIST.md",
+      "size_bytes": 298,
+      "sha256": "7fe6c0d9fbe42f4074c0f675ed97d6335e026a48c984217fefcdf0d506d40b86"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_MDRQ.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_MDRQ.json",
+      "size_bytes": 1074,
+      "sha256": "fd349db7a44dc8625f08e3536fbcad5b1d1090ea35d131c66e1bf3b1bc8552e3"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_MDRQ.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_MDRQ.md",
+      "size_bytes": 307,
+      "sha256": "7d53c24d50440125d2e6b19ee361521d280410f484fc0430895c79d65e05f36c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-A.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-A.json",
+      "size_bytes": 986,
+      "sha256": "9e4e177570f746fe417656fdbc19b4a3f8cf1691a2d46a98768512755e28d5ed"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-A.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-A.md",
+      "size_bytes": 288,
+      "sha256": "f1101b2f9a3c070c21cf4c327adebe792b1541f32e671d4e030e6efb75f8ed3d"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-B.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-B.json",
+      "size_bytes": 986,
+      "sha256": "7862ba6e9bebd8ad4461dd881f408fc603e379a3a4bdc7b4a58a4827e1836372"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-B.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ND-B.md",
+      "size_bytes": 288,
+      "sha256": "fa5a2e310e5c79d4f74a81509e4cf02c3c5d0de4c3f03f9b278d4cb546da35ff"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_OCAL.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_OCAL.json",
+      "size_bytes": 998,
+      "sha256": "1e43cf479d9512c0173f7941702e1f768a50614619fdffbfcc8141615dac5bd3"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_OCAL.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_OCAL.md",
+      "size_bytes": 288,
+      "sha256": "e16327efdb8adbf8fc569ac996edcd9ed1308a9bade70e887de1662bdb901574"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ODEX.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ODEX.json",
+      "size_bytes": 1002,
+      "sha256": "3350723f20af78a2dcbc9c1188622df4b4f97c427d384a2e1ff24c457fa2bebb"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ODEX.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ODEX.md",
+      "size_bytes": 292,
+      "sha256": "ea6b1bba928b9acb0b16e43ce0a93388bebb950f426cfae17a344bf2d80a9e45"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_PARE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_PARE.json",
+      "size_bytes": 1034,
+      "sha256": "4469e81a6c2f263e9cda8ca6f6e6a4c65158c39d92ba0cb6929d7df83f44dfaa"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_PARE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_PARE.md",
+      "size_bytes": 300,
+      "sha256": "338b5f7db102112433aa703ed822fb212fc64e9079d3564fc8a4ff5d4659fd2f"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_R051.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_R051.json",
+      "size_bytes": 998,
+      "sha256": "b576846f7107062bf65ad51aa29dcc37b94c1929573002965a4fb9c4e3e2220f"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_R051.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_R051.md",
+      "size_bytes": 291,
+      "sha256": "b28990f8cfafb222a300afee917c0090cb31fd89be8b31f6b062d0c4f4cec117"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RGET.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RGET.json",
+      "size_bytes": 1030,
+      "sha256": "6839830438648d9cd19b203c3b50287fcd822bfb6a516b56d75cbe3da4865a03"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RGET.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RGET.md",
+      "size_bytes": 299,
+      "sha256": "cab021a363e4e3265df465b8f87f3e352d61f9eb18c17afdd5104b7700862fcd"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RH2_.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RH2_.json",
+      "size_bytes": 1074,
+      "sha256": "0af62477dc4790bf17efa5d42a6c291884765abf1ef0801593efec4a13e8075a"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RH2_.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_RH2_.md",
+      "size_bytes": 307,
+      "sha256": "2132d77493661ea0265e5b6d8d1571d12d0ccc5955f348a78eeac9b8301f5dea"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SAFE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SAFE.json",
+      "size_bytes": 998,
+      "sha256": "e3b73e038b010631a96d61586381a8a1daf50b08c61fc44ba9944a7b3f520314"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SAFE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SAFE.md",
+      "size_bytes": 291,
+      "sha256": "29dc5599bf13d12336bef890b1460b2e58438475e0a425c57cb159032c6d799b"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SGEA.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SGEA.json",
+      "size_bytes": 1074,
+      "sha256": "32c5069640d4874fd218ecd2a18b2aa72c1e4a1f6a5c140ad0d364ef279a47a2"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SGEA.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SGEA.md",
+      "size_bytes": 307,
+      "sha256": "9a44d03493362b4b0c13972258b467b9d6431cc84a5b2242463ecddf4a6be70f"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SING.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SING.json",
+      "size_bytes": 1062,
+      "sha256": "b2f70820380da2f04700b741b2a418ed688cbf638357a64bc534162e8f73168c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SING.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SING.md",
+      "size_bytes": 307,
+      "sha256": "78908e81685555bd74101c25a3b79a4b6a2ca3f2587b15b78b70c5ab49f63d38"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SN1X.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SN1X.json",
+      "size_bytes": 1074,
+      "sha256": "196c96de832e4dfb8d5264d6a58c98369cddc1fdafe9451fd4702aaf4841379f"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SN1X.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_SN1X.md",
+      "size_bytes": 307,
+      "sha256": "e4d949a902c8388c3991c3c2737c27042dd9067d2f33dbbdc0b7ad964c209e4e"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_T6B7.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_T6B7.json",
+      "size_bytes": 1074,
+      "sha256": "9bf7120e605f9bea48578db4d76e802d2f66bc8f9f7b8b004fb3bc0f9e919075"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_T6B7.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_T6B7.md",
+      "size_bytes": 307,
+      "sha256": "f7bdf3ad286d49d675af02952f2511e8b870b6af04772fb859084f0e0fdad947"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TION.json",
+      "size_bytes": 1026,
+      "sha256": "2be92814f103ea74c641fc3cf3a6edfdefba70e51de925da9aaa9594aa9f6e32"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TION.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TION.md",
+      "size_bytes": 295,
+      "sha256": "5f9f44b2e6f2291a9c2d1c29ffead36332f12b636c56b6be2e260a00518ff997"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TR6H.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TR6H.json",
+      "size_bytes": 1074,
+      "sha256": "db8b6c84fd18eac9c78b8ce2e974f4970ea23784a9e87735727ee44619cc3ac2"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TR6H.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_TR6H.md",
+      "size_bytes": 307,
+      "sha256": "4af645d02e3119c5cdb055e952d11aad4e429baaae102df58566d48aeb26bf4a"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_UUOW.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_UUOW.json",
+      "size_bytes": 1074,
+      "sha256": "4a07a91540cafa627fa3bbc4ff59150032458a1a1b2a3b58cc0a5df2632f083d"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_UUOW.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_UUOW.md",
+      "size_bytes": 307,
+      "sha256": "9aebe6a70745bdb2a6eab87e41ed5b6079beb59f17f6f24c469d2d3666add42c"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_WNNG.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_WNNG.json",
+      "size_bytes": 1074,
+      "sha256": "5c9251962d53f0ccf2e9386b2173dfa0b32359ebd9dadbc1e70c1077ec860461"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_WNNG.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_WNNG.md",
+      "size_bytes": 307,
+      "sha256": "8d9465ac784b612808cd9ca3e45e81016276732ca2f2cb43d93fe74fa1c20c13"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_Y4T6.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_Y4T6.json",
+      "size_bytes": 1074,
+      "sha256": "b5bd516207895dacd546a45d602ea8ee8c9bc06b2f11c2d51d331339a0f8b536"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_Y4T6.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_Y4T6.md",
+      "size_bytes": 307,
+      "sha256": "873a2bbee505c00fb7b0eb60f34ecced57e8fe54cc833c156a8eaeb8807e43ca"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_YX67.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_YX67.json",
+      "size_bytes": 1074,
+      "sha256": "7bbb48d76637c9112fffaf06ee02849c2256065699ebab11f30ebe8c238092c8"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_YX67.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_YX67.md",
+      "size_bytes": 307,
+      "sha256": "5f921295c6409a02e858d79c4ac50f35674966d7ef42ba478d7c7fdd908887ea"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ZCJ9.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ZCJ9.json",
+      "size_bytes": 1074,
+      "sha256": "bb39a436ad73dc1cb7444f8fa39c75973393797fe50c57f8cf227e806496183a"
+    },
+    {
+      "source_path": "memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ZCJ9.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_cognitive_routing/LIVE_COGNITIVE_ROUTING_RESULT_ZCJ9.md",
+      "size_bytes": 307,
+      "sha256": "137629749c96b01bda0e779b118f1238cbbbcff63aa624af99281a11ce46bb0d"
+    },
+    {
+      "source_path": "memory/live_multi_agent_orchestration/LIVE_MULTI_AGENT_ORCHESTRATION_ROUND-R058.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_multi_agent_orchestration/LIVE_MULTI_AGENT_ORCHESTRATION_ROUND-R058.json",
+      "size_bytes": 4172,
+      "sha256": "356bfeea0b40cbe2bf84db918c9a712380fd4fa602b51e6414863830c4467da8"
+    },
+    {
+      "source_path": "memory/live_multi_agent_orchestration/LIVE_MULTI_AGENT_ORCHESTRATION_ROUND-R058.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_multi_agent_orchestration/LIVE_MULTI_AGENT_ORCHESTRATION_ROUND-R058.md",
+      "size_bytes": 521,
+      "sha256": "35a6a194cffb53aaad49130e86f0bfedcba61f07cf8f60607721804a40d15459"
+    },
+    {
+      "source_path": "memory/live_runtime_state/ROUND-R041_LIVE_RUNTIME_STATE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_runtime_state/ROUND-R041_LIVE_RUNTIME_STATE.json",
+      "size_bytes": 72286,
+      "sha256": "1c124de8b37796d58a0b4f8526abd32525c1589983c68ab33f6dfd55ff1ba7eb"
+    },
+    {
+      "source_path": "memory/live_runtime_state/ROUND-R041_LIVE_RUNTIME_STATE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/live_runtime_state/ROUND-R041_LIVE_RUNTIME_STATE.md",
+      "size_bytes": 760,
+      "sha256": "8e97860f51d6d4d5bd067633f6380995588e2259bfaef5729a1292418ccf6289"
+    },
+    {
+      "source_path": "memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_REGISTRY_R049.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_REGISTRY_R049.json",
+      "size_bytes": 6608,
+      "sha256": "4e8821329ab50c4c93ab4ed4f0bbc4c7d1d517177a0e2f6e311f9d02b84f9cb2"
+    },
+    {
+      "source_path": "memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_REGISTRY_R049.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_REGISTRY_R049.md",
+      "size_bytes": 900,
+      "sha256": "6c075bb7abeb5354f3201721248e853f0afb617b935196e57f18922e280cc500"
+    },
+    {
+      "source_path": "memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_RESULT_R049.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_RESULT_R049.json",
+      "size_bytes": 1446,
+      "sha256": "627f5d7889ebbcda75413bfe51548567ebfa2ac0179066d5b0b04f60705dc2ba"
+    },
+    {
+      "source_path": "memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_RESULT_R049.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/multi_agent_organization/MULTI_AGENT_ORGANIZATION_RESULT_R049.md",
+      "size_bytes": 1136,
+      "sha256": "e937093570d94cacd8831125ecfda634d907b5afbde39d61f17be9922ccb733e"
+    },
+    {
+      "source_path": "memory/multi_agent_organization/ORGANIZATION_CONSENSUS_R049.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/multi_agent_organization/ORGANIZATION_CONSENSUS_R049.json",
+      "size_bytes": 1921,
+      "sha256": "779fa8a40a0713e25b5dcc4e6d2c51a6cbd55c75907570b2958dc727b19bc336"
+    },
+    {
+      "source_path": "memory/multi_agent_organization/ORGANIZATION_CONSENSUS_R049.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/multi_agent_organization/ORGANIZATION_CONSENSUS_R049.md",
+      "size_bytes": 1234,
+      "sha256": "485e3e3e6489d281cc51e50b0abed5c761dbd15d0942ab441c3dba58fd0ccca4"
+    },
+    {
+      "source_path": "memory/organizational_memory/CROSS_ROUND_ORGANIZATION_EXPERIENCE_R047.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/CROSS_ROUND_ORGANIZATION_EXPERIENCE_R047.json",
+      "size_bytes": 9392,
+      "sha256": "de9016b35fedb23b1ed2c9f24866de6661111e5072097c644d690a1b4ef0e08e"
+    },
+    {
+      "source_path": "memory/organizational_memory/CROSS_ROUND_ORGANIZATION_EXPERIENCE_R047.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/CROSS_ROUND_ORGANIZATION_EXPERIENCE_R047.md",
+      "size_bytes": 9454,
+      "sha256": "e042b4747ebc1e7e83fb4187e873c819131bef0324359b13e346bb3edbdeceef"
+    },
+    {
+      "source_path": "memory/organizational_memory/ENGINEERING_CULTURE_MEMORY_R047.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ENGINEERING_CULTURE_MEMORY_R047.json",
+      "size_bytes": 1687,
+      "sha256": "958cef4526792ca56430a80498893843e974854054988ced9731981fbfc5a506"
+    },
+    {
+      "source_path": "memory/organizational_memory/ENGINEERING_CULTURE_MEMORY_R047.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ENGINEERING_CULTURE_MEMORY_R047.md",
+      "size_bytes": 1740,
+      "sha256": "1bbe178296efd2ad0525c346a66cc2219688e2feedb02cda0ce0f6f949e176b6"
+    },
+    {
+      "source_path": "memory/organizational_memory/ORGANIZATION_LESSONS_R047.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ORGANIZATION_LESSONS_R047.json",
+      "size_bytes": 1001,
+      "sha256": "7b7eb5a567f76c6611b5e10f24bbbc597152601d58b91b6bcc64bf537762c7f1"
+    },
+    {
+      "source_path": "memory/organizational_memory/ORGANIZATION_LESSONS_R047.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ORGANIZATION_LESSONS_R047.md",
+      "size_bytes": 1048,
+      "sha256": "269c4be06ab54f1a0afdf8d779d2ff9189248c9571e568b55dcd8d70e1588361"
+    },
+    {
+      "source_path": "memory/organizational_memory/ORGANIZATION_MEMORY_RETRIEVAL_R047.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ORGANIZATION_MEMORY_RETRIEVAL_R047.json",
+      "size_bytes": 4823,
+      "sha256": "0e38a3b9a75e9c8d95a6062f7763f5c3921143a2a2942eecbf804e8ccf8d809d"
+    },
+    {
+      "source_path": "memory/organizational_memory/ORGANIZATION_MEMORY_RETRIEVAL_R047.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ORGANIZATION_MEMORY_RETRIEVAL_R047.md",
+      "size_bytes": 4879,
+      "sha256": "d1f7be7bdd12d695d784809be16e9d74687aec5b851fbbb03a710f5060a01c49"
+    },
+    {
+      "source_path": "memory/organizational_memory/ORGANIZATIONAL_MEMORY_SYSTEM_RESULT_R047.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ORGANIZATIONAL_MEMORY_SYSTEM_RESULT_R047.json",
+      "size_bytes": 1107,
+      "sha256": "02b44cd39c3e2609ada7c0ec3e24a7b330b667cfd165aa4580054fa7bc0a6ce4"
+    },
+    {
+      "source_path": "memory/organizational_memory/ORGANIZATIONAL_MEMORY_SYSTEM_RESULT_R047.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/ORGANIZATIONAL_MEMORY_SYSTEM_RESULT_R047.md",
+      "size_bytes": 1169,
+      "sha256": "79fdd8fceb1473348753d1c3728b5102461f2c8ea168cb4587d7650995bc3151"
+    },
+    {
+      "source_path": "memory/organizational_memory/STRATEGIC_MEMORY_ARCHIVE_R047.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/STRATEGIC_MEMORY_ARCHIVE_R047.json",
+      "size_bytes": 1026,
+      "sha256": "2f59e3b9b929d8f2d8d5a962dc4943d71357772f8bbed07fa5d0c2dbc0d847b2"
+    },
+    {
+      "source_path": "memory/organizational_memory/STRATEGIC_MEMORY_ARCHIVE_R047.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/organizational_memory/STRATEGIC_MEMORY_ARCHIVE_R047.md",
+      "size_bytes": 1077,
+      "sha256": "70e1b389ce771fc9c7c04012d9ed65039ebbd196d69e890c0197ba321d5de03a"
+    },
+    {
+      "source_path": "memory/patch_strategy/ROUND-R034_PATCH_STRATEGY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/patch_strategy/ROUND-R034_PATCH_STRATEGY.json",
+      "size_bytes": 7001,
+      "sha256": "e5630d62ffadc6065a75f150f7e09017f389ea226b079d308ebc852cf7f3a185"
+    },
+    {
+      "source_path": "memory/patch_strategy/ROUND-R034_PATCH_STRATEGY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/patch_strategy/ROUND-R034_PATCH_STRATEGY.md",
+      "size_bytes": 2243,
+      "sha256": "eb9e0fc339ea1e75c1bd0a06dbe03a3504cf837ca3565ecf5b39efe04a1328c1"
+    },
+    {
+      "source_path": "memory/project_intent/BUSINESS_OBJECTIVE_MEMORY_R045.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/BUSINESS_OBJECTIVE_MEMORY_R045.json",
+      "size_bytes": 1620,
+      "sha256": "0829c6d4b07c96d293e5cc385dfea1335934bc394279bdf94b8a50da4c127ed3"
+    },
+    {
+      "source_path": "memory/project_intent/BUSINESS_OBJECTIVE_MEMORY_R045.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/BUSINESS_OBJECTIVE_MEMORY_R045.md",
+      "size_bytes": 1672,
+      "sha256": "c4c6b0673eeeab6bf290e650af5a96089d782c79d945b40b44c1c484c5dd6e5d"
+    },
+    {
+      "source_path": "memory/project_intent/INTENT_CONSISTENCY_R045.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/INTENT_CONSISTENCY_R045.json",
+      "size_bytes": 662,
+      "sha256": "479b8b8f79506d874036102aaa07b6bfda77807053130b6fc9adeccfa0326638"
+    },
+    {
+      "source_path": "memory/project_intent/INTENT_CONSISTENCY_R045.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/INTENT_CONSISTENCY_R045.md",
+      "size_bytes": 707,
+      "sha256": "8c2c6b8c83f235b7ad5a8cc8619d9042528d0ab8afeab09210cee53b5f05b240"
+    },
+    {
+      "source_path": "memory/project_intent/PRODUCT_INTENT_GRAPH_R045.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/PRODUCT_INTENT_GRAPH_R045.json",
+      "size_bytes": 3011,
+      "sha256": "4d2727f447b4a8a72576192dab221d458447370edcd9be7e22a71dadb14523af"
+    },
+    {
+      "source_path": "memory/project_intent/PRODUCT_INTENT_GRAPH_R045.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/PRODUCT_INTENT_GRAPH_R045.md",
+      "size_bytes": 3058,
+      "sha256": "84c168f720e266d06e5804d8ad738ea8beecd04e8f24c01f7c9914f773ab9bda"
+    },
+    {
+      "source_path": "memory/project_intent/PROJECT_INTENT_EXTRACTION_R045.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/PROJECT_INTENT_EXTRACTION_R045.json",
+      "size_bytes": 8251,
+      "sha256": "d6b9ac504f890d4b5de61ab35372818968b6d0971708027db8980fb0554b3c98"
+    },
+    {
+      "source_path": "memory/project_intent/PROJECT_INTENT_EXTRACTION_R045.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/PROJECT_INTENT_EXTRACTION_R045.md",
+      "size_bytes": 8303,
+      "sha256": "4f67eb66bbfe0fc11707c4f4ef4707dd5b3bb33030f9bce63414be62145d67ed"
+    },
+    {
+      "source_path": "memory/project_intent/PROJECT_INTENT_MODEL_RESULT_R045.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/PROJECT_INTENT_MODEL_RESULT_R045.json",
+      "size_bytes": 968,
+      "sha256": "fb65f66d813ef3fc704bf17ad00699507860573c88322c35babd9db4139b68d6"
+    },
+    {
+      "source_path": "memory/project_intent/PROJECT_INTENT_MODEL_RESULT_R045.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/PROJECT_INTENT_MODEL_RESULT_R045.md",
+      "size_bytes": 1022,
+      "sha256": "8f9d8a5cd06ab89680d7de16e0b6df95f1766858e8ae9be01cf103efee09b888"
+    },
+    {
+      "source_path": "memory/project_intent/STRATEGIC_INTENT_INFERENCE_R045.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/STRATEGIC_INTENT_INFERENCE_R045.json",
+      "size_bytes": 1418,
+      "sha256": "9732b555967e469fe04102e55ffacaed5357d361d1a908b8e5219e7d69431e93"
+    },
+    {
+      "source_path": "memory/project_intent/STRATEGIC_INTENT_INFERENCE_R045.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_intent/STRATEGIC_INTENT_INFERENCE_R045.md",
+      "size_bytes": 1471,
+      "sha256": "1b76f05db63daf278bc0d131666516a2d5852fe53b42c93989d533e00ffef6a6"
+    },
+    {
+      "source_path": "memory/project_world_model/ARCHITECTURE_MEMORY_R027.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/ARCHITECTURE_MEMORY_R027.json",
+      "size_bytes": 2477,
+      "sha256": "b3bac2f1d1a65bbad0aeb5dfd338a6fa1a7cc8e54a4a2c15899aac8fa897b157"
+    },
+    {
+      "source_path": "memory/project_world_model/ARCHITECTURE_MEMORY_R027.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/ARCHITECTURE_MEMORY_R027.md",
+      "size_bytes": 1280,
+      "sha256": "c6f97b080da095c6a6bde4507fa299eaddff0c8bc553c2c2c061d3f5c6ed3e86"
+    },
+    {
+      "source_path": "memory/project_world_model/ARCHITECTURE_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/ARCHITECTURE_SUMMARY.md",
+      "size_bytes": 1694,
+      "sha256": "8ed009c46d08168251954be54dd4a125bd8eed8329e1c28bc1537cca46632b7a"
+    },
+    {
+      "source_path": "memory/project_world_model/MODULE_DEPENDENCY_GRAPH.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/MODULE_DEPENDENCY_GRAPH.json",
+      "size_bytes": 214235,
+      "sha256": "ce412c8987d373109f17b31d79175f2341d8948804e48dff016388cfd6fd55af"
+    },
+    {
+      "source_path": "memory/project_world_model/MODULE_DEPENDENCY_GRAPH.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/MODULE_DEPENDENCY_GRAPH.md",
+      "size_bytes": 762,
+      "sha256": "0dd16d6c3e5df2fa1e9442e188a8caa68ac7f2e985c079c3108a31825c4b4204"
+    },
+    {
+      "source_path": "memory/project_world_model/MODULE_RELATION_MEMORY_R027.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/MODULE_RELATION_MEMORY_R027.json",
+      "size_bytes": 36002,
+      "sha256": "5f790cf3147de750ab1a14f92d8d0657f8ec5f16cfff8ce142d5a5b01589e7ee"
+    },
+    {
+      "source_path": "memory/project_world_model/MODULE_RELATION_MEMORY_R027.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/MODULE_RELATION_MEMORY_R027.md",
+      "size_bytes": 1108,
+      "sha256": "8dd494bff3dde05afcc026923d7f7b0fc7eef611aa678a93c6c297b3e91ba35a"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_MAP.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_MAP.json",
+      "size_bytes": 10607,
+      "sha256": "9f3f78458889eadb9b7ff45ffffe962a1ed57d15cb575123431e94eba5b69273"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_MAP.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_MAP.md",
+      "size_bytes": 2202,
+      "sha256": "728631b5edefef1ec4d9db3f8e50319ed5fddc7fcf96c566b6a2421259d7fed8"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_METADATA_REGISTRY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_METADATA_REGISTRY.json",
+      "size_bytes": 8780,
+      "sha256": "d14fe299333a7368327b2e615f1888d412512c38460b1a368ffbea404733af75"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_METADATA_REGISTRY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_METADATA_REGISTRY.md",
+      "size_bytes": 319,
+      "sha256": "b53e8789afed58bf32b7e6b3bb6cf7b78d6000a76b73e003a3db03885fb91d84"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_SEMANTIC_SUMMARY_R027.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_SEMANTIC_SUMMARY_R027.md",
+      "size_bytes": 2006,
+      "sha256": "88ed0c1d06c6937945d9aa3c459ab56a91dfc253e1ad663603c0ab0f304a9685"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_WORLD_SNAPSHOT_R027.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_WORLD_SNAPSHOT_R027.json",
+      "size_bytes": 10363,
+      "sha256": "39f8adcc788f5bef151752ec7a2f1911841200bb29783c20933ec00da65209b8"
+    },
+    {
+      "source_path": "memory/project_world_model/PROJECT_WORLD_SNAPSHOT_R027.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/PROJECT_WORLD_SNAPSHOT_R027.md",
+      "size_bytes": 1614,
+      "sha256": "fa561a06e438ea6ed03ae44999f32a2009cdaf9f11eff0f6f4cd4dfbef8ddc9a"
+    },
+    {
+      "source_path": "memory/project_world_model/RUNTIME_TOPOLOGY_R027.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/RUNTIME_TOPOLOGY_R027.json",
+      "size_bytes": 2789,
+      "sha256": "75915502733b83b094db6d667d1fee9b7a8d7ae26d99e60a115e3998ab5b74b9"
+    },
+    {
+      "source_path": "memory/project_world_model/RUNTIME_TOPOLOGY_R027.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/RUNTIME_TOPOLOGY_R027.md",
+      "size_bytes": 1319,
+      "sha256": "a0100f1dee1616f6c09d7a63416066e7c8f5d651fd00403ff5c209f1198e0e8d"
+    },
+    {
+      "source_path": "memory/project_world_model/WORLD_MODEL_MEMORY_R027.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/project_world_model/WORLD_MODEL_MEMORY_R027.json",
+      "size_bytes": 1037,
+      "sha256": "9e94a2a419187f9124cbffb6dcd56f9f7cff7a994c026f6465493bf37a643cc3"
+    },
+    {
+      "source_path": "memory/real_world_feedback/BUSINESS_FEEDBACK_R029.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/BUSINESS_FEEDBACK_R029.json",
+      "size_bytes": 713,
+      "sha256": "e9e5ed0b0eb832b18c9466528486cf8f091bd652731d2d4d7971af05c8e6ca74"
+    },
+    {
+      "source_path": "memory/real_world_feedback/PRODUCTION_ISSUE_MEMORY_R029.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/PRODUCTION_ISSUE_MEMORY_R029.json",
+      "size_bytes": 1191,
+      "sha256": "e76ed60f327c81bf46862daeb166362d47cdbffab8306847e2b71ee2ef920a73"
+    },
+    {
+      "source_path": "memory/real_world_feedback/PRODUCTION_ISSUE_MEMORY_R029.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/PRODUCTION_ISSUE_MEMORY_R029.md",
+      "size_bytes": 313,
+      "sha256": "30438bb62736e40fff034cb3fe0b32828b7413a33a95b5d435862b194a974fb8"
+    },
+    {
+      "source_path": "memory/real_world_feedback/REAL_WORLD_FEEDBACK_RESULT_R029.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/REAL_WORLD_FEEDBACK_RESULT_R029.json",
+      "size_bytes": 1058,
+      "sha256": "f3084583b3ac418f09743eec1b84379c3241a22ebc1e27558cf35c3a12bf628a"
+    },
+    {
+      "source_path": "memory/real_world_feedback/REAL_WORLD_LESSON_R029.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/REAL_WORLD_LESSON_R029.json",
+      "size_bytes": 1316,
+      "sha256": "cf9fc7dd2636cfe9533470802ea9ac35c92da023004a0c0ed6db065051c6f4ff"
+    },
+    {
+      "source_path": "memory/real_world_feedback/REAL_WORLD_LESSON_R029.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/REAL_WORLD_LESSON_R029.md",
+      "size_bytes": 550,
+      "sha256": "2c8f62bae413d3c64861af5d5dba3b5bb664d4e80d01932f780004e585bca786"
+    },
+    {
+      "source_path": "memory/real_world_feedback/USER_FEEDBACK_INGESTION_R029.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/USER_FEEDBACK_INGESTION_R029.json",
+      "size_bytes": 1567,
+      "sha256": "d3b7c0f4a815949796deb7922a08102d2cce8a412fdfed0ee2ced289cdc49e1f"
+    },
+    {
+      "source_path": "memory/real_world_feedback/USER_FEEDBACK_INGESTION_R029.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/USER_FEEDBACK_INGESTION_R029.md",
+      "size_bytes": 483,
+      "sha256": "82f390c14d04e816fb80cd540bcf0d3ccbc41c11f1e86a6c3efe54de00fc43c6"
+    },
+    {
+      "source_path": "memory/real_world_feedback/UX_PAIN_ANALYSIS_R029.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/UX_PAIN_ANALYSIS_R029.json",
+      "size_bytes": 1394,
+      "sha256": "7dfc69197fe40088b0954f678bdf9e1bc09560ac09e58ae5bd6631685e703aa3"
+    },
+    {
+      "source_path": "memory/real_world_feedback/UX_PAIN_ANALYSIS_R029.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/real_world_feedback/UX_PAIN_ANALYSIS_R029.md",
+      "size_bytes": 628,
+      "sha256": "3f3603cc218646ec6605ef634ff8eab0f70c87e0e46101ebff5eb3fd248269c0"
+    },
+    {
+      "source_path": "memory/refactor_advisor/ARCHITECTURE_RISK_REVIEW_R046.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/ARCHITECTURE_RISK_REVIEW_R046.json",
+      "size_bytes": 1005,
+      "sha256": "f9fdec9032ede74ea73de88596c92dbb020ef0837515389417a049fabce3f963"
+    },
+    {
+      "source_path": "memory/refactor_advisor/ARCHITECTURE_RISK_REVIEW_R046.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/ARCHITECTURE_RISK_REVIEW_R046.md",
+      "size_bytes": 1056,
+      "sha256": "a7c051774ca54a17f8a52f7a0ba1223ea55ee75aee73d9dcf5514055c5be22f5"
+    },
+    {
+      "source_path": "memory/refactor_advisor/AUTONOMOUS_REFACTOR_ADVISOR_RESULT_R046.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/AUTONOMOUS_REFACTOR_ADVISOR_RESULT_R046.json",
+      "size_bytes": 945,
+      "sha256": "a6e7251073fafac6f04281b3a627daa263af49564ffd1946040b2875ca4788a9"
+    },
+    {
+      "source_path": "memory/refactor_advisor/AUTONOMOUS_REFACTOR_ADVISOR_RESULT_R046.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/AUTONOMOUS_REFACTOR_ADVISOR_RESULT_R046.md",
+      "size_bytes": 1006,
+      "sha256": "6a19dd1cb898609d1b03100dc09a63b32838f3488633ad6049af923bebe08833"
+    },
+    {
+      "source_path": "memory/refactor_advisor/REFACTOR_ANALYSIS_R046.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/REFACTOR_ANALYSIS_R046.json",
+      "size_bytes": 42032,
+      "sha256": "3f9ae9b2f83e9aa95af5e0ef4013bfd24b585bea6b06781bd849a6ff006a17a7"
+    },
+    {
+      "source_path": "memory/refactor_advisor/REFACTOR_ANALYSIS_R046.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/REFACTOR_ANALYSIS_R046.md",
+      "size_bytes": 42076,
+      "sha256": "3efc26cc3189fcf6ff551c9ff3cfe5a9690308890bb07ac40c7883fb94d827ae"
+    },
+    {
+      "source_path": "memory/refactor_advisor/REFACTOR_CONFIDENCE_R046.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/REFACTOR_CONFIDENCE_R046.json",
+      "size_bytes": 333,
+      "sha256": "13ed2c52e6e1e998bf3cc1e02234723a5beb5da67cf5375f5e75df877f4ce5a8"
+    },
+    {
+      "source_path": "memory/refactor_advisor/REFACTOR_CONFIDENCE_R046.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/REFACTOR_CONFIDENCE_R046.md",
+      "size_bytes": 379,
+      "sha256": "8fcf2ebd7cbd45d03f2f886c82ca7b4be3757b57d35de60a6c759ce0789339db"
+    },
+    {
+      "source_path": "memory/refactor_advisor/SAFE_REFACTOR_RECOMMENDATION_R046.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/SAFE_REFACTOR_RECOMMENDATION_R046.json",
+      "size_bytes": 808,
+      "sha256": "1518827845ca06361c092472b3f323d94e8c44667ac58870eaec666ef483523a"
+    },
+    {
+      "source_path": "memory/refactor_advisor/SAFE_REFACTOR_RECOMMENDATION_R046.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/SAFE_REFACTOR_RECOMMENDATION_R046.md",
+      "size_bytes": 863,
+      "sha256": "8b3c183325063443cf33dc794458cd695ca1dba997ba104dd73afe56bbc8dff8"
+    },
+    {
+      "source_path": "memory/refactor_advisor/TECHNICAL_DEBT_SCORE_R046.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/TECHNICAL_DEBT_SCORE_R046.json",
+      "size_bytes": 729,
+      "sha256": "e044c2f331ec11b56f515145cb865aa65d2f722c582072d49a722b34ae7177df"
+    },
+    {
+      "source_path": "memory/refactor_advisor/TECHNICAL_DEBT_SCORE_R046.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/refactor_advisor/TECHNICAL_DEBT_SCORE_R046.md",
+      "size_bytes": 776,
+      "sha256": "8a0e6cb266e3ea1ff7350634abf78911fb4f7158cb1a55a886bf8f1855010c9c"
+    },
+    {
+      "source_path": "memory/reflections/ROUND-R031_REFLECTION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/reflections/ROUND-R031_REFLECTION.json",
+      "size_bytes": 3915,
+      "sha256": "51f263dbaacfe3f793fb3763ff9bb22ae15482d293d4990b2c6d2006ad89f8f3"
+    },
+    {
+      "source_path": "memory/reflections/ROUND-R031_REFLECTION.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/reflections/ROUND-R031_REFLECTION.md",
+      "size_bytes": 2237,
+      "sha256": "899ee60381960e41a98741eb1acbcf5309bdbf15c7d2f114ce2290d59432a8e6"
+    },
+    {
+      "source_path": "memory/retrieval_intelligence/ROUND-R036_RETRIEVAL_INTELLIGENCE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/retrieval_intelligence/ROUND-R036_RETRIEVAL_INTELLIGENCE.json",
+      "size_bytes": 80732,
+      "sha256": "2bbc0cac39c79e5704d1899e87ced9fad4bb4f0ce1bee6599c278ec00236c334"
+    },
+    {
+      "source_path": "memory/retrieval_intelligence/ROUND-R036_RETRIEVAL_INTELLIGENCE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/retrieval_intelligence/ROUND-R036_RETRIEVAL_INTELLIGENCE.md",
+      "size_bytes": 5349,
+      "sha256": "41e24a3e585b9f32cc33251d48c6135134e312b01901492ee242878dec67e872"
+    },
+    {
+      "source_path": "memory/root_cause/ANTI_PATTERN_R025.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/root_cause/ANTI_PATTERN_R025.json",
+      "size_bytes": 377,
+      "sha256": "cab749e53f08bae2fcb975348866c372d0805abbdf67329c40999ae233f69d36"
+    },
+    {
+      "source_path": "memory/root_cause/ANTI_PATTERN_R025.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/root_cause/ANTI_PATTERN_R025.md",
+      "size_bytes": 425,
+      "sha256": "cb2a8f6e4817c85ae85bd32d16649ad25811351e059984bf53623c70d08087e6"
+    },
+    {
+      "source_path": "memory/root_cause/ROOT_CAUSE_INDEX_R025.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/root_cause/ROOT_CAUSE_INDEX_R025.json",
+      "size_bytes": 16304,
+      "sha256": "883c8e1544eee69f58800b1ff77f3eabf942644ba46e8f0e12f32073ca7e6bab"
+    },
+    {
+      "source_path": "memory/runtime_reasoning_engine/RUNTIME_REASONING_ROUND-R054.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/runtime_reasoning_engine/RUNTIME_REASONING_ROUND-R054.json",
+      "size_bytes": 4048,
+      "sha256": "97af1ec79427f1bc17e2e7c0a84fe34dc8dc018eb7cda483886b996749a3f86a"
+    },
+    {
+      "source_path": "memory/runtime_reasoning_engine/RUNTIME_REASONING_ROUND-R054.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/runtime_reasoning_engine/RUNTIME_REASONING_ROUND-R054.md",
+      "size_bytes": 322,
+      "sha256": "28b9508bb56ed7ad02b455bd12b36611f8ba1593503d8d7ced2045e214e474b8"
+    },
+    {
+      "source_path": "memory/runtime_world_model/ROUND-R035_RUNTIME_WORLD_MODEL.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/runtime_world_model/ROUND-R035_RUNTIME_WORLD_MODEL.json",
+      "size_bytes": 15677,
+      "sha256": "fa04aea7e0afc3b55c6af9a81f12a111d26ae78c1c48f1a1797b1eed4adaed8b"
+    },
+    {
+      "source_path": "memory/runtime_world_model/ROUND-R035_RUNTIME_WORLD_MODEL.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/runtime_world_model/ROUND-R035_RUNTIME_WORLD_MODEL.md",
+      "size_bytes": 632,
+      "sha256": "d5cc4d696b04d5c44bce1fef41fa9704504c1334c07e1a1aba5423b1c1d74cbd"
+    },
+    {
+      "source_path": "memory/safe_patch_execution/SAFE_PATCH_EXECUTION_ROUND-R064.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/safe_patch_execution/SAFE_PATCH_EXECUTION_ROUND-R064.json",
+      "size_bytes": 4547,
+      "sha256": "0ef3db8d034a029c1993b668da283bdb0101228fd933545e63e77b849911a65a"
+    },
+    {
+      "source_path": "memory/safe_patch_execution/SAFE_PATCH_EXECUTION_ROUND-R064.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/safe_patch_execution/SAFE_PATCH_EXECUTION_ROUND-R064.md",
+      "size_bytes": 366,
+      "sha256": "5c870377bbe645b1e01127c9bd9d0fb27bc18c9312610fe0659dcc56d06e3bf1"
+    },
+    {
+      "source_path": "memory/safe_patch_execution/SAFE_PATCH_POLICY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/safe_patch_execution/SAFE_PATCH_POLICY.md",
+      "size_bytes": 283,
+      "sha256": "2baddf4b93d910f338047fbc3d266fa787754ff5477720b245a7647602656d85"
+    },
+    {
+      "source_path": "memory/self_evolution/SELF_EVOLUTION_ROUND-R055.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/self_evolution/SELF_EVOLUTION_ROUND-R055.json",
+      "size_bytes": 9946,
+      "sha256": "c1ea035d8205ae5ea139f2240fc54c6997776e9184b6fea07d996c419c452022"
+    },
+    {
+      "source_path": "memory/self_evolution/SELF_EVOLUTION_ROUND-R055.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/self_evolution/SELF_EVOLUTION_ROUND-R055.md",
+      "size_bytes": 651,
+      "sha256": "729bd40ebe458bbefe04d82a6b9c3f67adda3c3046c64c509340fb055117fc4b"
+    },
+    {
+      "source_path": "memory/semantic_repo_navigation/ROUND-R037_SEMANTIC_REPO_NAVIGATION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/semantic_repo_navigation/ROUND-R037_SEMANTIC_REPO_NAVIGATION.json",
+      "size_bytes": 9400,
+      "sha256": "ce8365f31a8e5925e22f6d580076db607da1aba3f8466bc43110b0724dd2c876"
+    },
+    {
+      "source_path": "memory/semantic_repo_navigation/ROUND-R037_SEMANTIC_REPO_NAVIGATION.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/semantic_repo_navigation/ROUND-R037_SEMANTIC_REPO_NAVIGATION.md",
+      "size_bytes": 2482,
+      "sha256": "acf69ea987149de030880888433f2a643c2f0e6e771ce5d93d7313105f25407b"
+    },
+    {
+      "source_path": "memory/skills/index/SKILL_EVOLUTION.jsonl",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/skills/index/SKILL_EVOLUTION.jsonl",
+      "size_bytes": 335,
+      "sha256": "442d716501c87a5630a965faa36a1848de7f6078d91be85314bd4f45954bec99"
+    },
+    {
+      "source_path": "memory/skills/index/skill_registry.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/skills/index/skill_registry.json",
+      "size_bytes": 16060,
+      "sha256": "5fbf999c0f0105aeb3c447cec6515e66b3cea43dd0bbd4a53f689f5e1465c5a9"
+    },
+    {
+      "source_path": "memory/skills/index/SKILL_TAG_INDEX.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/skills/index/SKILL_TAG_INDEX.json",
+      "size_bytes": 7187,
+      "sha256": "9aedbc5df7d3f75ef5a680347ccb0af6b26f76088725d286f0c1b2a6415e2fe2"
+    },
+    {
+      "source_path": "memory/skills/index/skill_tree.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/skills/index/skill_tree.md",
+      "size_bytes": 3524,
+      "sha256": "52ea0847f519bf2bd026b71b547cc0e2c22b8615e3cfcf97cd87551c77b2d184"
+    },
+    {
+      "source_path": "memory/stable_loop/STABLE_AI_ENGINEERING_LOOP.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/stable_loop/STABLE_AI_ENGINEERING_LOOP.json",
+      "size_bytes": 4890,
+      "sha256": "10245e805ddcc05cbafd85396ae1bcc6dd189b949cae33429a9049d077404bac"
+    },
+    {
+      "source_path": "memory/stable_loop/STABLE_AI_ENGINEERING_LOOP.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/stable_loop/STABLE_AI_ENGINEERING_LOOP.md",
+      "size_bytes": 1532,
+      "sha256": "ffe014f3093d442b417e5dcf56d04c4ea941834fcc84e6b2b4c734921b2ca50d"
+    },
+    {
+      "source_path": "memory/state_transition_model/ROUND-R040_STATE_TRANSITION_MODEL.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/state_transition_model/ROUND-R040_STATE_TRANSITION_MODEL.json",
+      "size_bytes": 7883,
+      "sha256": "b210e5aef4ca4fe8d39b7d81b9bd039bb376a7dbdc566e68ff4832c5de52cff5"
+    },
+    {
+      "source_path": "memory/state_transition_model/ROUND-R040_STATE_TRANSITION_MODEL.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/memory/state_transition_model/ROUND-R040_STATE_TRANSITION_MODEL.md",
+      "size_bytes": 680,
+      "sha256": "7dd4153a8ded5fef5791f0f012a160018f95f3261e94ede5d6bcb1a3ba61bf63"
+    },
+    {
+      "source_path": "runtime/codex_tasks/ROUND-R070/codex_output/CONCLUSION.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/codex_tasks/ROUND-R070/codex_output/CONCLUSION.md",
+      "size_bytes": 270,
+      "sha256": "cd51937834a3e60302ae83e5001ab15e3075b0106f047f37faca1748ed6f7eac"
+    },
+    {
+      "source_path": "runtime/codex_tasks/ROUND-R070/codex_output/OBSERVER_FILE_CHANGES.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/codex_tasks/ROUND-R070/codex_output/OBSERVER_FILE_CHANGES.json",
+      "size_bytes": 2530,
+      "sha256": "a536035a038a848a14a6894dd4a35776d39cdef3980a59526df27b7ba5171839"
+    },
+    {
+      "source_path": "runtime/codex_tasks/ROUND-R070/codex_output/PATCH_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/codex_tasks/ROUND-R070/codex_output/PATCH_SUMMARY.md",
+      "size_bytes": 538,
+      "sha256": "6f0dfe7c4b2570635ee6a0aa1417bd950ed042871dbe3b7d8b5fd68f6d4b4030"
+    },
+    {
+      "source_path": "runtime/codex_tasks/ROUND-R070/codex_output/RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/codex_tasks/ROUND-R070/codex_output/RESULT.json",
+      "size_bytes": 2024,
+      "sha256": "0f5b2d735d04f73ae2dcdb41426f5bddbd9decde950d722969ba3e746e6b81b7"
+    },
+    {
+      "source_path": "runtime/codex_tasks/ROUND-R070/codex_output/TASK_RESULTS/ROUND-R070_RESULT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/codex_tasks/ROUND-R070/codex_output/TASK_RESULTS/ROUND-R070_RESULT.md",
+      "size_bytes": 1533,
+      "sha256": "7e2e6dcac22a22fd5f07f1639b9b38761d9e24bea6f0130d69817f64da9e4095"
+    },
+    {
+      "source_path": "runtime/codex_tasks/ROUND-R070/codex_output/TEST_OUTPUT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/codex_tasks/ROUND-R070/codex_output/TEST_OUTPUT.md",
+      "size_bytes": 445,
+      "sha256": "64245768e2d7082b02735cb96517ffd49cb795ca40ec7449e282cce6e9534845"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/CHAIN_FAILURE_PREVENTION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/CHAIN_FAILURE_PREVENTION.json",
+      "size_bytes": 343,
+      "sha256": "fb47d4038ddc5f18a192bd7b5c73f7cdb16754cf92a32458e74a5226e4274134"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/CONTAINMENT_EVIDENCE_ARCHIVE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/CONTAINMENT_EVIDENCE_ARCHIVE.json",
+      "size_bytes": 760,
+      "sha256": "42a25ff4978817b8f4253517913d6766e58fbad2a93ea74093f1eba09fc24301"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/CONTAINMENT_REPLAY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/CONTAINMENT_REPLAY.json",
+      "size_bytes": 778,
+      "sha256": "e546b2d0c9555dfb6b08871828c16a9d10852302f3548be3eca7f8abcbe35459"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/containment_replay/REPLAY_STEPS.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/containment_replay/REPLAY_STEPS.json",
+      "size_bytes": 459,
+      "sha256": "9933795b8ac3831c40ef0bdc3f2d717cb52cab22032c8257ba60a82862f74e5c"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/CONTAMINATION_ISOLATION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/CONTAMINATION_ISOLATION.json",
+      "size_bytes": 393,
+      "sha256": "8a27558c08dc4c5420770ac16794604a040847af934e798be3809b82efd0bb4c"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT.json",
+      "size_bytes": 1046,
+      "sha256": "2b7c3fa940f361a283645fc5968469e5b9572913fb68fd9f4981d2b421953387"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_POLICY_SNAPSHOT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_POLICY_SNAPSHOT.json",
+      "size_bytes": 767,
+      "sha256": "0dc5203e2a1479929e29731cc5dac4963ac572140bd2d5b2703eb9f4f54dffc1"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.json",
+      "size_bytes": 4250,
+      "sha256": "ae4a1212b7876c6564ce7369b221b2ceca419e46f9d1d7ee93bd5a9a8779cf26"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/FAILURE_CONTAINMENT_RESULT.md",
+      "size_bytes": 621,
+      "sha256": "b7e5b52d128ea52521fd51fe1da303721fe683eb7cfe2075c4e242230bfa4f73"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/FAILURE_SIGNALS.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/FAILURE_SIGNALS.json",
+      "size_bytes": 748,
+      "sha256": "45b91fbc6b1e5c1f48b05c75a0c626006e9b4f3f9f0f62745acdf1143d9c5d93"
+    },
+    {
+      "source_path": "runtime/failure_containment/ROUND-R070/quarantine/CONTAINED_SIGNALS.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/failure_containment/ROUND-R070/quarantine/CONTAINED_SIGNALS.json",
+      "size_bytes": 719,
+      "sha256": "3b8f970bc67f3ffb09cfd042d0ff1d277481cda71026c9f7df76ffd21fb316c7"
+    },
+    {
+      "source_path": "runtime/observer/LATEST_FILE_CHANGES.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/observer/LATEST_FILE_CHANGES.json",
+      "size_bytes": 227,
+      "sha256": "1a75cb4bca7d12f64d9d35d5b4bdade7b574da8ec36e43c1c25d042cccc38a7e"
+    },
+    {
+      "source_path": "runtime/recovery_actions/RECOVERY_ACTION_AUDIT.jsonl",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/recovery_actions/RECOVERY_ACTION_AUDIT.jsonl",
+      "size_bytes": 406,
+      "sha256": "08f754d384bff6551b2bce4ded5ddf23d147dc172e096de069b2b3d7a025cfa5"
+    },
+    {
+      "source_path": "runtime/repair/REPAIR_AUDIT_LOG.jsonl",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/repair/REPAIR_AUDIT_LOG.jsonl",
+      "size_bytes": 713,
+      "sha256": "363a647fbedcf792a44dc7ce2ce7aedac3f429e3b6131c186c0ca1fef4b00a55"
+    },
+    {
+      "source_path": "runtime/result_trust/ROUND-R070/EVIDENCE_BUNDLE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/result_trust/ROUND-R070/EVIDENCE_BUNDLE.json",
+      "size_bytes": 4627,
+      "sha256": "bd239658a4c8ff5e3afb3afc0a8f5a51ea033a04b860a2802b37fb92cab7e8c9"
+    },
+    {
+      "source_path": "runtime/result_trust/ROUND-R070/EVIDENCE_BUNDLE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/result_trust/ROUND-R070/EVIDENCE_BUNDLE.md",
+      "size_bytes": 1575,
+      "sha256": "f3b41b8661d6ed8b04d5f49a233d980691f39d17d5f6d6b74aa86390c2db4d40"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/ACCEPTANCE_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/ACCEPTANCE_RESULT.json",
+      "size_bytes": 367,
+      "sha256": "61ecf6bddc078efc3218a3f8f8398c00e06ef540118753ac507a42befaa3272a"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/ARTIFACT_PACKAGE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/ARTIFACT_PACKAGE.json",
+      "size_bytes": 1303,
+      "sha256": "a1adf6813d8fd6b66c11c9a6c28bdfcf6e45d31a9965fdbffae2c2dbe6dae9c2"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/ARTIFACT_PACKAGE.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/ARTIFACT_PACKAGE.md",
+      "size_bytes": 381,
+      "sha256": "fa24747c15e06854427d2283c11a1e84ee077f670a08eca2972f1c6a06a44e91"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/GATE_DECISION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/GATE_DECISION.json",
+      "size_bytes": 3546,
+      "sha256": "d8bb1ae693983f279f5e00cfa574f5461961a781bc0617d883aa51a796b44daf"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/RESULT.json",
+      "size_bytes": 2024,
+      "sha256": "0f5b2d735d04f73ae2dcdb41426f5bddbd9decde950d722969ba3e746e6b81b7"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/RESULT_TRUST.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/RESULT_TRUST.json",
+      "size_bytes": 4627,
+      "sha256": "bd239658a4c8ff5e3afb3afc0a8f5a51ea033a04b860a2802b37fb92cab7e8c9"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/RESULT_TRUST.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/RESULT_TRUST.md",
+      "size_bytes": 1575,
+      "sha256": "f3b41b8661d6ed8b04d5f49a233d980691f39d17d5f6d6b74aa86390c2db4d40"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/RISK_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/RISK_SUMMARY.md",
+      "size_bytes": 136,
+      "sha256": "2d7d93a555c3506c6c378707eb09c8241e1fdba3806a3956cb68b7c9169fa142"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/ROUND_REVIEW_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/ROUND_REVIEW_RESULT.json",
+      "size_bytes": 1574,
+      "sha256": "22d2187a975b933b0166a8ec4761bbc8485702912f22babd0685ca0e86005990"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/ROUND_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/ROUND_SUMMARY.md",
+      "size_bytes": 1612,
+      "sha256": "84c6a56f8f3f04035432788654ab2ae09bb889fbdf8b0f5c1b08f7f82f7fcba7"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/SCOPE_CHECK.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/SCOPE_CHECK.json",
+      "size_bytes": 5116,
+      "sha256": "edb830f6661ff682570975d653dad5c1b2d56fc4cf2e8181f095c929dff617b1"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/TASK_RESULTS/ROUND-R070_REVIEW_RESULT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/TASK_RESULTS/ROUND-R070_REVIEW_RESULT.md",
+      "size_bytes": 2003,
+      "sha256": "20c73f718f55657f98f9fc8b9302a4c148438720bdd91e368489806bb3c623e7"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/TEST_OUTPUT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/TEST_OUTPUT.md",
+      "size_bytes": 368,
+      "sha256": "c279a24c88d73d77b4b6b75592b4e9e0b85ec632677deb6d98a7b728c6f3f56f"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/VERIFICATION_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/VERIFICATION_RESULT.json",
+      "size_bytes": 2287,
+      "sha256": "946daefe7eeaf0d2293665ca6561c69720369d75abfa85497028f59a3eef422e"
+    },
+    {
+      "source_path": "runtime/results/ROUND-R070/VERIFICATION_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/results/ROUND-R070/VERIFICATION_SUMMARY.md",
+      "size_bytes": 2700,
+      "sha256": "ab86009e99103dad0ff619888bc6035b9288c68ac107c65a17aac8240ddf4477"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/ACCEPTANCE_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/ACCEPTANCE_RESULT.json",
+      "size_bytes": 367,
+      "sha256": "1c39c48d0ff6acfdee329cb20e768be679a38f3fca27a6dbdcfc803879b1abc9"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/ARTIFACT_PACKAGE.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/ARTIFACT_PACKAGE.json",
+      "size_bytes": 1303,
+      "sha256": "a1adf6813d8fd6b66c11c9a6c28bdfcf6e45d31a9965fdbffae2c2dbe6dae9c2"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/GATE_DECISION.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/GATE_DECISION.json",
+      "size_bytes": 3546,
+      "sha256": "fcb130875e07c8105c768931eff06395653fd37cd52f6b8b00515256c868f106"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/RESULT.json",
+      "size_bytes": 2024,
+      "sha256": "0f5b2d735d04f73ae2dcdb41426f5bddbd9decde950d722969ba3e746e6b81b7"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/RESULT_TRUST.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/RESULT_TRUST.json",
+      "size_bytes": 4627,
+      "sha256": "bd239658a4c8ff5e3afb3afc0a8f5a51ea033a04b860a2802b37fb92cab7e8c9"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/RISK_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/RISK_SUMMARY.md",
+      "size_bytes": 136,
+      "sha256": "2d7d93a555c3506c6c378707eb09c8241e1fdba3806a3956cb68b7c9169fa142"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/ROUND_REVIEW_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/ROUND_REVIEW_RESULT.json",
+      "size_bytes": 1574,
+      "sha256": "22d2187a975b933b0166a8ec4761bbc8485702912f22babd0685ca0e86005990"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/ROUND_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/ROUND_SUMMARY.md",
+      "size_bytes": 1612,
+      "sha256": "84c6a56f8f3f04035432788654ab2ae09bb889fbdf8b0f5c1b08f7f82f7fcba7"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/SCOPE_CHECK.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/SCOPE_CHECK.json",
+      "size_bytes": 5116,
+      "sha256": "edb830f6661ff682570975d653dad5c1b2d56fc4cf2e8181f095c929dff617b1"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/TASK_RESULTS/ROUND-R070_REVIEW_RESULT.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/TASK_RESULTS/ROUND-R070_REVIEW_RESULT.md",
+      "size_bytes": 2003,
+      "sha256": "20c73f718f55657f98f9fc8b9302a4c148438720bdd91e368489806bb3c623e7"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/VERIFICATION_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/VERIFICATION_RESULT.json",
+      "size_bytes": 2287,
+      "sha256": "946daefe7eeaf0d2293665ca6561c69720369d75abfa85497028f59a3eef422e"
+    },
+    {
+      "source_path": "runtime/reviews/ROUND-R070/VERIFICATION_SUMMARY.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/reviews/ROUND-R070/VERIFICATION_SUMMARY.md",
+      "size_bytes": 2700,
+      "sha256": "ab86009e99103dad0ff619888bc6035b9288c68ac107c65a17aac8240ddf4477"
+    },
+    {
+      "source_path": "runtime/stability/LONG_QUEUE_STABILITY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/LONG_QUEUE_STABILITY.json",
+      "size_bytes": 405,
+      "sha256": "cb7129e08dad3134293b907c3f6615fa85f26960862eba6bfeb4cc6fe5d563f6"
+    },
+    {
+      "source_path": "runtime/stability/MEMORY_LEAK_CONTROL.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/MEMORY_LEAK_CONTROL.json",
+      "size_bytes": 1388,
+      "sha256": "c1321d09d318e17ad16a9bd709d7e9eccad35e0880b0d1e690a8230b3e07aa5c"
+    },
+    {
+      "source_path": "runtime/stability/RUNTIME_CLEANUP_RESULT.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/RUNTIME_CLEANUP_RESULT.json",
+      "size_bytes": 366186,
+      "sha256": "f82ca02358cdd9b2d4321233588f4f05833511ccf70f89c719f7854cd91e6993"
+    },
+    {
+      "source_path": "runtime/stability/RUNTIME_WATCHDOG.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/RUNTIME_WATCHDOG.json",
+      "size_bytes": 767,
+      "sha256": "51397fb4d9405f50c9fff2ef2e49285841461de7db8112931546870e27145480"
+    },
+    {
+      "source_path": "runtime/stability/RUNTIME_WATCHDOG.md",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/RUNTIME_WATCHDOG.md",
+      "size_bytes": 443,
+      "sha256": "3448409102e25f7bdfc1557b3112b9dd0e2418f8cbc3f4445bf8fb3547528567"
+    },
+    {
+      "source_path": "runtime/stability/WATCHDOG_HISTORY.jsonl",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/WATCHDOG_HISTORY.jsonl",
+      "size_bytes": 687,
+      "sha256": "ed4c6c2cec4afc37c5dab58150469a4b6811dc41a61569f7e70709a789f5cc17"
+    },
+    {
+      "source_path": "runtime/stability/ZOMBIE_PROCESS_RECOVERY.json",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/runtime/stability/ZOMBIE_PROCESS_RECOVERY.json",
+      "size_bytes": 434,
+      "sha256": "53310e752657836f299ba10e40b446d571371ea9a0ca62d679ead3012a6b9d22"
+    },
+    {
+      "source_path": "scripts/action_permission_system.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/action_permission_system.py",
+      "size_bytes": 19429,
+      "sha256": "9477a3698f6c415f2694e2d32fb93086c7574495d356e1509bd8b5e62ce96213"
+    },
+    {
+      "source_path": "scripts/agent_debate_system.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/agent_debate_system.py",
+      "size_bytes": 18559,
+      "sha256": "18e1062be9537fc4ac00b25287f31981a52e6fffd1e7d10d926a82bf5c011cab"
+    },
+    {
+      "source_path": "scripts/ai_cto_foundation.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/ai_cto_foundation.py",
+      "size_bytes": 16781,
+      "sha256": "c8b3dcae05df49d2c74a81de293567a0bfecb70c9513fb17ce2491cbae8d2035"
+    },
+    {
+      "source_path": "scripts/ai_software_organization_v1.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/ai_software_organization_v1.py",
+      "size_bytes": 19365,
+      "sha256": "07b24d2debe93aa1bc17fda65f3f84c32086185b4f647a4d17e1ecee9cd0abdb"
+    },
+    {
+      "source_path": "scripts/ai_software_organization_v2.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/ai_software_organization_v2.py",
+      "size_bytes": 23158,
+      "sha256": "48fd1d79d058ca612220d544d9e6f2a5349146151e2666dacbba4a69af022c6b"
+    },
+    {
+      "source_path": "scripts/audit_backfill.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/audit_backfill.py",
+      "size_bytes": 12070,
+      "sha256": "22b8af50a041d79f51ab2d701eeefd9c3c6438012e0bb510388a0c3efdfe8760"
+    },
+    {
+      "source_path": "scripts/autonomous_architecture_review.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/autonomous_architecture_review.py",
+      "size_bytes": 22132,
+      "sha256": "6b83f2c7b5feb57c0b2081f7f8609b6dd3fd502b48a7a342e12e32abe2647579"
+    },
+    {
+      "source_path": "scripts/autonomous_execution_policy.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/autonomous_execution_policy.py",
+      "size_bytes": 22847,
+      "sha256": "86d869a62f8629fb5c28a654dbaf0e46fcf4745d8028d405c99cd88a60e09cc5"
+    },
+    {
+      "source_path": "scripts/autonomous_planning_engine.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/autonomous_planning_engine.py",
+      "size_bytes": 19938,
+      "sha256": "09f4850491c9fca49452a51fa36bf1d03d8e95d3284756f7090f4f07a2a39697"
+    },
+    {
+      "source_path": "scripts/autonomous_refactor_advisor.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/autonomous_refactor_advisor.py",
+      "size_bytes": 22187,
+      "sha256": "6c228cbfabfc1a19f5ac88683f6f8f00069b2d116665a28294bc8989cce872b3"
+    },
+    {
+      "source_path": "scripts/autonomous_rollback_system.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/autonomous_rollback_system.py",
+      "size_bytes": 12815,
+      "sha256": "e023c3d85b2763b89369328622de2953c670b54ec1628d9c274bb57118aa31f2"
+    },
+    {
+      "source_path": "scripts/cognitive_gate.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/cognitive_gate.py",
+      "size_bytes": 17811,
+      "sha256": "25a0a9649c35089e4e4c22451e5ffe58a8bbcd249f69e2078bf3c772fd03353d"
+    },
+    {
+      "source_path": "scripts/cognitive_queue_runner.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/cognitive_queue_runner.py",
+      "size_bytes": 18742,
+      "sha256": "9b6076efa1fa60a25fd85b182e33c7c20e64bcde59a492d138e2d797c51a5579"
+    },
+    {
+      "source_path": "scripts/cognitive_runtime_governance.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/cognitive_runtime_governance.py",
+      "size_bytes": 22665,
+      "sha256": "1cfad6bffb2ba7afc8ce8e485029c7a1165c52b8ff41ece31fd8d85a40e3bce8"
+    },
+    {
+      "source_path": "scripts/controlled_action_binding.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/controlled_action_binding.py",
+      "size_bytes": 26780,
+      "sha256": "b785b086736656f2e0084cbb0aba2646eb594fe2a8e5227e8a53c32890b76fe3"
+    },
+    {
+      "source_path": "scripts/diff_intelligence.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/diff_intelligence.py",
+      "size_bytes": 20295,
+      "sha256": "32e0011b0c02e2e60b439517ad611607c892f73f420de5d417c9a2636898d529"
+    },
+    {
+      "source_path": "scripts/dynamic_tool_routing.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/dynamic_tool_routing.py",
+      "size_bytes": 19837,
+      "sha256": "3bb489b98ab5339d175a7a6f929972ec3d3f17b3dc8ff918d8949789f63ea8f9"
+    },
+    {
+      "source_path": "scripts/episodic_memory.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/episodic_memory.py",
+      "size_bytes": 25791,
+      "sha256": "8b41551869d42c52f32483249c52b03a8ebbe2e7c4b49389e93b2962d075d9ae"
+    },
+    {
+      "source_path": "scripts/execution_confidence_engine.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/execution_confidence_engine.py",
+      "size_bytes": 15430,
+      "sha256": "6895a09f9b33357f0bb1d1cf90af3dfcffac59553ce01d7508a408f8ded3f8eb"
+    },
+    {
+      "source_path": "scripts/execution_sandbox_layer.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/execution_sandbox_layer.py",
+      "size_bytes": 12864,
+      "sha256": "79798531753ee2d956972fce959a77cd5c0657dbcc5e2a4b1c1e389ed0586fcf"
+    },
+    {
+      "source_path": "scripts/failure_containment_system.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/failure_containment_system.py",
+      "size_bytes": 15133,
+      "sha256": "53f29b46265cc3788015770d8aa869519866cab92f4cff67827a72d30b79d11a"
+    },
+    {
+      "source_path": "scripts/human_approval_workflow.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/human_approval_workflow.py",
+      "size_bytes": 16165,
+      "sha256": "5eced388454a666ac35925bfb74e853904a2402ac498bfe8757e8e3e8acb8592"
+    },
+    {
+      "source_path": "scripts/human_intent_alignment.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/human_intent_alignment.py",
+      "size_bytes": 23537,
+      "sha256": "30dd2de56caff60c55af856bfcd5b6ef40f29b1b79d7ac0ce20e4b9490ab12f0"
+    },
+    {
+      "source_path": "scripts/intelligent_recovery_orchestration.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/intelligent_recovery_orchestration.py",
+      "size_bytes": 22901,
+      "sha256": "f0ca4138e587dda1bbd03b7aecc05dc32205a9be244f2c1c44bc730d5bfce025"
+    },
+    {
+      "source_path": "scripts/live_cognitive_routing.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/live_cognitive_routing.py",
+      "size_bytes": 20965,
+      "sha256": "6d5d012a76b78825ba1b8779ad4f8a01093c7452e1de6b318afff235bb07b925"
+    },
+    {
+      "source_path": "scripts/live_multi_agent_orchestration.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/live_multi_agent_orchestration.py",
+      "size_bytes": 18520,
+      "sha256": "8ae3357d9aeea615e692948be9f5cbabbbb0e807437d97d402ce9c89322ff667"
+    },
+    {
+      "source_path": "scripts/live_runtime_constraints.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/live_runtime_constraints.py",
+      "size_bytes": 14190,
+      "sha256": "fae929e90cfc4fe6378da8d91e1e0f65ca1d8e4d19fefbafa816bfe1b99f70fd"
+    },
+    {
+      "source_path": "scripts/live_runtime_state_instrumentation.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/live_runtime_state_instrumentation.py",
+      "size_bytes": 20067,
+      "sha256": "23e621d1db05930f03389ec8fef5184c2e3cecf944f7802231b5621d6a65d80f"
+    },
+    {
+      "source_path": "scripts/multi_agent_organization.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/multi_agent_organization.py",
+      "size_bytes": 24518,
+      "sha256": "4aad1b0370e7294365fea2ffbc3f7b2b230f6b9f13dae592749a2135dc74ae06"
+    },
+    {
+      "source_path": "scripts/organizational_memory_system.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/organizational_memory_system.py",
+      "size_bytes": 22379,
+      "sha256": "f090c425000c8990f2a9c78d0f6047c9bfd01bcab50f702ce9258ab57e0c4449"
+    },
+    {
+      "source_path": "scripts/patch_strategy_engine.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/patch_strategy_engine.py",
+      "size_bytes": 18000,
+      "sha256": "720f91dd1b313c6edda9304023f901a2046126e94bd29fe44595a76ad6f71fcb"
+    },
+    {
+      "source_path": "scripts/project_intent_model.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/project_intent_model.py",
+      "size_bytes": 22406,
+      "sha256": "11caa44b674b8b9257ac66fee7cc8d721b0d993a0f0f4db650a4746309bd3ed4"
+    },
+    {
+      "source_path": "scripts/real_world_feedback_loop.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/real_world_feedback_loop.py",
+      "size_bytes": 18025,
+      "sha256": "a0f1e2fc23885a4fec9fa8238c848f2eeda7e2683b5aa31b361e5228974400bc"
+    },
+    {
+      "source_path": "scripts/reflection_engine.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/reflection_engine.py",
+      "size_bytes": 26487,
+      "sha256": "6effa017b8b22aec66b50f6e28be076edf6f70ef06d1f32077000196997f2eec"
+    },
+    {
+      "source_path": "scripts/retrieval_intelligence.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/retrieval_intelligence.py",
+      "size_bytes": 24609,
+      "sha256": "b6af0e807a810d8787385911100ebbb3e55e72522822ad17f36e37d9c335d9ec"
+    },
+    {
+      "source_path": "scripts/runtime_reasoning_engine.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/runtime_reasoning_engine.py",
+      "size_bytes": 20143,
+      "sha256": "8fddaa37c04dfa883b65867ee24a506ba1282e2da27a5c7a05318a79a40ce1dd"
+    },
+    {
+      "source_path": "scripts/runtime_world_model.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/runtime_world_model.py",
+      "size_bytes": 19604,
+      "sha256": "5ea8bb79770a1a5b4eee277cc0206f6958cd4ecfc31a181b9a138ff8639c92ae"
+    },
+    {
+      "source_path": "scripts/safe_patch_execution.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/safe_patch_execution.py",
+      "size_bytes": 14330,
+      "sha256": "c5f8b1709141d083c0aeccb0116ab13e8cf0aa3c657f1cc97562e7c557c0f8cd"
+    },
+    {
+      "source_path": "scripts/self_evolution_engine.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/self_evolution_engine.py",
+      "size_bytes": 25147,
+      "sha256": "d3a82bbb01fff6aa3c644fc1481e99570ad031a1acf33cefbb651808935a9f80"
+    },
+    {
+      "source_path": "scripts/semantic_repo_navigation.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/semantic_repo_navigation.py",
+      "size_bytes": 23171,
+      "sha256": "5060b0e0c6644ab9b571902fabbd3a8dd7eb3556ef1e19c3cc78001c08003879"
+    },
+    {
+      "source_path": "scripts/state_transition_model.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/state_transition_model.py",
+      "size_bytes": 20137,
+      "sha256": "3e397fd24e93336baf9431c1be1e6b400a097e2b854cfef2018abde8ce578eaa"
+    },
+    {
+      "source_path": "scripts/world_model_memory.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/scripts/world_model_memory.py",
+      "size_bytes": 20054,
+      "sha256": "add7dbcea3bd79961780ec11706b05ae263a08877927f728127b3f6838b1287e"
+    },
+    {
+      "source_path": "ui/components/action_control_panel.py",
+      "archived_path": "runtime/artifacts/ROUND-R070/evidence/ui/components/action_control_panel.py",
+      "size_bytes": 8182,
+      "sha256": "6f99090f8b2482dc405f226d8aedd3d4c8a19accca608bd9476e822a2be21cf9"
+    }
+  ]
+}

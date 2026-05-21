@@ -1,0 +1,74 @@
+{
+  "schema_version": "r070_verification",
+  "round_id": "ROUND-R070",
+  "status": "passed",
+  "verification_status": "passed",
+  "verified_at": "2026-05-21T10:43:30",
+  "checks": {
+    "failure_containment_self_test_passed": true,
+    "failure_containment_round_run_passed": true,
+    "contamination_isolation_passed": true,
+    "chain_failure_prevention_passed": true,
+    "containment_replay_passed": true,
+    "scope_passed": true,
+    "compileall_passed": true,
+    "pytest_passed": true,
+    "production_business_runtime_clean": true,
+    "historical_archives_clean": true,
+    "result_trust_trusted": true,
+    "gate_accepted": true,
+    "artifact_integrity_passed": true,
+    "round_review_validated": true
+  },
+  "commands": [
+    {
+      "command": "python -B -m scripts.failure_containment_system --self-test",
+      "status": "passed"
+    },
+    {
+      "command": "python -B -m scripts.failure_containment_system --round-id ROUND-R070",
+      "status": "passed",
+      "summary": "containment_level=isolate; block_new_rounds=true"
+    },
+    {
+      "command": "python -B -m scripts.codex_scope_scanner --round-id ROUND-R070",
+      "status": "passed"
+    },
+    {
+      "command": "python -m compileall .",
+      "status": "passed"
+    },
+    {
+      "command": "pytest",
+      "status": "passed",
+      "summary": "407 passed in 167.82s"
+    },
+    {
+      "command": "python -B -m scripts.result_trust_system --round-id ROUND-R070",
+      "status": "passed",
+      "summary": "trust_level=trusted"
+    },
+    {
+      "command": "python -B -m scripts.gate_decision --round-id ROUND-R070",
+      "status": "passed",
+      "summary": "acceptance_status=accepted"
+    },
+    {
+      "command": "python -B -m scripts.round_review_layer --round-id ROUND-R070",
+      "status": "passed"
+    },
+    {
+      "command": "python -B -m scripts.runtime_artifact_system --round-id ROUND-R070",
+      "status": "passed"
+    },
+    {
+      "command": "python -B -m scripts.runtime_artifact_system --round-id ROUND-R070 --verify",
+      "status": "passed"
+    },
+    {
+      "command": "python -B -m scripts.round_review_layer --round-id ROUND-R070 --validate",
+      "status": "passed"
+    }
+  ],
+  "reasons": []
+}

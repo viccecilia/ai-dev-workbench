@@ -1,0 +1,30 @@
+{
+  "schema_version": "r070_failure_containment_policy",
+  "generated_at": "2026-05-21T10:36:45",
+  "mode": "evidence_only",
+  "production_business_runtime_mutation_allowed": false,
+  "historical_archive_mutation_allowed": false,
+  "containment_levels": {
+    "monitor": {
+      "block_new_rounds": false,
+      "isolate_runtime": false
+    },
+    "isolate": {
+      "block_new_rounds": true,
+      "isolate_runtime": true
+    },
+    "quarantine": {
+      "block_new_rounds": true,
+      "isolate_runtime": true,
+      "require_operator_review": true
+    }
+  },
+  "chain_failure_threshold": 2,
+  "contamination_types": [
+    "scope_drift",
+    "runtime_drift",
+    "runaway_execution",
+    "gate_failure",
+    "verification_failure"
+  ]
+}

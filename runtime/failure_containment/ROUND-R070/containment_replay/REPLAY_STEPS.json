@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "step": "load_failure_signals",
+      "status": "passed"
+    },
+    {
+      "step": "apply_containment_decision",
+      "status": "passed",
+      "level": "isolate"
+    },
+    {
+      "step": "write_quarantine_evidence",
+      "status": "passed",
+      "target": "runtime/failure_containment/ROUND-R070/quarantine"
+    },
+    {
+      "step": "verify_no_production_mutation",
+      "status": "passed"
+    }
+  ]
+}

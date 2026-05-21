@@ -1,0 +1,42 @@
+{
+  "schema_version": "r011",
+  "round_id": "ROUND-R070",
+  "status": "review_generated",
+  "generated_at": "2026-05-21T10:44:52",
+  "summary_path": "runtime/results/ROUND-R070/ROUND_SUMMARY.md",
+  "task_result_path": "runtime/results/ROUND-R070/TASK_RESULTS/ROUND-R070_REVIEW_RESULT.md",
+  "verification_summary_path": "runtime/results/ROUND-R070/VERIFICATION_SUMMARY.md",
+  "risk_summary_path": "runtime/results/ROUND-R070/RISK_SUMMARY.md",
+  "review_archive_dir": "runtime/reviews/ROUND-R070",
+  "review_archive_files": [
+    "runtime/reviews/ROUND-R070/RESULT.json",
+    "runtime/reviews/ROUND-R070/VERIFICATION_RESULT.json",
+    "runtime/reviews/ROUND-R070/SCOPE_CHECK.json",
+    "runtime/reviews/ROUND-R070/RESULT_TRUST.json",
+    "runtime/reviews/ROUND-R070/GATE_DECISION.json",
+    "runtime/reviews/ROUND-R070/ACCEPTANCE_RESULT.json",
+    "runtime/reviews/ROUND-R070/ARTIFACT_PACKAGE.json",
+    "runtime/reviews/ROUND-R070/ROUND_SUMMARY.md",
+    "runtime/reviews/ROUND-R070/VERIFICATION_SUMMARY.md",
+    "runtime/reviews/ROUND-R070/RISK_SUMMARY.md",
+    "runtime/reviews/ROUND-R070/TASK_RESULTS/ROUND-R070_REVIEW_RESULT.md"
+  ],
+  "risk_count": 0,
+  "required_headings": {
+    "round_summary": [
+      "What Changed",
+      "Task Status",
+      "Verification Result",
+      "Incomplete Or Risks",
+      "Next Recommendation"
+    ],
+    "task_result": [
+      "What Changed",
+      "Modified Files",
+      "Verification Command",
+      "Verification Result",
+      "Risks / Unfinished",
+      "Next Recommendation"
+    ]
+  }
+}
