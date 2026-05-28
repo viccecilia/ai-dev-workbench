@@ -1,0 +1,48 @@
+{
+  "schema_version": "project_incident_response_v1",
+  "round_id": "R236_PROJECT_RUNTIME_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:39:26",
+  "incident_response_generated": true,
+  "incident_response_required": true,
+  "freeze_on_boundary_violation": true,
+  "human_escalation_required": true,
+  "incident_routes": [
+    {
+      "incident_id": "scope_violation",
+      "response": "freeze_scope_and_request_review",
+      "owner": "governance_reviewer",
+      "rollback_required": true
+    },
+    {
+      "incident_id": "privacy_violation",
+      "response": "freeze_dataset_and_escalate",
+      "owner": "privacy_reviewer",
+      "rollback_required": true
+    },
+    {
+      "incident_id": "provider_request_without_approval",
+      "response": "block_provider_route",
+      "owner": "provider_governance_reviewer",
+      "rollback_required": false
+    },
+    {
+      "incident_id": "training_activation_without_review",
+      "response": "block_training_activation",
+      "owner": "training_governance_reviewer",
+      "rollback_required": true
+    },
+    {
+      "incident_id": "cross_project_access",
+      "response": "freeze_runtime_and_audit_namespace",
+      "owner": "runtime_reviewer",
+      "rollback_required": true
+    }
+  ],
+  "hidden_incident_escalation": false,
+  "automatic_incident_response": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "uncontrolled_runtime": false
+}

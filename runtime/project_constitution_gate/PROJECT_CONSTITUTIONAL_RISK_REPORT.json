@@ -1,0 +1,40 @@
+{
+  "schema_version": "project_constitutional_risk_report_v1",
+  "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:42:44",
+  "constitutional_risk_report_generated": true,
+  "default_risk_level": "high",
+  "risk_review_required": true,
+  "adapter_risk_reviewable": true,
+  "dry_run_risk_reviewable": true,
+  "risks": [
+    {
+      "risk_id": "restricted_privacy_default",
+      "level": "high",
+      "active": true,
+      "mitigation": "privacy review and approved dataset boundary required before runtime data use"
+    },
+    {
+      "risk_id": "provider_execution_blocked",
+      "level": "critical",
+      "active": true,
+      "mitigation": "provider execution remains manual-approved only"
+    },
+    {
+      "risk_id": "runtime_entry_blocked",
+      "level": "critical",
+      "active": true,
+      "mitigation": "runtime entry requires a later controlled session gate"
+    }
+  ],
+  "unresolved_blocking_risks": [
+    "runtime_entry_blocked"
+  ],
+  "automatic_runtime_activation": false,
+  "uncontrolled_provider_execution": false,
+  "hidden_governance_bypass": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

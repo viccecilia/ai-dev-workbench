@@ -1,0 +1,42 @@
+{
+  "schema_version": "project_scope_policy_v1",
+  "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:31:42",
+  "scope_governance_generated": true,
+  "project_id": "customer_project-959f8fc3a09a45d0",
+  "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "read_scope": [
+    "runtime/projects/customer_project-959f8fc3a09a45d0/input/*",
+    "runtime/projects/customer_project-959f8fc3a09a45d0/sample_data/*",
+    "runtime/projects/customer_project-959f8fc3a09a45d0/replay/*"
+  ],
+  "write_scope": [
+    "runtime/projects/customer_project-959f8fc3a09a45d0/governance/*",
+    "runtime/projects/customer_project-959f8fc3a09a45d0/evidence/*",
+    "runtime/task_results/projects/customer_project-959f8fc3a09a45d0/*"
+  ],
+  "forbidden_scope": [
+    ".env",
+    "secrets/*",
+    "production_data/*",
+    "customer_private_data/*"
+  ],
+  "external_boundary": {
+    "cross_project_access": false,
+    "external_dataset_ingestion_allowed": false,
+    "shared_memory_write_allowed": false
+  },
+  "provider_boundary": {
+    "provider_execution_allowed": false,
+    "provider_contract_required": true,
+    "provider_write_back_allowed": false
+  },
+  "runtime_boundary": "project_namespace_only",
+  "scope_policy_valid": true,
+  "forbidden_scope_enforced": true,
+  "hidden_dataset_ingestion": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

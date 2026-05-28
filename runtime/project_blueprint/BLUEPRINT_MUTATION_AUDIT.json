@@ -1,0 +1,20 @@
+{
+  "schema_version": "blueprint_mutation_audit_v1",
+  "round_id": "R233_BLUEPRINT_REVIEW_AND_FREEZE",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:28:29",
+  "mutation_detection_available": true,
+  "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "freeze_hash": "ae14c6e35174dc398f69cc158451e17d48df07c3a65f757527db7e18720b331c",
+  "current_blueprint_hash": "ae14c6e35174dc398f69cc158451e17d48df07c3a65f757527db7e18720b331c",
+  "post_freeze_mutation_detected": false,
+  "unauthorized_modification_detected": false,
+  "hidden_governance_rewrite_detected": false,
+  "governance_rewrite_blocked": true,
+  "hidden_blueprint_mutation": false,
+  "hidden_constitutional_mutation": false,
+  "automatic_constitutional_rewrite": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

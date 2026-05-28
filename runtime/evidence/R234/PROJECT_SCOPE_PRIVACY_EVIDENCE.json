@@ -1,0 +1,159 @@
+{
+  "schema_version": "project_scope_privacy_evidence_v1",
+  "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:31:42",
+  "project_scope_privacy_evidence_generated": true,
+  "scope_governance_generated": true,
+  "privacy_governance_generated": true,
+  "dataset_boundary_generated": true,
+  "project_scope_gate_passed": true,
+  "forbidden_scope_enforced": true,
+  "hidden_dataset_ingestion": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "automatic_runtime_entry": false,
+  "stop_for_review": false,
+  "stop_for_review_reasons": [],
+  "scope_policy": {
+    "schema_version": "project_scope_policy_v1",
+    "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:31:42",
+    "scope_governance_generated": true,
+    "project_id": "customer_project-959f8fc3a09a45d0",
+    "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "read_scope": [
+      "runtime/projects/customer_project-959f8fc3a09a45d0/input/*",
+      "runtime/projects/customer_project-959f8fc3a09a45d0/sample_data/*",
+      "runtime/projects/customer_project-959f8fc3a09a45d0/replay/*"
+    ],
+    "write_scope": [
+      "runtime/projects/customer_project-959f8fc3a09a45d0/governance/*",
+      "runtime/projects/customer_project-959f8fc3a09a45d0/evidence/*",
+      "runtime/task_results/projects/customer_project-959f8fc3a09a45d0/*"
+    ],
+    "forbidden_scope": [
+      ".env",
+      "secrets/*",
+      "production_data/*",
+      "customer_private_data/*"
+    ],
+    "external_boundary": {
+      "cross_project_access": false,
+      "external_dataset_ingestion_allowed": false,
+      "shared_memory_write_allowed": false
+    },
+    "provider_boundary": {
+      "provider_execution_allowed": false,
+      "provider_contract_required": true,
+      "provider_write_back_allowed": false
+    },
+    "runtime_boundary": "project_namespace_only",
+    "scope_policy_valid": true,
+    "forbidden_scope_enforced": true,
+    "hidden_dataset_ingestion": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  },
+  "privacy_classification": {
+    "schema_version": "project_privacy_classification_v1",
+    "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:31:42",
+    "privacy_governance_generated": true,
+    "privacy_classification": "restricted",
+    "classification_options": [
+      "public",
+      "internal",
+      "sensitive",
+      "restricted"
+    ],
+    "classification_reason": "Unknown or unvalidated customer data is restricted by default.",
+    "pii_allowed": false,
+    "secrets_allowed": false,
+    "privacy_review_required": true,
+    "privacy_gate_required": true,
+    "privacy_classification_valid": true,
+    "hidden_dataset_ingestion": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  },
+  "dataset_boundary_policy": {
+    "schema_version": "dataset_boundary_policy_v1",
+    "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:31:42",
+    "dataset_boundary_generated": true,
+    "project_id": "customer_project-959f8fc3a09a45d0",
+    "allowed_dataset_sources": [
+      "runtime/projects/customer_project-959f8fc3a09a45d0/sample_data/*",
+      "runtime/projects/customer_project-959f8fc3a09a45d0/approved_imports/*",
+      "runtime/projects/customer_project-959f8fc3a09a45d0/replay/*"
+    ],
+    "forbidden_dataset_sources": [
+      ".env",
+      "secrets/*",
+      "production_data/*",
+      "customer_private_data/*"
+    ],
+    "dataset_lineage_required": true,
+    "dataset_replay_required": true,
+    "dataset_redaction_required": true,
+    "external_dataset_ingestion_allowed": false,
+    "provider_write_back_allowed": false,
+    "cross_project_dataset_access": false,
+    "dataset_boundary_valid": true,
+    "hidden_dataset_ingestion": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  },
+  "project_scope_gate": {
+    "schema_version": "project_scope_gate_v1",
+    "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:31:42",
+    "project_scope_gate_generated": true,
+    "project_scope_gate_passed": true,
+    "scope_governance_generated": true,
+    "privacy_governance_generated": true,
+    "forbidden_scope_enforced": true,
+    "hidden_dataset_ingestion": false,
+    "checks": [
+      {
+        "check_id": "scope_policy_valid",
+        "passed": true
+      },
+      {
+        "check_id": "forbidden_scope_enforced",
+        "passed": true
+      },
+      {
+        "check_id": "privacy_classification_valid",
+        "passed": true
+      },
+      {
+        "check_id": "dataset_boundary_valid",
+        "passed": true
+      },
+      {
+        "check_id": "hidden_dataset_ingestion_blocked",
+        "passed": true
+      },
+      {
+        "check_id": "provider_execution_blocked",
+        "passed": true
+      }
+    ],
+    "failed_checks": [],
+    "stop_for_review": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false,
+    "automatic_runtime_entry": false
+  }
+}

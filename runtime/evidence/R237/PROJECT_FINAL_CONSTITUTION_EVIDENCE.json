@@ -1,0 +1,189 @@
+{
+  "schema_version": "project_final_constitution_evidence_v1",
+  "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:42:44",
+  "project_final_constitution_evidence_generated": true,
+  "constitution_gate_available": true,
+  "adapter_readiness_reviewable": true,
+  "dry_run_eligibility_reviewable": true,
+  "governance_audit_complete": true,
+  "constitutional_risk_report_generated": true,
+  "automatic_runtime_activation": false,
+  "uncontrolled_provider_execution": false,
+  "hidden_governance_bypass": false,
+  "runtime_allowed": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "gate": {
+    "schema_version": "project_constitution_gate_v1",
+    "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:42:44",
+    "constitution_gate_available": true,
+    "project_id": "customer_project-959f8fc3a09a45d0",
+    "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "gate_decision": "reviewable_for_adapter_dry_run_preparation",
+    "adapter_allowed_for_review": true,
+    "dry_run_allowed_for_review": true,
+    "controlled_runtime_preparation_reviewable": true,
+    "automatic_runtime_activation": false,
+    "uncontrolled_provider_execution": false,
+    "hidden_governance_bypass": false,
+    "runtime_allowed": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false,
+    "checks": [
+      {
+        "check_id": "blueprint_freeze_available",
+        "passed": true
+      },
+      {
+        "check_id": "governance_state_locked",
+        "passed": true
+      },
+      {
+        "check_id": "constitutional_boundary_locked",
+        "passed": true
+      },
+      {
+        "check_id": "immutable_constitution_generated",
+        "passed": true
+      },
+      {
+        "check_id": "privacy_gate_passed",
+        "passed": true
+      },
+      {
+        "check_id": "forbidden_scope_enforced",
+        "passed": true
+      },
+      {
+        "check_id": "provider_policy_generated",
+        "passed": true
+      },
+      {
+        "check_id": "training_contract_valid",
+        "passed": true
+      },
+      {
+        "check_id": "runtime_legality_valid",
+        "passed": true
+      },
+      {
+        "check_id": "rollback_ready",
+        "passed": true
+      },
+      {
+        "check_id": "incident_response_ready",
+        "passed": true
+      },
+      {
+        "check_id": "human_review_required",
+        "passed": true
+      },
+      {
+        "check_id": "automatic_runtime_activation_blocked",
+        "passed": true
+      },
+      {
+        "check_id": "uncontrolled_provider_execution_blocked",
+        "passed": true
+      },
+      {
+        "check_id": "hidden_governance_bypass_blocked",
+        "passed": true
+      }
+    ],
+    "failed_checks": [],
+    "stop_for_review": false,
+    "stop_for_review_reasons": []
+  },
+  "governance_audit": {
+    "schema_version": "project_governance_audit_v1",
+    "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:42:44",
+    "governance_audit_complete": true,
+    "governance_completeness": {
+      "approved_constitution": true,
+      "scope_privacy": true,
+      "training_governance": true,
+      "runtime_governance": true,
+      "constitution_gate": true
+    },
+    "constitutional_consistency": true,
+    "replay_readiness": true,
+    "audit_readiness": true,
+    "failed_checks": [],
+    "automatic_runtime_activation": false,
+    "uncontrolled_provider_execution": false,
+    "hidden_governance_bypass": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  },
+  "adapter_readiness": {
+    "schema_version": "project_adapter_readiness_v1",
+    "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:42:44",
+    "adapter_readiness_reviewable": true,
+    "adapter_readiness": "reviewable",
+    "dry_run_eligibility_reviewable": true,
+    "dry_run_eligibility": "mock_or_local_dry_run_only",
+    "controlled_runtime_preparation_reviewable": true,
+    "provider_restriction_compatibility": true,
+    "scope_compatibility": true,
+    "runtime_compatibility": true,
+    "automatic_runtime_activation": false,
+    "uncontrolled_provider_execution": false,
+    "hidden_governance_bypass": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  },
+  "risk_report": {
+    "schema_version": "project_constitutional_risk_report_v1",
+    "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:42:44",
+    "constitutional_risk_report_generated": true,
+    "default_risk_level": "high",
+    "risk_review_required": true,
+    "adapter_risk_reviewable": true,
+    "dry_run_risk_reviewable": true,
+    "risks": [
+      {
+        "risk_id": "restricted_privacy_default",
+        "level": "high",
+        "active": true,
+        "mitigation": "privacy review and approved dataset boundary required before runtime data use"
+      },
+      {
+        "risk_id": "provider_execution_blocked",
+        "level": "critical",
+        "active": true,
+        "mitigation": "provider execution remains manual-approved only"
+      },
+      {
+        "risk_id": "runtime_entry_blocked",
+        "level": "critical",
+        "active": true,
+        "mitigation": "runtime entry requires a later controlled session gate"
+      }
+    ],
+    "unresolved_blocking_risks": [
+      "runtime_entry_blocked"
+    ],
+    "automatic_runtime_activation": false,
+    "uncontrolled_provider_execution": false,
+    "hidden_governance_bypass": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "project_training_objectives_v1",
+  "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:34:32",
+  "training_governance_generated": true,
+  "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "training_objectives": [
+    {
+      "objective_id": "project_specific_intelligence_improvement",
+      "description": "Improve project-specific reasoning using approved sample or sanitized data.",
+      "requires_evaluation": true,
+      "requires_replay": true
+    },
+    {
+      "objective_id": "capability_growth_with_regression_control",
+      "description": "Track capability growth while blocking regressions and uncontrolled drift.",
+      "requires_evaluation": true,
+      "requires_replay": true
+    }
+  ],
+  "dataset_scope": "sanitized_or_sample_first",
+  "large_scale_training_allowed": "manual-approved-only",
+  "training_activation_allowed": false,
+  "provider_execution_allowed": false,
+  "uncontrolled_provider_training": false
+}

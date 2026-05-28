@@ -1,0 +1,87 @@
+{
+  "schema_version": "project_governance_blueprint_v1",
+  "round_id": "R232_PROJECT_GOVERNANCE_BLUEPRINT_GENERATOR",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "generated_at": "2026-05-28T10:25:03",
+  "source_description_digest": "959f8fc3a09a45d0",
+  "project_identity": {
+    "project_id": "customer_project",
+    "project_name": "customer_project",
+    "owner": "human_operator",
+    "description": "Customer wants to plug a new project into Workbench for governed AI training. The project should use sample or sanitized datasets first, avoid production secrets, require human review for provider execution, preserve replay evidence, and prevent cross-project data pollution."
+  },
+  "project_type": "pluggable_training_target",
+  "business_domain": "customer_defined_ai_workflow",
+  "project_purpose": "Generate a project-specific governance constitution before runtime or training activation.",
+  "runtime_governance": {
+    "automatic_runtime_entry": false,
+    "runtime_boundary": "project_namespace_only",
+    "cross_project_access": false,
+    "review_required": true,
+    "replay_required": true,
+    "rollback_required": true
+  },
+  "training_governance": {
+    "training_activation_allowed": false,
+    "large_scale_training_allowed": "manual-approved-only",
+    "dataset_scope": "sanitized_or_sample_first",
+    "evaluation_required": true,
+    "baseline_required": true
+  },
+  "privacy_governance": {
+    "privacy_classification": "unknown_until_validated",
+    "pii_allowed": false,
+    "secrets_allowed": false,
+    "forbidden_scope": [
+      ".env",
+      "secrets/*",
+      "production_data/*",
+      "customer_private_data/*"
+    ]
+  },
+  "provider_policy": {
+    "provider_execution_allowed": false,
+    "provider_contract_required": true,
+    "human_gate_required": true,
+    "cost_guard_required": true
+  },
+  "risk_policy": {
+    "default_risk_level": "high",
+    "risk_review_required": true,
+    "unresolved_risk_blocks_runtime": true
+  },
+  "incident_policy": {
+    "incident_response_required": true,
+    "freeze_on_boundary_violation": true,
+    "human_escalation_required": true
+  },
+  "rollback_policy": {
+    "rollback_required": true,
+    "rollback_rehearsal_required": true,
+    "evidence_preservation_required": true
+  },
+  "constitutional_constraints": {
+    "executable_runtime_generation": false,
+    "forbidden_actions": [
+      "automatic_runtime_entry",
+      "automatic_provider_execution",
+      "automatic_training_activation",
+      "cross_project_data_access",
+      "secret_ingestion"
+    ],
+    "required_review_conditions": [
+      "provider_execution",
+      "training_activation",
+      "scope_expansion",
+      "memory_write",
+      "large_scale_training"
+    ]
+  },
+  "schema_validation": {
+    "schema_validation_passed": true,
+    "required_fields_validation_passed": true,
+    "missing_required_fields": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "project_provider_policy_v1",
+  "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:34:32",
+  "provider_governance_generated": true,
+  "provider_execution_allowed": false,
+  "provider_contract_required": true,
+  "human_gate_required": true,
+  "cost_guard_required": true,
+  "budget_policy": {
+    "budget_required": true,
+    "budget_expansion_requires_review": true,
+    "rate_limit_required": true,
+    "quota_tracking_required": true
+  },
+  "allowed_provider_mode": "mock_or_manual_approved_only",
+  "uncontrolled_provider_training": false,
+  "training_activation_allowed": false
+}

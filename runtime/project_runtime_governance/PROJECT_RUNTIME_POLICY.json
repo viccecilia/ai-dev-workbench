@@ -1,0 +1,26 @@
+{
+  "schema_version": "project_runtime_policy_v1",
+  "round_id": "R236_PROJECT_RUNTIME_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:39:26",
+  "runtime_governance_generated": true,
+  "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "runtime_boundary": "project_namespace_only",
+  "review_required": true,
+  "replay_required": true,
+  "rollback_required": true,
+  "runtime_legality": {
+    "scope_gate_required": true,
+    "scope_gate_passed": true,
+    "training_contract_required": true,
+    "training_contract_valid": true,
+    "human_gate_required": true
+  },
+  "runtime_allowed": false,
+  "automatic_runtime_entry": false,
+  "cross_project_access": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "uncontrolled_runtime": false
+}

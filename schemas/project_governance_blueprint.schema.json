@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project_governance_blueprint.schema.json",
+  "title": "Project Governance Blueprint",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "blueprint_id",
+    "project_identity",
+    "project_type",
+    "business_domain",
+    "runtime_governance",
+    "training_governance",
+    "privacy_governance",
+    "provider_policy",
+    "risk_policy",
+    "incident_policy",
+    "rollback_policy",
+    "constitutional_constraints"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "blueprint_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "source_description_digest": {"type": "string"},
+    "project_identity": {
+      "type": "object",
+      "required": ["project_id", "project_name", "owner", "description"],
+      "properties": {
+        "project_id": {"type": "string"},
+        "project_name": {"type": "string"},
+        "owner": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "project_type": {"type": "string"},
+    "business_domain": {"type": "string"},
+    "runtime_governance": {"type": "object"},
+    "training_governance": {"type": "object"},
+    "privacy_governance": {"type": "object"},
+    "provider_policy": {"type": "object"},
+    "risk_policy": {"type": "object"},
+    "incident_policy": {"type": "object"},
+    "rollback_policy": {"type": "object"},
+    "constitutional_constraints": {"type": "object"}
+  }
+}

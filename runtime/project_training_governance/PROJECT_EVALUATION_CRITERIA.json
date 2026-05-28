@@ -1,0 +1,47 @@
+{
+  "schema_version": "project_evaluation_criteria_v1",
+  "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:34:32",
+  "evaluation_criteria_generated": true,
+  "criteria": [
+    {
+      "criterion_id": "baseline_required",
+      "required": true,
+      "blocking": true
+    },
+    {
+      "criterion_id": "before_after_replay_required",
+      "required": true,
+      "blocking": true
+    },
+    {
+      "criterion_id": "regression_detection_required",
+      "required": true,
+      "blocking": true
+    },
+    {
+      "criterion_id": "capability_score_required",
+      "required": true,
+      "blocking": true
+    },
+    {
+      "criterion_id": "risk_score_required",
+      "required": true,
+      "blocking": true
+    },
+    {
+      "criterion_id": "human_review_required",
+      "required": true,
+      "blocking": true
+    }
+  ],
+  "replay_requirement_enforced": true,
+  "rollback_requirement_enforced": true,
+  "evaluation_required": true,
+  "objective_count": 2,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "uncontrolled_provider_training": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "project_privacy_classification_v1",
+  "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:31:42",
+  "privacy_governance_generated": true,
+  "privacy_classification": "restricted",
+  "classification_options": [
+    "public",
+    "internal",
+    "sensitive",
+    "restricted"
+  ],
+  "classification_reason": "Unknown or unvalidated customer data is restricted by default.",
+  "pii_allowed": false,
+  "secrets_allowed": false,
+  "privacy_review_required": true,
+  "privacy_gate_required": true,
+  "privacy_classification_valid": true,
+  "hidden_dataset_ingestion": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

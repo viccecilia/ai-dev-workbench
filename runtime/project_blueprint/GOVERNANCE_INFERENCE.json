@@ -1,0 +1,23 @@
+{
+  "schema_version": "governance_inference_v1",
+  "round_id": "R232_PROJECT_GOVERNANCE_BLUEPRINT_GENERATOR",
+  "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "generated_at": "2026-05-28T10:25:03",
+  "governance_inference_generated": true,
+  "risk_level": "high",
+  "provider_sensitivity": "high",
+  "privacy_classification": "unknown_until_validated",
+  "runtime_classification": "review_gated_project_namespace",
+  "training_classification": "manual_approved_only",
+  "rollback_criticality": "critical",
+  "inference_consistency_passed": true,
+  "governance_derivation_passed": true,
+  "executable_runtime_generation": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "derived_from": {
+    "project_id": "customer_project",
+    "provider_contract_required": true,
+    "dataset_scope": "sanitized_or_sample_first"
+  }
+}

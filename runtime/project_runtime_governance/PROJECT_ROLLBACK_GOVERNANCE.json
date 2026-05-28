@@ -1,0 +1,17 @@
+{
+  "schema_version": "project_rollback_governance_v1",
+  "round_id": "R236_PROJECT_RUNTIME_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:39:26",
+  "rollback_governance_generated": true,
+  "rollback_required": true,
+  "rollback_rehearsal_required": true,
+  "evidence_preservation_required": true,
+  "rollback_review_required": true,
+  "rollback_bypass": false,
+  "rollback_plan_required": true,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "uncontrolled_runtime": false
+}

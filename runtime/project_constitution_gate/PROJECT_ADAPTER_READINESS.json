@@ -1,0 +1,20 @@
+{
+  "schema_version": "project_adapter_readiness_v1",
+  "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:42:44",
+  "adapter_readiness_reviewable": true,
+  "adapter_readiness": "reviewable",
+  "dry_run_eligibility_reviewable": true,
+  "dry_run_eligibility": "mock_or_local_dry_run_only",
+  "controlled_runtime_preparation_reviewable": true,
+  "provider_restriction_compatibility": true,
+  "scope_compatibility": true,
+  "runtime_compatibility": true,
+  "automatic_runtime_activation": false,
+  "uncontrolled_provider_execution": false,
+  "hidden_governance_bypass": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

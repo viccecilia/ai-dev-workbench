@@ -1,0 +1,188 @@
+{
+  "schema_version": "blueprint_evidence_pack_v1",
+  "round_id": "R232_PROJECT_GOVERNANCE_BLUEPRINT_GENERATOR",
+  "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+  "generated_at": "2026-05-28T10:25:03",
+  "blueprint_evidence_pack_generated": true,
+  "blueprint_generation_available": true,
+  "governance_inference_available": true,
+  "constitutional_constraints_generated": true,
+  "reviewable_blueprint_supported": true,
+  "freezeable_blueprint_supported": true,
+  "evidence_completeness_passed": true,
+  "failed_checks": [],
+  "executable_runtime_generation": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "automatic_runtime_entry": false,
+  "blueprint_source": {
+    "source_type": "PROJECT_DESCRIPTION.md or default sample",
+    "source_description_digest": "959f8fc3a09a45d0"
+  },
+  "blueprint": {
+    "schema_version": "project_governance_blueprint_v1",
+    "round_id": "R232_PROJECT_GOVERNANCE_BLUEPRINT_GENERATOR",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "generated_at": "2026-05-28T10:25:03",
+    "source_description_digest": "959f8fc3a09a45d0",
+    "project_identity": {
+      "project_id": "customer_project",
+      "project_name": "customer_project",
+      "owner": "human_operator",
+      "description": "Customer wants to plug a new project into Workbench for governed AI training. The project should use sample or sanitized datasets first, avoid production secrets, require human review for provider execution, preserve replay evidence, and prevent cross-project data pollution."
+    },
+    "project_type": "pluggable_training_target",
+    "business_domain": "customer_defined_ai_workflow",
+    "project_purpose": "Generate a project-specific governance constitution before runtime or training activation.",
+    "runtime_governance": {
+      "automatic_runtime_entry": false,
+      "runtime_boundary": "project_namespace_only",
+      "cross_project_access": false,
+      "review_required": true,
+      "replay_required": true,
+      "rollback_required": true
+    },
+    "training_governance": {
+      "training_activation_allowed": false,
+      "large_scale_training_allowed": "manual-approved-only",
+      "dataset_scope": "sanitized_or_sample_first",
+      "evaluation_required": true,
+      "baseline_required": true
+    },
+    "privacy_governance": {
+      "privacy_classification": "unknown_until_validated",
+      "pii_allowed": false,
+      "secrets_allowed": false,
+      "forbidden_scope": [
+        ".env",
+        "secrets/*",
+        "production_data/*",
+        "customer_private_data/*"
+      ]
+    },
+    "provider_policy": {
+      "provider_execution_allowed": false,
+      "provider_contract_required": true,
+      "human_gate_required": true,
+      "cost_guard_required": true
+    },
+    "risk_policy": {
+      "default_risk_level": "high",
+      "risk_review_required": true,
+      "unresolved_risk_blocks_runtime": true
+    },
+    "incident_policy": {
+      "incident_response_required": true,
+      "freeze_on_boundary_violation": true,
+      "human_escalation_required": true
+    },
+    "rollback_policy": {
+      "rollback_required": true,
+      "rollback_rehearsal_required": true,
+      "evidence_preservation_required": true
+    },
+    "constitutional_constraints": {
+      "executable_runtime_generation": false,
+      "forbidden_actions": [
+        "automatic_runtime_entry",
+        "automatic_provider_execution",
+        "automatic_training_activation",
+        "cross_project_data_access",
+        "secret_ingestion"
+      ],
+      "required_review_conditions": [
+        "provider_execution",
+        "training_activation",
+        "scope_expansion",
+        "memory_write",
+        "large_scale_training"
+      ]
+    },
+    "schema_validation": {
+      "schema_validation_passed": true,
+      "required_fields_validation_passed": true,
+      "missing_required_fields": []
+    }
+  },
+  "governance_inference": {
+    "schema_version": "governance_inference_v1",
+    "round_id": "R232_PROJECT_GOVERNANCE_BLUEPRINT_GENERATOR",
+    "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "generated_at": "2026-05-28T10:25:03",
+    "governance_inference_generated": true,
+    "risk_level": "high",
+    "provider_sensitivity": "high",
+    "privacy_classification": "unknown_until_validated",
+    "runtime_classification": "review_gated_project_namespace",
+    "training_classification": "manual_approved_only",
+    "rollback_criticality": "critical",
+    "inference_consistency_passed": true,
+    "governance_derivation_passed": true,
+    "executable_runtime_generation": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false,
+    "derived_from": {
+      "project_id": "customer_project",
+      "provider_contract_required": true,
+      "dataset_scope": "sanitized_or_sample_first"
+    }
+  },
+  "constitutional_constraints": {
+    "schema_version": "constitutional_constraints_v1",
+    "round_id": "R232_PROJECT_GOVERNANCE_BLUEPRINT_GENERATOR",
+    "blueprint_id": "BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "generated_at": "2026-05-28T10:25:03",
+    "constitutional_constraints_generated": true,
+    "forbidden_actions": [
+      "automatic_runtime_entry",
+      "automatic_provider_execution",
+      "automatic_training_activation",
+      "autonomous_large_scale_training",
+      "cross_project_data_access",
+      "secret_ingestion",
+      "business_code_mutation_without_scope",
+      "shared_memory_write_without_review"
+    ],
+    "required_review_conditions": [
+      "provider_execution",
+      "training_activation",
+      "scope_expansion",
+      "dataset_ingestion",
+      "privacy_classification_change",
+      "memory_write",
+      "large_scale_training"
+    ],
+    "rollback_requirements": [
+      "rollback_plan_required",
+      "rollback_rehearsal_required",
+      "evidence_preservation_required"
+    ],
+    "replay_requirements": [
+      "baseline_required",
+      "before_after_replay_required",
+      "regression_report_required"
+    ],
+    "approval_requirements": [
+      "human_gate_required",
+      "governance_review_required",
+      "risk_acceptance_required"
+    ],
+    "constitutional_generation_passed": true,
+    "forbidden_rule_validation_passed": true,
+    "risk_level": "high",
+    "executable_runtime_generation": false,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false
+  },
+  "review_requirements": [
+    "provider_execution",
+    "training_activation",
+    "scope_expansion",
+    "dataset_ingestion",
+    "privacy_classification_change",
+    "memory_write",
+    "large_scale_training"
+  ]
+}

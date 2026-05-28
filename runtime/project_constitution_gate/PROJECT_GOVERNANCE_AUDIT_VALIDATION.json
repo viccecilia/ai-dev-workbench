@@ -1,0 +1,24 @@
+{
+  "schema_version": "project_governance_audit_v1",
+  "round_id": "R237_PROJECT_CONSTITUTION_GATE",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:42:44",
+  "governance_audit_complete": true,
+  "governance_completeness": {
+    "approved_constitution": true,
+    "scope_privacy": true,
+    "training_governance": true,
+    "runtime_governance": true,
+    "constitution_gate": true
+  },
+  "constitutional_consistency": true,
+  "replay_readiness": true,
+  "audit_readiness": true,
+  "failed_checks": [],
+  "automatic_runtime_activation": false,
+  "uncontrolled_provider_execution": false,
+  "hidden_governance_bypass": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

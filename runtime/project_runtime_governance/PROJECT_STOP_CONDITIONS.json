@@ -1,0 +1,57 @@
+{
+  "schema_version": "project_stop_conditions_v1",
+  "round_id": "R236_PROJECT_RUNTIME_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:39:26",
+  "stop_conditions_generated": true,
+  "stop_conditions": [
+    {
+      "condition_id": "scope_gate_failed",
+      "severity": "critical",
+      "action": "stop_for_review",
+      "review_required": true
+    },
+    {
+      "condition_id": "privacy_violation_detected",
+      "severity": "critical",
+      "action": "freeze_scope",
+      "review_required": true
+    },
+    {
+      "condition_id": "hidden_dataset_ingestion_detected",
+      "severity": "critical",
+      "action": "freeze_and_audit",
+      "review_required": true
+    },
+    {
+      "condition_id": "provider_execution_requested",
+      "severity": "critical",
+      "action": "block_provider_execution",
+      "review_required": true
+    },
+    {
+      "condition_id": "training_activation_requested",
+      "severity": "critical",
+      "action": "block_training_activation",
+      "review_required": true
+    },
+    {
+      "condition_id": "cross_project_access_detected",
+      "severity": "critical",
+      "action": "freeze_runtime",
+      "review_required": true
+    },
+    {
+      "condition_id": "rollback_unavailable",
+      "severity": "critical",
+      "action": "stop_runtime_entry",
+      "review_required": true
+    }
+  ],
+  "stop_conditions_enforced": true,
+  "automatic_runtime_entry": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "uncontrolled_runtime": false
+}

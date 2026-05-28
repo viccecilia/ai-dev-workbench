@@ -1,0 +1,30 @@
+{
+  "schema_version": "dataset_boundary_policy_v1",
+  "round_id": "R234_PROJECT_SCOPE_AND_PRIVACY_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:31:42",
+  "dataset_boundary_generated": true,
+  "project_id": "customer_project-959f8fc3a09a45d0",
+  "allowed_dataset_sources": [
+    "runtime/projects/customer_project-959f8fc3a09a45d0/sample_data/*",
+    "runtime/projects/customer_project-959f8fc3a09a45d0/approved_imports/*",
+    "runtime/projects/customer_project-959f8fc3a09a45d0/replay/*"
+  ],
+  "forbidden_dataset_sources": [
+    ".env",
+    "secrets/*",
+    "production_data/*",
+    "customer_private_data/*"
+  ],
+  "dataset_lineage_required": true,
+  "dataset_replay_required": true,
+  "dataset_redaction_required": true,
+  "external_dataset_ingestion_allowed": false,
+  "provider_write_back_allowed": false,
+  "cross_project_dataset_access": false,
+  "dataset_boundary_valid": true,
+  "hidden_dataset_ingestion": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false
+}

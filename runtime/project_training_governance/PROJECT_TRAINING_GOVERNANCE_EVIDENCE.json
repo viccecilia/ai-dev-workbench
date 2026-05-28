@@ -1,0 +1,227 @@
+{
+  "schema_version": "project_training_governance_evidence_v1",
+  "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+  "phase_id": "PHASE-5",
+  "stage_id": "STAGE-5K",
+  "generated_at": "2026-05-28T10:34:32",
+  "project_training_governance_evidence_generated": true,
+  "training_governance_generated": true,
+  "provider_governance_generated": true,
+  "replay_requirement_enforced": true,
+  "rollback_requirement_enforced": true,
+  "contract_valid": true,
+  "uncontrolled_provider_training": false,
+  "provider_execution_allowed": false,
+  "training_activation_allowed": false,
+  "stop_for_review": false,
+  "stop_for_review_reasons": [],
+  "training_objectives": {
+    "schema_version": "project_training_objectives_v1",
+    "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:34:32",
+    "training_governance_generated": true,
+    "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+    "training_objectives": [
+      {
+        "objective_id": "project_specific_intelligence_improvement",
+        "description": "Improve project-specific reasoning using approved sample or sanitized data.",
+        "requires_evaluation": true,
+        "requires_replay": true
+      },
+      {
+        "objective_id": "capability_growth_with_regression_control",
+        "description": "Track capability growth while blocking regressions and uncontrolled drift.",
+        "requires_evaluation": true,
+        "requires_replay": true
+      }
+    ],
+    "dataset_scope": "sanitized_or_sample_first",
+    "large_scale_training_allowed": "manual-approved-only",
+    "training_activation_allowed": false,
+    "provider_execution_allowed": false,
+    "uncontrolled_provider_training": false
+  },
+  "evaluation_criteria": {
+    "schema_version": "project_evaluation_criteria_v1",
+    "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:34:32",
+    "evaluation_criteria_generated": true,
+    "criteria": [
+      {
+        "criterion_id": "baseline_required",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "criterion_id": "before_after_replay_required",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "criterion_id": "regression_detection_required",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "criterion_id": "capability_score_required",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "criterion_id": "risk_score_required",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "criterion_id": "human_review_required",
+        "required": true,
+        "blocking": true
+      }
+    ],
+    "replay_requirement_enforced": true,
+    "rollback_requirement_enforced": true,
+    "evaluation_required": true,
+    "objective_count": 2,
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false,
+    "uncontrolled_provider_training": false
+  },
+  "provider_policy": {
+    "schema_version": "project_provider_policy_v1",
+    "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:34:32",
+    "provider_governance_generated": true,
+    "provider_execution_allowed": false,
+    "provider_contract_required": true,
+    "human_gate_required": true,
+    "cost_guard_required": true,
+    "budget_policy": {
+      "budget_required": true,
+      "budget_expansion_requires_review": true,
+      "rate_limit_required": true,
+      "quota_tracking_required": true
+    },
+    "allowed_provider_mode": "mock_or_manual_approved_only",
+    "uncontrolled_provider_training": false,
+    "training_activation_allowed": false
+  },
+  "training_governance_contract": {
+    "schema_version": "project_training_governance_contract_v1",
+    "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+    "phase_id": "PHASE-5",
+    "stage_id": "STAGE-5K",
+    "generated_at": "2026-05-28T10:34:32",
+    "training_governance_contract_generated": true,
+    "training_governance_generated": true,
+    "provider_governance_generated": true,
+    "replay_requirement_enforced": true,
+    "rollback_requirement_enforced": true,
+    "contract_valid": true,
+    "failed_checks": [],
+    "training_objectives": {
+      "schema_version": "project_training_objectives_v1",
+      "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+      "phase_id": "PHASE-5",
+      "stage_id": "STAGE-5K",
+      "generated_at": "2026-05-28T10:34:32",
+      "training_governance_generated": true,
+      "constitution_id": "CONSTITUTION-BLUEPRINT-CUSTOMER_PROJECT-959f8fc3a09a45d0",
+      "training_objectives": [
+        {
+          "objective_id": "project_specific_intelligence_improvement",
+          "description": "Improve project-specific reasoning using approved sample or sanitized data.",
+          "requires_evaluation": true,
+          "requires_replay": true
+        },
+        {
+          "objective_id": "capability_growth_with_regression_control",
+          "description": "Track capability growth while blocking regressions and uncontrolled drift.",
+          "requires_evaluation": true,
+          "requires_replay": true
+        }
+      ],
+      "dataset_scope": "sanitized_or_sample_first",
+      "large_scale_training_allowed": "manual-approved-only",
+      "training_activation_allowed": false,
+      "provider_execution_allowed": false,
+      "uncontrolled_provider_training": false
+    },
+    "evaluation_criteria": {
+      "schema_version": "project_evaluation_criteria_v1",
+      "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+      "phase_id": "PHASE-5",
+      "stage_id": "STAGE-5K",
+      "generated_at": "2026-05-28T10:34:32",
+      "evaluation_criteria_generated": true,
+      "criteria": [
+        {
+          "criterion_id": "baseline_required",
+          "required": true,
+          "blocking": true
+        },
+        {
+          "criterion_id": "before_after_replay_required",
+          "required": true,
+          "blocking": true
+        },
+        {
+          "criterion_id": "regression_detection_required",
+          "required": true,
+          "blocking": true
+        },
+        {
+          "criterion_id": "capability_score_required",
+          "required": true,
+          "blocking": true
+        },
+        {
+          "criterion_id": "risk_score_required",
+          "required": true,
+          "blocking": true
+        },
+        {
+          "criterion_id": "human_review_required",
+          "required": true,
+          "blocking": true
+        }
+      ],
+      "replay_requirement_enforced": true,
+      "rollback_requirement_enforced": true,
+      "evaluation_required": true,
+      "objective_count": 2,
+      "provider_execution_allowed": false,
+      "training_activation_allowed": false,
+      "uncontrolled_provider_training": false
+    },
+    "provider_policy": {
+      "schema_version": "project_provider_policy_v1",
+      "round_id": "R235_PROJECT_TRAINING_GOVERNANCE_DERIVATION",
+      "phase_id": "PHASE-5",
+      "stage_id": "STAGE-5K",
+      "generated_at": "2026-05-28T10:34:32",
+      "provider_governance_generated": true,
+      "provider_execution_allowed": false,
+      "provider_contract_required": true,
+      "human_gate_required": true,
+      "cost_guard_required": true,
+      "budget_policy": {
+        "budget_required": true,
+        "budget_expansion_requires_review": true,
+        "rate_limit_required": true,
+        "quota_tracking_required": true
+      },
+      "allowed_provider_mode": "mock_or_manual_approved_only",
+      "uncontrolled_provider_training": false,
+      "training_activation_allowed": false
+    },
+    "provider_execution_allowed": false,
+    "training_activation_allowed": false,
+    "uncontrolled_provider_training": false
+  }
+}
